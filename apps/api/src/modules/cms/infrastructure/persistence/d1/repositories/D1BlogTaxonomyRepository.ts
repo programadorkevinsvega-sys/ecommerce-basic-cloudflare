@@ -38,10 +38,17 @@ export class D1BlogTaxonomyRepository {
     return {items:(rows.results||[]).map((row)=>this.category(row)),total:total?.total||0};
   }
   public async publishScheduled(now:string,limit:number):Promise<string[]>{
-    const rows=await this.db.prepare("SELECT id FROM cms_blog_posts WHERE status='scheduled' AND scheduled_at<=? ORDER BY scheduled_at LIMIT ?").bind(now,limit).all<{id:string}>();
-    const ids=(rows.results||[]).map((row)=>row.id); if(!ids.length)return [];
-    const statements=ids.map((id)=>this.db.prepare("UPDATE cms_blog_posts SET status='published',published_at=scheduled_at,updated_at=? WHERE id=? AND status='scheduled' AND scheduled_at<=?").bind(now,id,now));
-    const results=await this.db.batch(statements);return ids.filter((_,index)=>(results[index]?.meta.changes||0)>0);
+    const result=await this.db.prepare(`UPDATE cms_blog_posts
+      SET status='published',published_at=scheduled_at,updated_at=?
+      WHERE id IN (
+        SELECT id FROM cms_blog_posts
+        WHERE status='scheduled' AND scheduled_at<=?
+        ORDER BY scheduled_at,id
+        LIMIT ?
+      )
+      AND status='scheduled' AND scheduled_at<=?
+      RETURNING id`).bind(now,now,limit,now).all<{id:string}>();
+    return (result.results||[]).map((row)=>row.id);
   }
   private author(row:AuthorRow):BlogAuthor{return {id:row.id,name:row.name,bio:row.bio,imageMediaId:row.image_media_id||undefined,active:row.active===1,createdAt:row.created_at,updatedAt:row.updated_at};}
   private category(row:CategoryRow):BlogCategory{return {id:row.id,name:row.name,slug:row.slug,description:row.description,active:row.active===1,createdAt:row.created_at,updatedAt:row.updated_at};}
