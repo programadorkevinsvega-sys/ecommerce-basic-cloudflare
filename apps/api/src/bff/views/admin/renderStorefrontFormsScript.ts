@@ -27,7 +27,7 @@ export function renderStorefrontFormsScript(): string {
           if (imgInput) imgInput.value = url;
           if (previewImg) { previewImg.src = url; previewImg.hidden = false; if (previewImg.nextElementSibling) previewImg.nextElementSibling.hidden = true; }
           if (statusSpan) {
-            statusSpan.textContent = '✅ Imagen subida a R2 y lista';
+            statusSpan.textContent = 'Imagen subida a R2 y lista';
             statusSpan.style.color = '#34d399';
           }
         } else {
@@ -84,7 +84,7 @@ export function renderStorefrontFormsScript(): string {
           body: JSON.stringify(payload)
         });
         if (res.ok) {
-          msg.textContent = editId ? '✅ Banner actualizado con éxito' : '✅ Banner publicado con éxito';
+          msg.textContent = editId ? 'Banner actualizado correctamente' : 'Banner publicado correctamente';
           msg.style.background = '#065f46';
           msg.style.display = 'block';
           setTimeout(() => window.location.reload(), 800);
@@ -121,7 +121,7 @@ export function renderStorefrontFormsScript(): string {
         body: JSON.stringify(payload)
       });
       if (res.ok) {
-        msg.textContent = editId ? '✅ Anuncio actualizado con éxito' : '✅ Anuncio superior publicado';
+        msg.textContent = editId ? 'Anuncio actualizado correctamente' : 'Anuncio superior publicado correctamente';
         msg.style.background = '#065f46';
         msg.style.display = 'block';
         setTimeout(() => window.location.reload(), 800);
@@ -174,7 +174,7 @@ export function renderStorefrontFormsScript(): string {
           throw new Error([data.error || 'Error al guardar configuración', details].filter(Boolean).join(': '));
         }
         if (msg) {
-          msg.textContent = '✅ Configuración actualizada con éxito';
+          msg.textContent = 'Configuración actualizada correctamente';
           msg.style.background = '#065f46';
         }
       } catch (error) {
