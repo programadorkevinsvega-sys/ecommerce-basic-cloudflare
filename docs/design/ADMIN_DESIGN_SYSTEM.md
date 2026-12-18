@@ -304,5 +304,6 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
 | 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
 | 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |
-| 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |\n| 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
+| 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |
+| 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
 | 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador real de novedades del Resumen y corrige su nombre accesible |
