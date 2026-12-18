@@ -1,4 +1,6 @@
 import type { AdminDashboardProps } from './AdminDashboardProps.js';
+import { RefreshCw } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 import { renderAdminDashboardCss } from './renderAdminDashboardCss.js';
 import { renderInventoryDashboardCss } from './renderInventoryDashboardCss.js';
 import { renderPaymentsDashboardCss } from './renderPaymentsDashboardCss.js';
@@ -66,7 +68,7 @@ export function renderAdminDashboardPage(props: AdminDashboardProps): string {
   <div class="admin-shell">
     ${renderAdminSidebar(props.adminEmail)}
     <main id="admin-main" class="admin-main" tabindex="-1">
-      <header class="admin-topbar"><div><p>VEGA STORE · ADMINISTRACIÓN</p><h1>Panel de administración</h1></div><div class="admin-topbar-actions"><button id="admin-refresh" type="button" data-admin-action="refresh" aria-label="Actualizar esta página">↻ Actualizar</button></div></header>
+      <header class="admin-topbar"><div><p>VEGA STORE · ADMINISTRACIÓN</p><h1>Panel de administración</h1></div><div class="admin-topbar-actions"><button id="admin-refresh" type="button" data-admin-action="refresh" aria-label="Actualizar esta página">${renderAdminIcon(RefreshCw)}<span>Actualizar</span></button></div></header>
       ${renderAdminSummarySection(props)}
       <div id="admin-legacy-tabs" class="admin-legacy-pane" hidden>
         ${renderAdminLegacyTabs(props)}
