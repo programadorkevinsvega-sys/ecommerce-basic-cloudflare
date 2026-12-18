@@ -285,4 +285,5 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | Versión | Cambio |
 |---|---|
 | 1.0 | Primera especificación del sistema Enterprise Retail Operations y piloto de Pedidos |
-| 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |\n| 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
+| 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
+| 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
