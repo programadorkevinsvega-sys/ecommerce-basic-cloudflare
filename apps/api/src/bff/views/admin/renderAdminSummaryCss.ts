@@ -424,7 +424,7 @@ export function renderAdminSummaryCss(): string {
     .summary-attention-item {
       display:grid;
       width:100%;
-      grid-template-columns:30px minmax(0,1fr);
+      grid-template-columns:30px minmax(0,1fr) 16px;
       align-items:center;
       gap:10px;
       border:0;
@@ -462,6 +462,15 @@ export function renderAdminSummaryCss(): string {
     .attention-storefront {
       background:var(--vs-admin-info-bg);
       color:var(--vs-admin-info);
+    }
+    .summary-attention-chevron {
+      display:grid;
+      place-items:center;
+      color:var(--vs-admin-muted);
+    }
+    .summary-attention-chevron svg {
+      width:16px;
+      height:16px;
     }
     .summary-attention-item strong,
     .summary-attention-item small {
