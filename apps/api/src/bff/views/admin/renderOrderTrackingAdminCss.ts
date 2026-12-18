@@ -51,7 +51,7 @@ export function renderOrderTrackingAdminCss(): string {
     #admin-legacy-tabs .tracking-admin-timeline li time { color:var(--vs-admin-muted); font-size:11px; line-height:1.4; }
     #admin-legacy-tabs #tracking-order-message,
     #admin-legacy-tabs #tracking-shipment-message { margin:0; color:var(--vs-admin-danger); font-size:12px; }
-    #admin-legacy-tabs .tracking-admin-dialog form>button.shipping-action { justify-self:start; min-height:40px; }
+    #admin-legacy-tabs .tracking-admin-dialog form>button.orders-button { justify-self:start; min-height:40px; }
     #admin-legacy-tabs .tracking-admin-dialog footer { grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; margin:0; border-top:1px solid var(--vs-admin-border); padding-top:16px; }
     #admin-legacy-tabs .tracking-admin-dialog footer button { min-height:40px; padding:0 14px; }
     @media(max-width:720px) {
