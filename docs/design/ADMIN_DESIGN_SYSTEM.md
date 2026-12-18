@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.5 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 1.6 · **Estado:** piloto visual en Pedidos; base transversal de navegación móvil y Resumen · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -238,6 +238,10 @@ La pantalla de Pedidos es la primera implementación del sistema y define el pat
 
 ## 9. Responsive
 
+- En viewports de 760 px o menos, la navegación administrativa permanece colapsada por defecto; se abre con un botón visible, con `aria-expanded` y `aria-controls` sincronizados.
+- La navegación móvil debe cerrarse al elegir un destino y con Escape; al cerrar mediante Escape, el foco vuelve al botón que la abrió.
+- No apilar toda la navegación sobre el contenido en móvil: la página seleccionada debe aparecer sin obligar a recorrer el menú completo.
+
 | Ancho | Comportamiento |
 |---|---|
 | Escritorio amplio, >1100 px | Tabla completa, filtros en una línea cuando quepan |
@@ -301,3 +305,4 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
 | 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |
 | 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |\n| 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
+| 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador real de novedades del Resumen y corrige su nombre accesible |
