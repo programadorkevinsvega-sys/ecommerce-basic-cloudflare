@@ -52,13 +52,14 @@ describe('admin inventory presentation', () => {
     expect(css).toContain('--vs-admin-primary');
     expect(css).not.toContain('--vs-admin-primary:#18563b');
     expect(css).toContain('.inventory-primary-button { border:0; background:var(--vs-admin-primary);');
-    expect(css).toContain('.inventory-search svg { position:absolute; left:12px; width:18px; height:18px;');
+    expect(css).toContain('.inventory-search svg { width:16px; height:16px; }');
     expect(css).toContain('.inventory-modal-close svg { width:18px; height:18px; }');
     expect(css).toContain('.inventory-card-heading');
-    expect(css).toContain('.inventory-filter-tab.selected { border-bottom-color:var(--vs-admin-primary);');
+    expect(css).toContain('#admin-legacy-tabs .inventory-screen .inventory-filter-tab.selected { border-bottom-color:var(--vs-admin-primary);');
     expect(css).toContain('.inventory-badge--low { background:var(--vs-admin-warning-bg); color:var(--vs-admin-warning); }');
     expect(css).toContain('.inventory-stock-meter--out .inventory-stock-meter-fill { background:var(--vs-admin-danger); }');
     expect(css).toContain('.inventory-heading-actions .orders-button { min-height:40px; }');
+    expect(css).toContain('.inventory-list .taxonomy-pagination[hidden] { display:none!important; }');
     expect(css).toContain('@media(max-width:760px)');
   });
 
@@ -70,6 +71,8 @@ describe('admin inventory presentation', () => {
     expect(script).toContain("/api/v1/admin/inventory?");
     expect(script).toContain("/api/v1/admin/audit");
     expect(script).toContain("document.getElementById('inventory-refresh')");
+    expect(script).toContain("setAttribute('aria-busy', 'true')");
+    expect(script).toContain("resultCount.textContent = 'No disponible'");
     expect(script).toContain('inventory-movement-kind--increase');
     expect(script).toContain('stock.quantity + value');
     expect(script).toContain('stock.quantity - value');
@@ -78,6 +81,8 @@ describe('admin inventory presentation', () => {
     const listScript = renderInventoryListScript();
     expect(listScript).toContain("inventory-badge inventory-badge--' + state[1]");
     expect(listScript).toContain('inventory-stock-meter-fill');
+    expect(listScript).toContain('const noResults = items.length === 0 && Number(meta.total || 0) === 0;');
+    expect(listScript).toContain('nav.hidden = Number(meta.total || 0) === 0;');
     expect(listScript).not.toContain('#fbe9e7');
     expect(listScript).not.toContain('#fcf1dc');
     expect(listScript).not.toContain('#e6f4ec');
