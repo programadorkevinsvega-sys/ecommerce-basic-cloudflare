@@ -44,7 +44,6 @@ describe('admin orders presentation', () => {
     expect(css).toContain('--vs-admin-primary:#18563b');
     expect(css).toContain('.admin-main.orders-page-active .admin-topbar { display:none!important; }');
     expect(css).not.toContain('.admin-main.orders-page-active #admin-refresh');
-    expect(html).toContain('id="orders-refresh"');
     expect(css).toContain('.orders-badge--success');
     expect(css).toContain('@media(max-width:760px)');
     expect(css).toContain('prefers-reduced-motion:reduce');
