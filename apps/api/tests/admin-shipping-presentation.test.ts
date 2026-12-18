@@ -88,6 +88,10 @@ describe('admin shipping presentation', () => {
     expect(packagePage).toContain('<th scope="col">Empaque</th>');
     expect(packagePage).toContain('data-label="Empaque"');
     expect(packagePage).toContain('data-label="Acciones"');
+    expect(packagePage).toContain('class="orders-badge orders-badge--success"');
+    expect(packagePage).not.toContain('shipping-badge');
+    const emptyPackagePage = renderShippingPackagesSection({ ...carrierConfig, packageProfiles: [] });
+    expect(emptyPackagePage).toContain('class="orders-empty"');
     expect(packagePage).toContain('aria-labelledby="mp-package-title"');
     expect(html).toContain('id="order-tracking-admin-title">Seguimiento de pedidos</h1>');
     expect(html).toContain('id="shipping-labels-title">Imprimir guías</h1>');
@@ -136,6 +140,9 @@ describe('admin shipping presentation', () => {
     const packageScript = renderMiPaqueteConfigScript();
     expect(packageScript).toContain('data-label="Peso tara / máximo"');
     expect(packageScript).toContain('data-label="Acciones"');
+    expect(packageScript).toContain("orders-badge ' + (item.isActive ? 'orders-badge--success' : 'orders-badge--neutral')");
+    expect(packageScript).toContain('orders-badge--neutral');
+    expect(packageScript).toContain('class="orders-empty error"');
     expect((packageScript.match(/data-package-action=/g) || [])).toHaveLength(4);
     const municipalityRows = renderShippingLocationRows([location], [zone]);
     expect((municipalityRows.match(/orders-button--compact/g) || [])).toHaveLength(3);
@@ -167,6 +174,11 @@ describe('admin shipping presentation', () => {
     expect(ordersCss).toContain('.orders-button--compact { min-height:34px;');
     expect(moduleCss).toContain('font-size:27px!important');
     expect(moduleCss).toContain('font-size:25px!important');
+    expect(moduleCss).toContain(':is(.card:not(.orders-card),.inventory-card');
+    expect(moduleCss).toContain('#admin-legacy-tabs:not(.orders-mode) table:not(.orders-table) th');
+    expect(moduleCss).toContain('#admin-legacy-tabs:not(.orders-mode) table:not(.orders-table) td');
+    expect(moduleCss).not.toContain('#admin-legacy-tabs:not(.orders-mode) table th {');
+    expect(moduleCss).not.toContain('#admin-legacy-tabs:not(.orders-mode) table td {');
     expect(moduleCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(moduleCss).toContain('#admin-legacy-tabs:not(.orders-mode) .shipping-screen [data-shipping-panel="locations"] .shipping-row-actions { display:grid; width:100%; min-width:0; grid-template-columns:repeat(3,minmax(0,1fr));');
     expect(moduleCss).toContain('.shipping-row-actions > .orders-button { box-sizing:border-box; width:100%; min-width:0; min-height:34px;');
@@ -180,6 +192,8 @@ describe('admin shipping presentation', () => {
     expect(shippingCss).toContain('.shipping-package-page-card .shipping-row-actions>.orders-button { box-sizing:border-box; width:100%; min-width:0; justify-content:center; }');
     expect(shippingCss).toContain('.shipping-package-dialog .shipping-package-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(shippingCss).toContain('.shipping-package-dialog .shipping-package-grid input,.shipping-package-dialog .shipping-package-grid select');
+    expect(shippingCss).not.toContain('border-radius:7px; padding:8px 11px; background:var(--vs-admin-surface); color:var(--vs-admin-ink); font:inherit; font-size:12px;');
+    expect(shippingCss).toContain('.shipping-package-page-card .orders-table td.orders-empty');
     expect(shippingCss).toContain('.shipping-package-page-card .orders-table { min-width:0; }');
     expect(shippingCss).toContain('.shipping-package-dialog .shipping-package-grid { grid-template-columns:minmax(0,1fr); gap:14px; }');
     expect(shippingCss).toContain('.shipping-carrier-config-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
