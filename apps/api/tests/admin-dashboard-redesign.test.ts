@@ -45,6 +45,7 @@ describe('admin dashboard presentation', () => {
     expect(html).toContain("fetch('/api/v1/admin/orders?");
     expect(html).toContain('VEGA STORE');
     expect(html).toContain(renderAdminIcon(RefreshCw));
+    expect(renderAdminDashboardCss()).toContain('.admin-topbar #admin-refresh svg { width:16px; height:16px; }');
     expect(html).toContain('aria-label="Actualizar esta página"');
     expect(html).not.toContain('$286.790');
   });
