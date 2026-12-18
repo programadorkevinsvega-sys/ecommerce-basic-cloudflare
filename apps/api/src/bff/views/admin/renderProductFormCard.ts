@@ -50,11 +50,11 @@ export function renderProductFormCard(shippingZones: ShippingZoneDto[] = [], tax
             <label>Condición</label>
             <select id="pCondition"><option value="new">Nuevo</option><option value="used">Usado</option><option value="refurbished">Reacondicionado</option></select>
           </div>
-          <div><label>Marca / Fabricante</label><select id="pBrand"><option value="">Sin marca</option>${brandOptions}</select><small>Las marcas se administran en Catálogo → Marcas.</small></div>
+          <div><label>Marca / Fabricante</label><select id="pBrand"><option value="">Sin marca</option>${brandOptions}</select><small>Las marcas se administran en Catálogo / Marcas.</small></div>
           <div><label>Tipo de Producto</label><input type="text" id="pType" placeholder="Ropa / Camisetas" /></div>
           <div><label>Código de Barras (GTIN)</label><input type="text" id="pGtin" placeholder="7701234567890" /></div>
-          <div class="form-field-full"><label for="pTags">Etiquetas</label><select id="pTags" multiple size="4">${tagOptions}</select><small>Selecciona las etiquetas para este producto. Créelas o adminístralas desde Catálogo → Etiquetas.</small></div>
-          <fieldset class="form-field-full"><legend>Guía específica del producto</legend><label for="pGuideTitle">Título de la guía</label><input id="pGuideTitle" maxlength="140" placeholder="Ej. Cómo elegir la talla"></input><label for="pGuideContent">Contenido de la guía</label><textarea id="pGuideContent" rows="5" maxlength="12000" placeholder="Escribe instrucciones, recomendaciones de uso o cuidado. El contenido se mostrará como texto seguro en la ficha."></textarea><label for="pRelatedBlogPosts">Artículos del blog relacionados</label><select id="pRelatedBlogPosts" multiple size="5">${blogPostOptions}</select><small>Se mostrarán enlaces a artículos publicados. Administra su contenido en Marketing → Blog.</small>${blogPostOptions ? '' : '<small>Aún no hay artículos publicados para asociar.</small>'}</fieldset>
+          <div class="form-field-full"><label for="pTags">Etiquetas</label><select id="pTags" multiple size="4">${tagOptions}</select><small>Selecciona las etiquetas para este producto. Créelas o adminístralas desde Catálogo / Etiquetas.</small></div>
+          <fieldset class="form-field-full"><legend>Guía específica del producto</legend><label for="pGuideTitle">Título de la guía</label><input id="pGuideTitle" maxlength="140" placeholder="Ej. Cómo elegir la talla"></input><label for="pGuideContent">Contenido de la guía</label><textarea id="pGuideContent" rows="5" maxlength="12000" placeholder="Escribe instrucciones, recomendaciones de uso o cuidado. El contenido se mostrará como texto seguro en la ficha."></textarea><label for="pRelatedBlogPosts">Artículos del blog relacionados</label><select id="pRelatedBlogPosts" multiple size="5">${blogPostOptions}</select><small>Se mostrarán enlaces a artículos publicados. Administra su contenido en Marketing / Blog.</small>${blogPostOptions ? '' : '<small>Aún no hay artículos publicados para asociar.</small>'}</fieldset>
           <fieldset class="form-field-full"><legend>Empaque para transportadora</legend><p>Registra la unidad tal como se enviará dentro de su empaque individual. Se usa para calcular qué caja del inventario de empaques admite el pedido. Las medidas iniciales están estimadas; verifica y corrige con el producto empacado.</p><div class="form-grid"><div><label for="pPackedWidth">Ancho empacado (cm)</label><input id="pPackedWidth" type="number" min="1" max="300" step="1" inputmode="numeric" /></div><div><label for="pPackedLength">Largo empacado (cm)</label><input id="pPackedLength" type="number" min="1" max="300" step="1" inputmode="numeric" /></div><div><label for="pPackedHeight">Alto empacado (cm)</label><input id="pPackedHeight" type="number" min="1" max="300" step="1" inputmode="numeric" /></div><div><label for="pPackedWeight">Peso empacado (gramos)</label><input id="pPackedWeight" type="number" min="1" max="100000" step="1" inputmode="numeric" /></div></div></fieldset>
           <div>
             <label>Contra Entrega</label>
@@ -90,11 +90,11 @@ export function renderProductFormCard(shippingZones: ShippingZoneDto[] = [], tax
         <div style="margin-bottom: 1rem;">
           <h3>Atributos del producto</h3>
           <p>Los valores seleccionados se guardan con las especificaciones del producto.</p>
-          <div class="form-grid" id="productAttributes">${attributeFields || '<p>No hay atributos configurados. Crea opciones desde Catálogo → Atributos.</p>'}</div>
+          <div class="form-grid" id="productAttributes">${attributeFields || '<p>No hay atributos configurados. Crea opciones desde Catálogo / Atributos.</p>'}</div>
         </div>
         <div style="margin-bottom: 1rem;">
           <input type="hidden" id="pSpecs" value="{}" />
-          <p>Las características del producto se configuran en Catálogo → Atributos y aquí se seleccionan sus valores.</p>
+          <p>Las características del producto se configuran en Catálogo / Atributos y aquí se seleccionan sus valores.</p>
         </div>
 
         <div style="border: 1px dashed #475569; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #0f172a;">
