@@ -41,7 +41,7 @@ export function renderCmsManagementSection(pages: CmsPageDto[]): string {
         Crea y gestiona páginas como Términos y Condiciones, Políticas de Privacidad, Preguntas Frecuentes, etc.
       </p></div><button type="button" class="cms-primary" data-cms-control="start">+ Nueva página</button></header>
       <section class="cms-template-card">
-        <label style="font-weight:700; margin-bottom:0.5rem; display:block;">📋 Cargar Plantilla Legal para Colombia:</label>
+        <label style="font-weight:700; margin-bottom:0.5rem; display:block;">Cargar plantilla legal para Colombia</label>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button type="button" class="btn-action" data-cms-template="terminos" style="background:#334155; color:#fff;">Términos y Condiciones</button>
           <button type="button" class="btn-action" data-cms-template="privacidad" style="background:#334155; color:#fff;">Política Tratamiento Datos (Ley 1581)</button>
@@ -70,11 +70,11 @@ export function renderCmsManagementSection(pages: CmsPageDto[]): string {
           </div>
         </div>
         <div style="margin-bottom: 1.25rem;">
-          <label style="font-weight:700; margin-bottom:0.5rem; display:block;">📄 Documento y Contenido Principal (Editor Estilo Word)</label>
+          <label style="font-weight:700; margin-bottom:0.5rem; display:block;">Documento y contenido principal</label>
           <!-- Barra de Herramientas Estilo Word -->
-          <div style="display:flex; gap:0.4rem; padding:0.6rem; background:#1e293b; border:1px solid #334155; border-bottom:none; border-radius:8px 8px 0 0; flex-wrap:wrap; align-items:center;">
+          <div class="cms-editor-toolbar">
             <!-- Jerarquía de Encabezados -->
-            <select data-cms-control="format-block" style="width:auto; padding:0.3rem 0.6rem; font-size:0.8rem; background:#0f172a; color:#fff; border:1px solid #475569; border-radius:4px;">
+            <select data-cms-control="format-block" class="cms-editor-format-select">
               <option value="">Formato…</option>
               <option value="h1">Título 1 (H1)</option>
               <option value="h2">Título 2 (H2)</option>
@@ -83,7 +83,7 @@ export function renderCmsManagementSection(pages: CmsPageDto[]): string {
               <option value="blockquote">Cita destacada</option>
             </select>
             <!-- Tamaño de Letra -->
-            <select data-cms-control="font-size" style="width:auto; padding:0.3rem 0.6rem; font-size:0.8rem; background:#0f172a; color:#fff; border:1px solid #475569; border-radius:4px;">
+            <select data-cms-control="font-size" class="cms-editor-format-select">
               <option value="">Tamaño…</option>
               <option value="2">Pequeña (13px)</option>
               <option value="3">Normal (16px)</option>
@@ -99,30 +99,30 @@ export function renderCmsManagementSection(pages: CmsPageDto[]): string {
             <button type="button" class="btn-action" data-cms-command="strikeThrough" style="padding:0.3rem 0.6rem; min-width:32px;" title="Tachado"><span style="text-decoration:line-through;">S</span></button>
             <span style="width:1px; height:20px; background:#475569; margin:0 0.2rem;"></span>
             <!-- Alineación de Párrafo -->
-            <button type="button" class="btn-action" data-cms-command="justifyLeft" style="padding:0.3rem 0.6rem;" title="Alinear a la izquierda">⬅️ Izq</button>
-            <button type="button" class="btn-action" data-cms-command="justifyCenter" style="padding:0.3rem 0.6rem;" title="Centrar">🎯 Centrar</button>
-            <button type="button" class="btn-action" data-cms-command="justifyRight" style="padding:0.3rem 0.6rem;" title="Alinear a la derecha">➡️ Der</button>
-            <button type="button" class="btn-action" data-cms-command="justifyFull" style="padding:0.3rem 0.6rem;" title="Justificar">↔️ Justificar</button>
+            <button type="button" class="btn-action" data-cms-command="justifyLeft" style="padding:0.3rem 0.6rem;" title="Alinear a la izquierda">Izquierda</button>
+            <button type="button" class="btn-action" data-cms-command="justifyCenter" style="padding:0.3rem 0.6rem;" title="Centrar">Centrar</button>
+            <button type="button" class="btn-action" data-cms-command="justifyRight" style="padding:0.3rem 0.6rem;" title="Alinear a la derecha">Derecha</button>
+            <button type="button" class="btn-action" data-cms-command="justifyFull" style="padding:0.3rem 0.6rem;" title="Justificar">Justificar</button>
             <span style="width:1px; height:20px; background:#475569; margin:0 0.2rem;"></span>
             <!-- Listas -->
             <button type="button" class="btn-action" data-cms-command="insertUnorderedList" style="padding:0.3rem 0.6rem;" title="Viñetas">• Lista</button>
             <button type="button" class="btn-action" data-cms-command="insertOrderedList" style="padding:0.3rem 0.6rem;" title="Numeración">1. Lista</button>
-            <button type="button" class="btn-action" data-cms-command="insertHorizontalRule" style="padding:0.3rem 0.6rem;" title="Línea horizontal">➖ Línea</button>
-            <button type="button" class="btn-action" data-cms-control="create-link" style="padding:0.3rem 0.6rem;" title="Insertar enlace">🔗 Enlace</button>
+            <button type="button" class="btn-action" data-cms-command="insertHorizontalRule" style="padding:0.3rem 0.6rem;" title="Línea horizontal">Línea</button>
+            <button type="button" class="btn-action" data-cms-control="create-link" style="padding:0.3rem 0.6rem;" title="Insertar enlace">Enlace</button>
             <span style="width:1px; height:20px; background:#475569; margin:0 0.2rem;"></span>
             <!-- Color de Letra y Resaltado -->
             <label style="display:inline-flex; align-items:center; gap:0.25rem; margin:0; font-size:0.75rem; cursor:pointer;" title="Color del texto">
-              🎨 Color:
+              Color:
               <input type="color" data-cms-control="font-color" value="#0f172a" style="width:26px; height:26px; padding:0; border:none; cursor:pointer; background:transparent;" />
             </label>
             <label style="display:inline-flex; align-items:center; gap:0.25rem; margin:0; font-size:0.75rem; cursor:pointer;" title="Resaltador">
-              🖍️ Resaltar:
+              Resaltar:
               <input type="color" data-cms-control="highlight-color" value="#fef08a" style="width:26px; height:26px; padding:0; border:none; cursor:pointer; background:transparent;" />
             </label>
-            <button type="button" class="btn-action" data-cms-command="removeFormat" style="padding:0.3rem 0.6rem; background:#475569; color:#fff;" title="Limpiar formato">🧹 Limpiar</button>
+            <button type="button" class="btn-action" data-cms-command="removeFormat" style="padding:0.3rem 0.6rem; background:#475569; color:#fff;" title="Limpiar formato">Limpiar formato</button>
           </div>
           <!-- Hoja de Documento estilo Word (fondo claro, legible, profesional) -->
-          <div style="background:#0f172a; padding:1.25rem; border:1px solid #334155; border-radius:0 0 8px 8px;">
+          <div class="cms-editor-document">
             <div id="cmsEditor" contenteditable="true" style="min-height:280px; max-height:550px; padding:2rem; background:#ffffff; color:#0f172a; border-radius:6px; box-shadow:0 4px 15px rgba(0,0,0,0.3); overflow-y:auto; line-height:1.75; font-size:1rem; outline:none;" placeholder="Escribe el documento o redacta el contenido aquí..."></div>
           </div>
           <textarea id="cmsBody" style="display:none;"></textarea>
@@ -138,7 +138,7 @@ export function renderCmsManagementSection(pages: CmsPageDto[]): string {
       <!-- Modal de Confirmación para Eliminar Página -->
       <div id="cmsDeleteModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
         <div style="background:#1e293b; border:1px solid #334155; border-radius:12px; padding:1.5rem; max-width:420px; width:90%; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
-          <h3 style="margin-top:0; color:#f87171;">⚠️ Confirmar Eliminación</h3>
+          <h3 style="margin-top:0; color:#f87171;">Confirmar eliminación</h3>
           <p id="cmsDeleteModalText" style="color:#cbd5e1; font-size:0.95rem; margin-bottom:1.5rem;">¿Estás seguro de que deseas eliminar esta página? Esta acción no se puede deshacer.</p>
           <div style="display:flex; gap:0.75rem; justify-content:flex-end;">
             <button type="button" class="btn-action" data-cms-control="close-delete" style="background:#475569; color:#fff;">Cancelar</button>
