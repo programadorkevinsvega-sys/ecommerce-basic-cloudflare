@@ -1,7 +1,7 @@
 export function renderAdminDashboardCss(): string {
   return `
     * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; background:var(--vs-admin-canvas); color:var(--vs-admin-ink); font-family:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; }
+    body { margin:0; min-height:100vh; background:var(--vs-admin-canvas); color:var(--vs-admin-ink); font-family:var(--vs-admin-font-sans); font-size:13px; line-height:1.5; }
     button,input,select,textarea { font:inherit; }
     button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid var(--vs-admin-focus); outline-offset:2px; }
     .skip-link { position:fixed; z-index:2000; top:8px; left:8px; padding:10px 14px; background:var(--vs-admin-surface); color:var(--vs-admin-primary); transform:translateY(-160%); }
