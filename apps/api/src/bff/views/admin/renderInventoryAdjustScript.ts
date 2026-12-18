@@ -80,7 +80,7 @@ export function renderInventoryAdjustScript(): string {
       document.getElementById('inv-adjust-error').hidden = !error;
       quantity.setAttribute('aria-invalid', String(Boolean(error)));
       document.getElementById('inv-adjust-submit').disabled = !stock || !isInteger || Boolean(error);
-      document.getElementById('inv-qty-help').style.color = error ? '#a8231b' : '#636b7b';
+      document.getElementById('inv-qty-help')?.classList.toggle('inventory-qty-help-error', Boolean(error));
     }
 
     async function submitInventoryAdjustment(event) {

@@ -8,6 +8,10 @@ export function renderInventoryAdminScript(): string {
       const body = document.getElementById('inventory-table-body');
       if (!body) return false;
       body.innerHTML = '<tr><td colspan="5" class="inventory-loading">Cargando inventario…</td></tr>';
+      document.getElementById('inventory-table-region')?.setAttribute('aria-busy', 'true');
+      document.getElementById('inventory-empty').hidden = true;
+      const resultCount = document.getElementById('inventory-result-count');
+      if (resultCount) resultCount.textContent = 'Consultando inventario…';
       clearInventoryMessage();
       try {
         const params = new URLSearchParams({ page: String(page), pageSize: '25' });
@@ -25,6 +29,8 @@ export function renderInventoryAdminScript(): string {
         loadRecentInventoryMovements();
         return true;
       } catch (error) {
+        document.getElementById('inventory-table-region')?.setAttribute('aria-busy', 'false');
+        if (resultCount) resultCount.textContent = 'No disponible';
         body.innerHTML = '<tr><td colspan="5" class="inventory-loading">' + escapeHtml(error.message || 'Error al cargar inventario') + '</td></tr>';
         showInventoryMessage(error.message || 'Error al cargar inventario', true);
         return false;
@@ -56,9 +62,9 @@ export function renderInventoryAdminScript(): string {
       const previous = Number(fields.quantity.before || 0);
       const current = Number(fields.quantity.after);
       const delta = current - previous;
-      const color = delta >= 0 ? ['#e6f4ec', '#136b3e'] : ['#eef0f4', '#3e4656'];
+      const movementClass = delta > 0 ? 'inventory-movement-kind--increase' : delta < 0 ? 'inventory-movement-kind--decrease' : 'inventory-movement-kind--neutral';
       const date = new Date(log.createdAt).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
-      return '<li><span class="inventory-movement-kind" style="background:' + color[0] + ';color:' + color[1] + '">Ajuste</span>' +
+      return '<li><span class="inventory-movement-kind ' + movementClass + '">Ajuste</span>' +
         '<span class="inventory-movement-copy"><strong>Ajuste de inventario</strong><small>Stock: ' + previous + ' a ' + current + ' uds · ' + escapeHtml(date) + '</small></span>' +
         '<span class="inventory-movement-delta">' + (delta > 0 ? '+' : '') + delta + '</span></li>';
     }
@@ -76,6 +82,7 @@ export function renderInventoryAdminScript(): string {
       if (element) { element.hidden = true; element.textContent = ''; }
     }
 
+    document.getElementById('inventory-refresh')?.addEventListener('click', () => loadAdminInventory());
     document.getElementById('inventory-export')?.addEventListener('click', exportAdminInventory);
     window.loadAdminInventory = loadAdminInventory;
   `;
