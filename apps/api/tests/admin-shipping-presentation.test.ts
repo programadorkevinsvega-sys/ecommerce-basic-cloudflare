@@ -90,7 +90,8 @@ describe('admin shipping presentation', () => {
     expect(packagePage).toContain('data-label="Acciones"');
     expect(packagePage).toContain('class="orders-badge orders-badge--success"');
     expect(packagePage).not.toContain('shipping-badge');
-    expect(packagePage).toContain('class="orders-empty"');
+    const emptyPackagePage = renderShippingPackagesSection({ ...carrierConfig, packageProfiles: [] });
+    expect(emptyPackagePage).toContain('class="orders-empty"');
     expect(packagePage).toContain('aria-labelledby="mp-package-title"');
     expect(html).toContain('id="order-tracking-admin-title">Seguimiento de pedidos</h1>');
     expect(html).toContain('id="shipping-labels-title">Imprimir guías</h1>');
