@@ -29,6 +29,7 @@ describe('admin inventory presentation', () => {
     const css = renderInventoryDashboardCss();
     expect(css).toContain('--vs-admin-primary:#18563b');
     expect(css).toContain('--vs-admin-canvas:#f3f6f4');
+    expect(css).toContain('.inventory-primary-button { border:0; background:var(--vs-admin-primary);');
     expect(css).toContain('.inventory-search svg { position:absolute; left:12px; width:18px; height:18px;');
     expect(css).toContain('.inventory-modal-close svg { width:20px; height:20px; }');
     expect(css).toContain('@media(max-width:760px)');
