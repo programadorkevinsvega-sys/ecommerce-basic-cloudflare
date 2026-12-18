@@ -212,13 +212,14 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 La pantalla de Pedidos es la primera implementación del sistema y define el patrón que después se extenderá a Inventario, Pagos, Envíos y Catálogo.
 
 **Estructura**
-1. Eyebrow contextual: Operación comercial / Ventas.
-2. Título Pedidos y descripción operativa.
-3. Acciones: actualizar la lista y exportar la página actual.
-4. Bloque Seguimiento con pestañas por estado.
-5. Barra de filtros: búsqueda, medio de pago y estado del pago.
-6. Tabla de resultados con pedido, cliente, total, medio, estado logístico, pago y acciones.
-7. Paginación y resumen de registros.
+1. Ocultar el topbar global en esta vista: el título contextual “Pedidos” identifica el módulo y evita repetir el nombre del sistema y “Panel de administración”. La acción de actualización se mantiene junto al encabezado de Pedidos, sin un segundo botón genérico.
+2. Eyebrow contextual: Operación comercial / Ventas.
+3. Título Pedidos y descripción operativa.
+4. Acciones: actualizar la lista y exportar la página actual.
+5. Bloque Seguimiento con pestañas por estado.
+6. Barra de filtros: búsqueda, medio de pago y estado del pago.
+7. Tabla de resultados con pedido, cliente, total, medio, estado logístico, pago y acciones.
+8. Paginación y resumen de registros.
 
 **Comportamiento**
 - Los filtros se consultan en el servidor; no filtrar una muestra local como si fueran todos los pedidos.
