@@ -55,7 +55,7 @@ export function renderOrderTrackingAdminCss(): string {
     #admin-legacy-tabs .tracking-admin-dialog footer { grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; margin:0; border-top:1px solid var(--vs-admin-border); padding-top:16px; }
     #admin-legacy-tabs .tracking-admin-dialog footer button { min-height:40px; padding:0 14px; }
     @media(max-width:720px) {
-      #admin-legacy-tabs .tracking-admin-card { padding:14px; }
+      #admin-legacy-tabs .tracking-admin-card { padding:0; }
       #admin-legacy-tabs .tracking-admin-filters { grid-template-columns:1fr; gap:12px; }
       #admin-legacy-tabs .tracking-admin-filters button { justify-self:start; }
       #admin-legacy-tabs dialog.tracking-admin-dialog { width:calc(100vw - 20px); max-height:94dvh; border-radius:14px; }
