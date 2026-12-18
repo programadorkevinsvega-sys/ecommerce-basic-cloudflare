@@ -24,10 +24,9 @@ export function renderShippingManagementSection(zones: ShippingZoneDto[], divipo
       </div>
     </section>
     <section class="shipping-page-panel" data-shipping-panel="carriers" aria-labelledby="shipping-carriers-title" hidden>
-      <header class="orders-heading"><div class="orders-heading-copy"><p class="orders-eyebrow">LOGÍSTICA <span>/</span> INTEGRACIONES</p><h1 id="shipping-carriers-title">Transportadoras</h1><p>Configura cada integración de transporte por separado.</p></div></header>
+      <header class="orders-heading"><div class="orders-heading-copy"><p class="orders-eyebrow">LOGÍSTICA <span>/</span> TRANSPORTE NACIONAL</p><h1 id="shipping-carriers-title">Transportadoras</h1><p>Configura la conexión, los criterios de cotización y las condiciones de despacho.</p></div></header>
       <div class="shipping-carrier-integrations">
-        <div class="shipping-carrier-group-heading"><h2>Integraciones</h2><p>Cada transportadora conserva sus propios datos y reglas operativas.</p></div>
-        ${carrierConfig ? renderMiPaqueteConfigSection(carrierConfig) : '<section class="card shipping-carrier-config-card"><h2>MiPaquete</h2><p>No se pudo cargar su configuración.</p></section>'}
+        ${carrierConfig ? renderMiPaqueteConfigSection(carrierConfig) : '<section class="card orders-card shipping-carrier-config-card"><h2>MiPaquete</h2><p>No se pudo cargar su configuración.</p></section>'}
       </div>
     </section>
     <section class="shipping-page-panel" data-shipping-panel="packages" aria-labelledby="shipping-packages-title" hidden>

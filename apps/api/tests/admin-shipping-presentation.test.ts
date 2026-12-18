@@ -85,6 +85,13 @@ describe('admin shipping presentation', () => {
     expect(html).toContain('id="shipping-labels-title">Imprimir guías</h1>');
     expect(html).toContain('class="orders-card');
     expect(html).toContain('class="orders-card-heading"');
+    const carrierPanel = shipping().split('data-shipping-panel="carriers"')[1]?.split('data-shipping-panel="packages"')[0] || '';
+    expect(carrierPanel).toContain('class="orders-heading"');
+    expect(carrierPanel).toContain('id="shipping-carriers-title">Transportadoras</h1>');
+    expect(carrierPanel).not.toContain('shipping-carrier-group-heading');
+    expect(carrierPanel).toContain('class="card orders-card shipping-carrier-config-card"');
+    expect(carrierPanel).toContain('class="orders-card-heading"');
+    expect(carrierPanel).toContain('id="mipaquete-config-form"');
     expect(html).toContain('class="orders-section-kicker"');
     expect(html).toContain('class="orders-result-count"');
     const municipalities = shipping();
@@ -151,6 +158,12 @@ describe('admin shipping presentation', () => {
     expect(shippingCss).not.toContain('.shipping-heading h1');
     expect(shippingCss).not.toContain('.shipping-action {');
     expect(shippingCss).toContain('.shipping-table:not(.orders-table)');
+    expect(shippingCss).toContain('.shipping-carrier-config-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(shippingCss).toContain('.shipping-carrier-config-form :is(input,select) { box-sizing:border-box; width:100%; min-width:0; }');
+    expect(shippingCss).toContain('.shipping-carrier-integrations { width:100%; max-width:none; }');
+    expect(shippingCss).toContain('[data-shipping-panel="carriers"] .shipping-carrier-config-form { grid-template-columns:minmax(0,1fr); gap:14px; }');
+    expect(shippingCss).toContain('.shipping-carrier-config-actions > .orders-button { min-width:180px; }');
+    expect(shippingCss).toContain('[data-shipping-panel="carriers"] .shipping-carrier-config-actions > .orders-button { width:100%; }');
     expect(shippingCss).toContain('.shipping-locations-page-card .orders-table { min-width:760px; }');
     expect(shippingCss).toContain('@media(max-width:760px)');
     expect(shippingCss).toContain('color:var(--vs-admin-muted); font-size:12px; line-height:1.5;');
