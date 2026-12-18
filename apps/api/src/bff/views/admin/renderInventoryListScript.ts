@@ -17,6 +17,8 @@ export function renderInventoryListScript(): string {
       document.getElementById('inv-kpi-available').textContent = Number(summary.availableUnits || 0).toLocaleString('es-CO');
       document.getElementById('inv-kpi-reserved').textContent = Number(summary.reservedUnits || 0).toLocaleString('es-CO');
       document.getElementById('inv-kpi-low').textContent = totalAlerts.toLocaleString('es-CO');
+      const resultCount = document.getElementById('inventory-result-count');
+      if (resultCount) resultCount.textContent = Number(meta.total || 0).toLocaleString('es-CO') + ' productos';
       document.querySelectorAll('[data-inventory-count]').forEach(node => {
         const level = node.dataset.inventoryCount;
         node.textContent = String(level === 'all' ? summary.skuCount || 0 : level === 'out' ? summary.outOfStockCount || 0 : summary.lowStockCount || 0);
@@ -49,11 +51,11 @@ export function renderInventoryListScript(): string {
       const sku = product.sku || stock.productId;
       const available = availableStock(stock);
       const level = inventoryLevel(stock);
-      const state = level === 'out' ? ['Agotado', '#fbe9e7', '#a8231b', '#c0392b'] : level === 'low' ? ['Stock bajo', '#fcf1dc', '#7a4f00', '#c58a12'] : ['En stock', '#e6f4ec', '#136b3e', '#2e8b5a'];
+      const state = level === 'out' ? ['Agotado', 'out'] : level === 'low' ? ['Stock bajo', 'low'] : ['En stock', 'ok'];
       const barWidth = Math.max(0, Math.min(100, Math.round(available / (INVENTORY_ALERT_LIMIT * 3) * 100)));
       return '<tr><td><div class="inventory-product"><strong>' + escapeHtml(name) + '</strong><small><code>' + escapeHtml(sku) + '</code>' + (product.brand ? ' · ' + escapeHtml(product.brand) : '') + '</small></div></td>' +
-        '<td><div class="inventory-stock-cell"><strong>' + Number(stock.quantity) + ' uds</strong><small>Reservado ' + Number(stock.reservedQuantity) + ' · Disponible ' + available + '</small><span class="inventory-stock-meter" aria-label="' + available + ' unidades disponibles"><span style="width:' + barWidth + '%;background:' + state[3] + '"></span></span></div></td>' +
-        '<td class="inventory-threshold">&lt; ' + INVENTORY_ALERT_LIMIT + ' uds</td><td><span class="inventory-badge" style="background:' + state[1] + ';color:' + state[2] + '">' + state[0] + '</span></td>' +
+        '<td><div class="inventory-stock-cell"><strong>' + Number(stock.quantity) + ' uds</strong><small>Reservado ' + Number(stock.reservedQuantity) + ' · Disponible ' + available + '</small><span class="inventory-stock-meter inventory-stock-meter--' + state[1] + '" aria-label="' + available + ' unidades disponibles"><span class="inventory-stock-meter-fill" style="width:' + barWidth + '%"></span></span></div></td>' +
+        '<td class="inventory-threshold">&lt; ' + INVENTORY_ALERT_LIMIT + ' uds</td><td><span class="inventory-badge inventory-badge--' + state[1] + '">' + state[0] + '</span></td>' +
         '<td><button class="inventory-secondary-button" type="button" data-inventory-adjust="' + escapeHtml(stock.productId) + '" aria-haspopup="dialog">Ajustar<span class="sr-only"> stock de ' + escapeHtml(name) + '</span></button></td></tr>';
     }
 
