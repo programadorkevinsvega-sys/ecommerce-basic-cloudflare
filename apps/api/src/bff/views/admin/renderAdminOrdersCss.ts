@@ -14,6 +14,7 @@ export function renderAdminOrdersCss(): string {
        global evita repetir “Vega Store / Panel de administración” y duplicar
        la acción de actualizar que ya existe junto al título de la página. */
     .admin-main.orders-page-active .admin-topbar { display:none!important; }
+    .admin-main.contextual-admin-page .admin-topbar { display:none!important; }
     .admin-legacy-pane.orders-mode { min-height:0; border-radius:0; padding:0; background:transparent; color:var(--vs-admin-ink); }
     .orders-screen { max-width:1600px; margin:0 auto; color:var(--vs-admin-ink); font-family:inherit; }
     .orders-screen h1,.orders-screen h2,.orders-screen h3 { color:var(--vs-admin-ink); }
