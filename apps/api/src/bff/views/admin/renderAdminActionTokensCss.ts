@@ -52,7 +52,7 @@ export function renderAdminActionTokensCss(): string {
       border-radius:7px!important;
       padding:0 10px!important;
       background:#fff!important;
-      color:#394253!important;
+      color:var(--vs-admin-ink)!important;
       font-family:inherit!important;
       font-size:12px!important;
       font-weight:600!important;
@@ -98,9 +98,9 @@ export function renderAdminActionTokensCss(): string {
     #admin-legacy-tabs .shipping-actions .shipping-action.primary:hover:not(:disabled),
     #admin-legacy-tabs .shipping-locations-page-card .shipping-action.primary:hover:not(:disabled),
     #admin-legacy-tabs .invoice-actions .invoice-action.primary:hover:not(:disabled) {
-      border-color:#a9cbb5!important;
-      background:#dcece2!important;
-      color:#17452f!important;
+      border-color:var(--vs-admin-border-strong)!important;
+      background:var(--vs-admin-primary-soft)!important;
+      color:var(--vs-admin-primary-hover)!important;
     }
     #admin-legacy-tabs table .btn-action-hide:hover:not(:disabled) {
       border-color:var(--vs-admin-warning-border)!important;
