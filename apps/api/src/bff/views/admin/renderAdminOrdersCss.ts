@@ -25,7 +25,8 @@ export function renderAdminOrdersCss(): string {
     .orders-heading-copy>p:last-child { max-width:64ch; margin:8px 0 0; color:var(--vs-admin-muted); font-size:13px; line-height:1.55; }
     .orders-heading-actions { display:flex; flex-wrap:wrap; gap:9px; }
     .orders-button { display:inline-flex; min-height:40px; align-items:center; justify-content:center; gap:9px; border:1px solid transparent; border-radius:7px; padding:0 14px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:background .15s ease,border-color .15s ease,color .15s ease; }
-    .orders-button svg { width:16px; height:16px; flex:none; }\n    .orders-button:disabled { opacity:.55; cursor:not-allowed; }
+    .orders-button svg { width:16px; height:16px; flex:none; }
+    .orders-button:disabled { opacity:.55; cursor:not-allowed; }
     .orders-button--primary { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary); color:#fff; }
     .orders-button--primary:hover { border-color:var(--vs-admin-primary-hover); background:var(--vs-admin-primary-hover); }
     .orders-button--secondary { border-color:var(--vs-admin-border-strong); background:var(--vs-admin-surface); color:var(--vs-admin-ink); }
