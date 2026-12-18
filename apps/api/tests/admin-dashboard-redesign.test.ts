@@ -67,7 +67,7 @@ describe('admin dashboard presentation', () => {
     expect(summary).toContain(renderAdminIcon(Bell));
     expect(summary).toContain('aria-label="Abrir Pedidos y revisar novedades operativas"');
     expect(summary).toContain('id="notification-bell-badge"');
-    expect(summary).not.toContain('<path d="M18 8a6a6a6');
+    expect(summary).not.toContain('<path d="M18 8a6a6 0 0 0-12 0c0 7-3 7-3 9');
   });
 
   it('escapes administrator labels in both the shell and navigation profile', () => {
