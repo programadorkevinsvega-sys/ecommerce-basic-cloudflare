@@ -59,7 +59,7 @@ export function renderInventoryAdminScript(): string {
       const color = delta >= 0 ? ['#e6f4ec', '#136b3e'] : ['#eef0f4', '#3e4656'];
       const date = new Date(log.createdAt).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
       return '<li><span class="inventory-movement-kind" style="background:' + color[0] + ';color:' + color[1] + '">Ajuste</span>' +
-        '<span class="inventory-movement-copy"><strong>Ajuste de inventario</strong><small>Stock: ' + previous + ' → ' + current + ' uds · ' + escapeHtml(date) + '</small></span>' +
+        '<span class="inventory-movement-copy"><strong>Ajuste de inventario</strong><small>Stock: ' + previous + ' a ' + current + ' uds · ' + escapeHtml(date) + '</small></span>' +
         '<span class="inventory-movement-delta">' + (delta > 0 ? '+' : '') + delta + '</span></li>';
     }
 
