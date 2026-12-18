@@ -6,7 +6,7 @@ export function renderAdminOrderDetailModal(): string {
         <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid var(--border, #334155); padding-bottom:1rem; margin-bottom:1.25rem;">
           <div>
             <h3 style="margin:0; font-size:1.3rem; display:flex; align-items:center; gap:0.5rem;">
-              <span>📦 Pedido</span>
+              <span>Pedido</span>
               <code id="modal-order-id" style="color:#38bdf8;">#---</code>
             </h3>
             <div id="modal-order-date" style="font-size:0.8rem; color:var(--muted, #94a3b8); margin-top:0.3rem;">--</div>
@@ -53,7 +53,7 @@ export function renderAdminOrderDetailModal(): string {
         </div>
 
         <!-- Artículos Comprados -->
-        <h4 style="margin:0 0 0.75rem 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.05em;">🛍️ Artículos Comprados</h4>
+        <h4 style="margin:0 0 0.75rem 0; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.05em;">Artículos comprados</h4>
         <div style="overflow-x:auto; margin-bottom:1.5rem; border:1px solid var(--border, #334155); border-radius:8px;">
           <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
             <thead>
