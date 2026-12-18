@@ -41,6 +41,9 @@ importers:
       hono:
         specifier: ^4.13.16
         version: 4.13.18
+      lucide-static:
+        specifier: ^1.93.0
+        version: 1.93.0
       pdf-lib:
         specifier: ^1.17.1
         version: 1.17.1
@@ -1050,6 +1053,9 @@ packages:
   lru-cache@11.6.0:
     resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
+
+  lucide-static@1.93.0:
+    resolution: {integrity: sha512-8DDSwY2UG8jX19WMYLoLbpKphvJiRDcTua4E6S/vk6/HeMh6HupR49I5+UwYzIHvzS54Uoj+m719+O3cwzv09w==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
@@ -3468,6 +3474,9 @@ snapshots:
 
 
 
+
+
+  lucide-static@1.93.0: {}
 
 
   magic-string@0.30.21:
