@@ -59,7 +59,7 @@ describe('admin orders presentation', () => {
     for (const icon of [RefreshCw, Download, Search, Inbox]) {
       expect(html).toContain(renderAdminIcon(icon));
     }
-    expect(html).toContain('aria-hidden="true" focusable="false"');
+    expect(html).toContain('<svg aria-hidden="true" focusable="false"');
     expect(html).not.toContain('function icon(name:');
   });
 
