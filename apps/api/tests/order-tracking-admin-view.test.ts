@@ -16,7 +16,11 @@ describe('order tracking admin interface', () => {
     expect(renderOrderTrackingAdminScript()).toContain('/api/v1/admin/shipping/mipaquete/orders/');
     expect(renderOrderTrackingAdminScript()).toContain('Pendiente de confirmación');
     expect(renderOrderTrackingAdminCss()).toContain('width:min(980px,calc(100vw - 40px))');
-    expect(renderOrderTrackingAdminCss()).toContain('background:#fff!important; color:#151a23!important');
+    expect(renderOrderTrackingAdminCss()).toContain('background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important');
+    expect(renderOrderTrackingAdminCss()).toContain('var(--vs-admin-border)');
+    expect(section).toContain('class="orders-heading"');
+    expect(section).toContain('class="orders-filters tracking-admin-filters"');
+    expect(section).toContain('class="orders-button orders-button--primary"');
     expect(() => new Function(renderOrderTrackingAdminScript())).not.toThrow();
   });
 });
