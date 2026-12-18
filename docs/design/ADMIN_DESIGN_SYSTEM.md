@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.2 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 1.3 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -171,6 +171,13 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 - Mantener el orden del ciclo operativo.
 - En móvil, la fila puede desplazarse horizontalmente; debe permanecer claro cuál es la selección.
 
+### Acciones por fila en tablas
+- Cuando una fila tenga una acción de detalle y un control de cambio de estado, deben alinearse horizontalmente en una sola fila cuando el ancho disponible lo permita.
+- Definir una columna de acciones con ancho suficiente y una distribución explícita (grid/flex) para evitar que estilos globales de formularios fuercen controles al 100% y los apilen.
+- Mantener alturas equivalentes, separación constante y jerarquía clara: acción secundaria compacta + selector de estado.
+- En móvil, usar el ancho completo de la tarjeta; conservar ambos controles en paralelo mientras quepan y apilarlos solo cuando el viewport no permita una interacción cómoda.
+- Los selectores del administrador deben mantener el esquema claro de la paleta, sin interfaces nativas oscuras que rompan el lenguaje visual.
+
 ### Tablas
 - Encabezados compactos, con mayúsculas moderadas y tracking controlado.
 - Importes alineados a la derecha y con numerales tabulares.
@@ -287,3 +294,4 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | 1.0 | Primera especificación del sistema Enterprise Retail Operations y piloto de Pedidos |
 | 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
 | 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
+| 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |
