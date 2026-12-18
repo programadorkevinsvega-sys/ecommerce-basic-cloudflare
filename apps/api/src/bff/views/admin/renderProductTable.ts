@@ -35,7 +35,7 @@ export function renderProductRows(products: ProductAdminListItem[]): string {
     });
     const allowsCashOnDelivery = p.allowsCashOnDelivery;
     const imageMediaId = p.imageMediaId;
-    const cod = allowsCashOnDelivery ? '✅ Sí' : '❌ No';
+    const cod = allowsCashOnDelivery ? 'Sí' : 'No';
     const statusBadge = p.status === 'published'
       ? '<span class="badge badge-published">Publicado</span>'
       : p.status === 'draft'
