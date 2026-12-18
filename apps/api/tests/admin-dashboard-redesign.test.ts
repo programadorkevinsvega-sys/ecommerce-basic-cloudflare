@@ -62,6 +62,7 @@ describe('admin dashboard presentation', () => {
     expect(css).toContain('.admin-sidebar.mobile-nav-open .admin-nav { display:block;');
     expect(script).toContain("window.matchMedia?.('(max-width: 760px)').matches");
     expect(script).toContain("event.key === 'Escape'");
+    expect(script).toContain('setMobileNavigationOpen(false, true);');
     expect(() => new Function(script)).not.toThrow();
   });
 
