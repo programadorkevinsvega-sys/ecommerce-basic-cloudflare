@@ -1,3 +1,5 @@
+import { Download, Inbox, RefreshCw, Search } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 import { renderAdminOrderDetailModal } from './renderAdminOrderDetailModal.js';
 
 export function renderOrdersManagementSection(): string {
@@ -9,8 +11,8 @@ export function renderOrdersManagementSection(): string {
         <p>Supervisa cada compra y gestiona su preparación, despacho y pago desde un solo lugar.</p>
       </div>
       <div class="orders-heading-actions">
-        <button class="orders-button orders-button--secondary" id="orders-refresh" type="button">${icon('refresh')}<span>Actualizar lista</span></button>
-        <button class="orders-button orders-button--primary" id="orders-export" type="button">${icon('download')}<span>Exportar página</span></button>
+        <button class="orders-button orders-button--secondary" id="orders-refresh" type="button">${renderAdminIcon(RefreshCw)}<span>Actualizar lista</span></button>
+        <button class="orders-button orders-button--primary" id="orders-export" type="button">${renderAdminIcon(Download)}<span>Exportar página</span></button>
       </div>
     </header>
 
@@ -29,7 +31,7 @@ export function renderOrdersManagementSection(): string {
 
       <div class="orders-filters" aria-label="Filtros de pedidos">
         <label class="orders-search">
-          ${icon('search')}
+          ${renderAdminIcon(Search)}
           <span class="sr-only">Buscar por pedido, cliente o teléfono</span>
           <input id="orders-search" type="search" placeholder="N.º de pedido, cliente o teléfono" autocomplete="off">
         </label>
@@ -55,7 +57,7 @@ export function renderOrdersManagementSection(): string {
       </div>
 
       <div id="orders-empty" class="orders-empty" role="status" aria-live="polite" hidden>
-        <span class="orders-empty-icon" aria-hidden="true">${icon('inbox')}</span>
+        <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(Inbox)}</span>
         <h3>No encontramos pedidos</h3>
         <p>No hay resultados para los filtros seleccionados. Ajusta la búsqueda o limpia los filtros para consultar otros pedidos.</p>
         <button class="orders-button orders-button--secondary" id="orders-reset-empty" type="button">Limpiar filtros</button>
@@ -91,12 +93,3 @@ function statusTab(status: string, label: string): string {
     label + '</button>';
 }
 
-function icon(name: 'refresh' | 'search' | 'download' | 'inbox'): string {
-  const paths: Record<typeof name, string> = {
-    refresh: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-    download: '<path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/>',
-    inbox: '<path d="M4 4h16l2 11v4H2v-4L4 4Z"/><path d="M2 14h5l2 3h6l2-3h5"/>',
-  };
-  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths[name] + '</svg>';
-}
