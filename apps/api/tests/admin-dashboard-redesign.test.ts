@@ -65,7 +65,7 @@ describe('admin dashboard presentation', () => {
   it('uses the official Lucide bell for real operational notifications and exposes its actual destination', () => {
     const summary = renderAdminSummarySection(props);
     expect(summary).toContain(renderAdminIcon(Bell));
-    expect(summary).toContain('aria-label="Abrir Pedidos y revisar novedades operativas"');
+    expect(summary).toContain('aria-label="Abrir Pedidos"');
     expect(summary).toContain('id="notification-bell-badge"');
     expect(summary).not.toContain('<path d="M18 8a6 0 0 0-12 0c0 7-3 7-3 9');
   });
