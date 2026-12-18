@@ -1,6 +1,8 @@
 import type { CategoryDto } from '../../gateways/catalog/CatalogGateway.js';
 import type { ProductAdminListItem } from '../../../modules/catalog/domain/ports/ProductAdminListItem.js';
 import type { AnnouncementItemDto, BannerItemDto } from '../../gateways/storefront/StorefrontGateway.js';
+import { Bell } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 
 interface AdminSummaryProps {
   products: ProductAdminListItem[];
@@ -15,7 +17,7 @@ export function renderAdminSummarySection(props: AdminSummaryProps): string {
     <header class="summary-heading"><div class="summary-title-group"><h1 id="summary-title">Resumen</h1><span class="summary-sample-label">Datos operativos</span><p id="summary-date-caption">Pedidos disponibles · últimos 30 días</p></div>
       <div class="summary-toolbar">      <label class="summary-search"><span class="sr-only">Buscar pedido, cliente o ciudad</span><input id="summary-search" type="search" placeholder="Buscar pedido, cliente o ciudad" /></label>
         <label class="summary-range-label"><span class="sr-only">Rango del resumen</span><select id="summary-range"><option value="30">Últimos 30 días</option><option value="7">Últimos 7 días</option><option value="90">Últimos 90 días</option></select></label>
-        <button class="summary-icon-button" type="button" data-admin-summary-action="orders" aria-label="Notificaciones"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notification-bell-badge" class="notification-badge" style="display:none">0</span></button>
+        <button class="summary-icon-button" type="button" data-admin-summary-action="orders" aria-label="Abrir Pedidos y revisar novedades operativas" title="Abrir Pedidos y revisar novedades operativas">${renderAdminIcon(Bell)}<span id="notification-bell-badge" class="notification-badge" style="display:none">0</span></button>
         <button class="summary-export-button" type="button" data-admin-summary-action="export">Exportar informe</button>
       </div>
     </header>
