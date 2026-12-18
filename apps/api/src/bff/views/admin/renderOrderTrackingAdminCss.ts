@@ -6,7 +6,7 @@ export function renderOrderTrackingAdminCss(): string {
     #admin-legacy-tabs .tracking-admin-filters label:not(.orders-search),
     #admin-legacy-tabs .tracking-admin-dialog label { display:flex; flex-direction:column; gap:7px; margin:0; color:var(--vs-admin-muted); font-size:12px; font-weight:650; }
     #admin-legacy-tabs .tracking-admin-filters input,
-    #admin-legacy-tabs .tracking-admin-filters select,
+    #admin-legacy-tabs .tracking-admin-filters select { box-sizing:border-box; width:100%; min-height:39px; margin:0; border:1px solid var(--vs-admin-border-strong)!important; border-radius:6px; padding:0 10px; background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important; color-scheme:light; font:inherit; font-size:12px; box-shadow:none; }
     #admin-legacy-tabs .tracking-admin-dialog input:not([type="hidden"]),
     #admin-legacy-tabs .tracking-admin-dialog select { box-sizing:border-box; width:100%; min-height:44px; margin:0; border:1px solid var(--vs-admin-border-strong)!important; border-radius:6px; padding:9px 12px; background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important; color-scheme:light; font:inherit; font-size:12px; box-shadow:none; }
     #admin-legacy-tabs .tracking-admin-filters input::placeholder,
@@ -18,7 +18,7 @@ export function renderOrderTrackingAdminCss(): string {
     #admin-legacy-tabs .tracking-admin-filters button { min-height:40px; padding:0 14px; }
     #admin-legacy-tabs .tracking-admin-filters .orders-search { position:relative; display:flex; min-width:0; min-height:39px; flex-direction:row; align-items:center; }
     #admin-legacy-tabs .tracking-admin-filters .orders-search svg { position:absolute; top:50%; left:12px; width:16px; height:16px; transform:translateY(-50%); pointer-events:none; }
-    #admin-legacy-tabs .tracking-admin-filters .orders-search input { padding-left:37px; }
+    #admin-legacy-tabs .tracking-admin-filters .orders-search input { padding:0 12px 0 37px; }
     #admin-legacy-tabs .tracking-admin-table { min-width:900px; }
     #admin-legacy-tabs dialog.tracking-admin-dialog { box-sizing:border-box; width:min(980px,calc(100vw - 40px)); max-width:none; max-height:min(92dvh,900px); margin:auto; overflow:auto; border:1px solid var(--vs-admin-border)!important; border-radius:10px!important; padding:0; background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important; color-scheme:light; box-shadow:0 20px 56px var(--vs-admin-modal-shadow)!important; }
     #admin-legacy-tabs dialog.tracking-admin-dialog::backdrop { background:rgba(27,41,33,.42); backdrop-filter:blur(2px); }
