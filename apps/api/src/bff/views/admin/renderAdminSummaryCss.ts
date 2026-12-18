@@ -58,7 +58,7 @@ export function renderAdminSummaryCss(): string {
     .summary-panel th { padding:10px 9px; border-bottom:1px solid var(--vs-admin-border); color:var(--vs-admin-muted); font-size:10px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
     .summary-panel td { padding:11px 9px; border-bottom:1px solid var(--vs-admin-border); color:var(--vs-admin-ink); font-size:12px; line-height:1.4; white-space:nowrap; }
     .summary-panel tbody tr:last-child td { border-bottom:0; }
-    .summary-panel code { color:var(--vs-admin-primary); font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; font-variant-numeric:tabular-nums; }
+    .summary-panel code { color:var(--vs-admin-primary); font-family:var(--vs-admin-font-mono); font-size:11px; font-variant-numeric:tabular-nums; }
     .summary-panel td strong { color:var(--vs-admin-ink); font-weight:650; }
     .summary-order-total { color:var(--vs-admin-ink)!important; font-weight:750; font-variant-numeric:tabular-nums; }
     .summary-status { display:inline-flex; min-height:25px; align-items:center; border-radius:5px; padding:0 9px; background:var(--vs-admin-surface-soft); color:var(--vs-admin-muted); font-size:11px; font-weight:700; white-space:nowrap; }

@@ -1,84 +1,82 @@
 import { describe, expect, it } from 'vitest';
 import { Download, RefreshCw, Search, X } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
-import { renderInventoryDashboardCss } from '../src/bff/views/admin/renderInventoryDashboardCss.js';
+import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashboardCss.js';
+import { renderAdminModuleDesignSystemCss } from '../src/bff/views/admin/renderAdminModuleDesignSystemCss.js';
 import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
+import { renderInventoryDashboardCss } from '../src/bff/views/admin/renderInventoryDashboardCss.js';
 import { renderInventoryManagementSection } from '../src/bff/views/admin/renderInventoryManagementSection.js';
 import { renderInventoryAdminScript } from '../src/bff/views/admin/renderInventoryAdminScript.js';
 import { renderInventoryListScript } from '../src/bff/views/admin/renderInventoryListScript.js';
 import { renderInventoryAdjustScript } from '../src/bff/views/admin/renderInventoryAdjustScript.js';
 
 describe('admin inventory presentation', () => {
-  it('renders the inventory overview, filters, stock table, movement list, and adjustment modal', () => {
+  it('reuses the exact Orders components for page heading, filters, tabs and action buttons', () => {
     const html = renderInventoryManagementSection();
-    expect(html).toContain('id="inv-kpi-total"');
-    expect(html).toContain('data-inventory-level="low"');
-    expect(html).toContain('id="inventory-search"');
-    expect(html).toContain('id="inventory-table-body"');
-    expect(html).toContain('id="inventory-movements"');
-    expect(html).toContain('role="dialog"');
-    expect(html).toContain('name="inventory-movement-type"');
-    expect(html).toContain('id="inv-adjust-quantity"');
-    expect(html).toContain('id="inv-adjust-preview"');
-    expect(html).toContain(renderAdminIcon(Search));
-    expect(html).toContain(renderAdminIcon(X));
-    expect(html).not.toContain('<circle cx="11" cy="11" r="7"');
-    expect(html).not.toContain('<path d="M6 6l12 12');
-  });
-
-  it('uses the same contextual heading and actions as Orders', () => {
-    const html = renderInventoryManagementSection();
-    expect(html).toContain('OPERACIÓN COMERCIAL');
-    expect(html).toContain('EXISTENCIAS');
+    expect(html).toContain('class="orders-heading"');
+    expect(html).toContain('class="orders-heading-copy"');
+    expect(html).toContain('class="orders-eyebrow"');
     expect(html).toContain('<h1 id="inventory-title">Inventario</h1>');
-    expect(html).toContain('id="inventory-refresh"');
-    expect(html).toContain('id="inventory-export"');
-    expect(html).toContain(renderAdminIcon(RefreshCw));
-    expect(html).toContain(renderAdminIcon(Download));
+    expect(html).toContain('class="orders-heading-actions"');
     expect(html).toContain('class="orders-button orders-button--secondary"');
     expect(html).toContain('class="orders-button orders-button--primary"');
-    expect(html).toContain('id="inventory-list-title">Stock por producto</h2>');
-    expect(html).toContain('No encontramos productos');
-    expect(html).toContain('Limpiar filtros');
-    expect(html).toContain('<th scope="col">Producto</th>');
+    expect(html).toContain('class="orders-card-heading"');
+    expect(html).toContain('class="orders-section-kicker"');
+    expect(html).toContain('class="orders-status-tabs"');
+    expect(html).toContain('class="orders-status-tab selected"');
+    expect(html).toContain('class="orders-filters"');
+    expect(html).toContain('class="orders-search"');
+    expect(html).toContain('class="admin-pagination"');
+    expect(html).not.toContain('class="inventory-heading"');
+    expect(html).not.toContain('class="inventory-filter-tab');
+    expect(html).not.toContain('class="inventory-search"');
   });
 
-  it('applies the documented green-neutral palette and normalizes Lucide icon sizing', () => {
+  it('renders only official Lucide Static 1.93.0 icons through the shared helper', () => {
+    const html = renderInventoryManagementSection();
+    for (const icon of [Download, RefreshCw, Search, X]) {
+      expect(html).toContain(renderAdminIcon(icon));
+    }
+    expect(html.match(/<svg aria-hidden="true" focusable="false"/g)).toHaveLength(4);
+    expect(html).not.toMatch(/<svg(?! aria-hidden="true" focusable="false")/);
+    expect(html).not.toContain('>🔍<');
+    expect(html).not.toContain('>↻<');
+  });
+
+  it('uses the same typography, icon scale and button dimensions as Orders', () => {
+    const ordersCss = renderAdminOrdersCss();
+    const inventoryCss = renderInventoryDashboardCss();
+    const sharedCss = renderAdminModuleDesignSystemCss();
+    expect(ordersCss).toContain('--vs-admin-font-sans:system-ui,-apple-system,BlinkMacSystemFont');
+    expect(ordersCss).toContain('--vs-admin-font-mono:ui-monospace,SFMono-Regular');
+    expect(ordersCss).toContain('.orders-heading h1 { margin:0; font-size:30px;');
+    expect(ordersCss).toContain('.orders-button { display:inline-flex; min-height:40px;');
+    expect(ordersCss).toContain('.orders-button svg { width:16px; height:16px; flex:none; }');
+    expect(ordersCss).toContain('.orders-button:disabled { opacity:.55; cursor:not-allowed; }');
+    expect(ordersCss).toContain('.orders-search svg { position:absolute; left:12px; width:16px; height:16px;');
+    expect(inventoryCss).toContain('.inventory-modal-close svg { width:18px; height:18px; }');
+    expect(inventoryCss).toContain('.inventory-table .inventory-row-action { min-height:34px;');
+    expect(inventoryCss).not.toContain('.inventory-heading');
+    expect(inventoryCss).not.toContain('.inventory-primary-button');
+    expect(inventoryCss).not.toContain('.inventory-secondary-button');
+    expect(inventoryCss).not.toContain('.inventory-search svg');
+    expect(sharedCss).toContain('font-size:30px!important');
+    expect(sharedCss).toContain('font-size:27px!important');
+    expect(sharedCss).toContain('font-size:25px!important');
+    expect(renderAdminDashboardCss()).toContain('font-family:var(--vs-admin-font-sans); font-size:13px; line-height:1.5;');
+    expect(renderAdminDashboardCss()).not.toContain('Hanken Grotesk');
+    expect(renderAdminDashboardCss()).not.toContain('IBM Plex Mono');
+    expect(ordersCss).not.toContain('IBM Plex Mono');
+    expect(inventoryCss).not.toContain('IBM Plex Mono');
+  });
+
+  it('keeps stock states semantic and preserves empty, loading and pagination states', () => {
     const css = renderInventoryDashboardCss();
-    expect(renderAdminOrdersCss()).toContain('--vs-admin-primary:#18563b');
-    expect(renderAdminOrdersCss()).toContain('--vs-admin-danger-border:#efcfcc');
-    expect(renderAdminOrdersCss()).toContain('--vs-admin-modal-shadow:rgba(27,41,33,.28)');
-    expect(css).toContain('--border:var(--vs-admin-border)');
-    expect(css).toContain('--vs-admin-primary');
-    expect(css).not.toContain('--vs-admin-primary:#18563b');
-    expect(css).toContain('.inventory-primary-button { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary); color:#fff; }');
-    expect(css).toContain('.inventory-search svg { position:absolute; left:12px; width:16px; height:16px; pointer-events:none; }');
-    expect(css).toContain('.inventory-modal-close svg { width:18px; height:18px; }');
-    expect(css).toContain('.inventory-card-heading');
-    expect(css).toContain('#admin-legacy-tabs .inventory-screen .inventory-filter-tab.selected { border-bottom-color:var(--vs-admin-primary);');
+    const listScript = renderInventoryListScript();
     expect(css).toContain('.inventory-badge--low { background:var(--vs-admin-warning-bg); color:var(--vs-admin-warning); }');
     expect(css).toContain('.inventory-stock-meter--out .inventory-stock-meter-fill { background:var(--vs-admin-danger); }');
-    expect(css).toContain('.inventory-heading-actions .orders-button { min-height:40px; }');
-    expect(css).toContain('.inventory-list .taxonomy-pagination[hidden] { display:none!important; }');
-    expect(css).toContain('@media(max-width:760px)');
-  });
-
-  it('keeps the existing inventory routes and safely previews absolute stock adjustments', () => {
-    const script = renderInventoryAdminScript() + renderInventoryListScript() + renderInventoryAdjustScript();
-    expect(() => new Function(script)).not.toThrow();
-    expect(script).toContain("/api/v1/admin/inventory/adjust");
-    expect(script).toContain('targetQuantity, reason');
-    expect(script).toContain("/api/v1/admin/inventory?");
-    expect(script).toContain("/api/v1/admin/audit");
-    expect(script).toContain("document.getElementById('inventory-refresh')");
-    expect(script).toContain("setAttribute('aria-busy', 'true')");
-    expect(script).toContain("resultCount.textContent = 'No disponible'");
-    expect(script).toContain('inventory-movement-kind--increase');
-    expect(script).toContain('stock.quantity + value');
-    expect(script).toContain('stock.quantity - value');
-    expect(script).toContain('target < Number(stock?.reservedQuantity || 0)');
-    expect(script).not.toContain('BASE =');
-    const listScript = renderInventoryListScript();
+    expect(css).toContain('.inventory-tab-count');
+    expect(css).toContain('.inventory-list .admin-pagination[hidden] { display:none!important; }');
     expect(listScript).toContain("inventory-badge inventory-badge--' + state[1]");
     expect(listScript).toContain('inventory-stock-meter-fill');
     expect(listScript).toContain('const noResults = items.length === 0 && Number(meta.total || 0) === 0;');
@@ -86,5 +84,23 @@ describe('admin inventory presentation', () => {
     expect(listScript).not.toContain('#fbe9e7');
     expect(listScript).not.toContain('#fcf1dc');
     expect(listScript).not.toContain('#e6f4ec');
+  });
+
+  it('preserves inventory routes, absolute stock adjustments and audit requirements', () => {
+    const script = renderInventoryAdminScript() + renderInventoryListScript() + renderInventoryAdjustScript();
+    expect(() => new Function(script)).not.toThrow();
+    expect(script).toContain('/api/v1/admin/inventory/adjust');
+    expect(script).toContain('targetQuantity, reason');
+    expect(script).toContain('/api/v1/admin/inventory?');
+    expect(script).toContain('/api/v1/admin/audit');
+    expect(script).toContain("document.getElementById('inventory-refresh')");
+    expect(script).toContain("setAttribute('aria-busy', 'true')");
+    expect(script).toContain("resultCount.textContent = 'No disponible'");
+    expect(script).toContain('inventory-movement-kind--increase');
+    expect(script).toContain('stock.quantity + value');
+    expect(script).toContain('stock.quantity - value');
+    expect(script).toContain('target < Number(stock?.reservedQuantity || 0)');
+    expect(script).toContain('class="orders-button orders-button--secondary inventory-row-action"');
+    expect(script).not.toContain('BASE =');
   });
 });

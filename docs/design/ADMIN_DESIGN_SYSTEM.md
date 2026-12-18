@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.9 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
+**Versión:** 2.0 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -88,9 +88,11 @@ La paleta base combina superficies neutras con un verde profundo. El verde se ut
 
 ## 4. Tipografía
 
-**Familia principal:** Hanken Grotesk, con fallback a system-ui, -apple-system y Segoe UI. Se conserva la familia que ya utiliza el administrador para evitar introducir una dependencia tipográfica remota.
+**Familia principal:** stack de sistema compartido: `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`. El repositorio no contiene un archivo de Hanken Grotesk ni una regla `@font-face`; declarar ese nombre sin cargar la fuente hacía que cada navegador dependiera de sus fuentes instaladas. No se descargan fuentes remotas.
 
-**Familia monoespaciada:** IBM Plex Mono, con fallback a ui-monospace, exclusivamente para identificadores técnicos, referencias y códigos.
+**Familia monoespaciada:** stack disponible del sistema: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`, exclusivamente para identificadores técnicos, referencias y códigos.
+
+Ambos stacks se declaran una sola vez como `--vs-admin-font-sans` y `--vs-admin-font-mono` en los tokens compartidos. Las páginas y componentes heredan estas variables; ningún módulo define una familia tipográfica paralela.
 
 ### Escala tipográfica
 
@@ -372,4 +374,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
 | 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador del Resumen y corrige su nombre accesible |
 | 1.7 | Aplica a Resumen el encabezado contextual de Pedidos, elimina el topbar redundante y unifica controles y paleta mediante tokens compartidos |
-| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |\n| 1.9 | Refina Inventario con el encabezado y las acciones de Pedidos, filtros con indicador inferior, estados semánticos sin colores inline, controles de 40 px y reglas operativas documentadas |
+| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |\n| 1.9 | Refina Inventario con el encabezado y las acciones de Pedidos, filtros con indicador inferior, estados semánticos sin colores inline, controles de 40 px y reglas operativas documentadas |\n| 2.0 | Unifica Inventario con los mismos componentes de Pedidos; corrige especificidad del encabezado transversal y declara stacks tipográficos disponibles, compartidos y verificables sin fuentes remotas |
