@@ -97,7 +97,8 @@ export function renderAdminSummaryScript(): string {
         [summaryInventoryAlerts, 'Productos con stock bajo', 'Menos de 10 unidades disponibles', 'inventory', 'inventory'],
         [expiring, 'Banner por vencer', 'Finaliza en los próximos 3 días', 'storefront', 'storefront'],
       ];
-      root.innerHTML = items.map(([count, title, note, tab, kind]) => '<button type="button" class="summary-attention-item" data-summary-tab="' + tab + '"><span class="summary-attention-count ' + (Number(count) ? 'attention-' + kind : 'attention-none') + '">' + Number(count) + '</span><span><strong>' + title + '</strong><small>' + note + '</small></span><span class="summary-attention-chevron" aria-hidden="true">${attentionChevron}</span></button>').join('');
+      root.innerHTML = items.map(([count, title, note, tab, kind]) => '<button type="button" class="summary-attention-item" data-summary-tab="' + tab + '"><span class="summary-attention-count ' + (Number(count) ? 'attention-' + kind : 'attention-none') + '">' + Number(count) + '</span><span><strong>' + title + '</strong><small>' + note + '</small></span><span class="summary-attention-chevron" aria-hidden="true"></span></button>').join('');
+      root.querySelectorAll('.summary-attention-chevron').forEach(icon => { icon.innerHTML = ${JSON.stringify(attentionChevron)}; });
     }
 
     async function loadAdminPaymentAttention() {
