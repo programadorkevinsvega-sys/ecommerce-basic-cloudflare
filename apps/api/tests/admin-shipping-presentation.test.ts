@@ -101,7 +101,7 @@ describe('admin shipping presentation', () => {
     expect(html).toContain('class="orders-button orders-button--danger orders-button--compact"');
     expect(html).not.toMatch(/class="(?:shipping-action|btn-primary|shipping-cancel-button)(?:\s|")/);
     expect(dynamicScripts).toContain('orders-button orders-button--secondary orders-button--compact');
-    expect(dynamicScripts).toContain('orders-button orders-button--primary orders-button--compact');
+    expect(dynamicScripts).not.toContain('orders-button orders-button--primary orders-button--compact');
     expect(dynamicScripts).not.toContain('class="shipping-action');
   });
 
