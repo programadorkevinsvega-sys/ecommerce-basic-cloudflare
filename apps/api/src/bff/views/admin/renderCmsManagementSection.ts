@@ -137,9 +137,9 @@ export function renderCmsManagementSection(pages: CmsPageDto[]): string {
 
       <!-- Modal de Confirmación para Eliminar Página -->
       <div id="cmsDeleteModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
-        <div style="background:#1e293b; border:1px solid #334155; border-radius:12px; padding:1.5rem; max-width:420px; width:90%; box-shadow:0 10px 25px rgba(0,0,0,0.5);">
-          <h3 style="margin-top:0; color:#f87171;">Confirmar eliminación</h3>
-          <p id="cmsDeleteModalText" style="color:#cbd5e1; font-size:0.95rem; margin-bottom:1.5rem;">¿Estás seguro de que deseas eliminar esta página? Esta acción no se puede deshacer.</p>
+        <div class="cms-delete-dialog">
+          <h3>Confirmar eliminación</h3>
+          <p id="cmsDeleteModalText">¿Estás seguro de que deseas eliminar esta página? Esta acción no se puede deshacer.</p>
           <div style="display:flex; gap:0.75rem; justify-content:flex-end;">
             <button type="button" class="btn-action" data-cms-control="close-delete" style="background:#475569; color:#fff;">Cancelar</button>
             <button type="button" class="btn-action btn-action-delete" id="cmsConfirmDeleteBtn" data-cms-control="confirm-delete">Eliminar Definitivamente</button>
