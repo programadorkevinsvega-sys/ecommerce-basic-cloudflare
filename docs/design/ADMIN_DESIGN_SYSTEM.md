@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.4 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 1.5 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -132,6 +132,8 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 - El encabezado de página contiene contexto, título, descripción breve y acciones.
 - La jerarquía esperada es: navegación global → contexto del módulo → tarea → filtros → resultados → acciones.
 - El encabezado global no debe competir con el título del módulo.
+- **No repetir el contexto obvio:** evitar rótulos como “VEGA STORE · ADMINISTRACIÓN” o “Panel de administración” cuando la navegación y el propio módulo ya dejan claro dónde está el usuario. Si una vista tiene encabezado contextual propio, ocultar el encabezado global redundante en esa vista.
+- No duplicar acciones globales y acciones de página. Si el módulo ya ofrece “Actualizar lista”, no mostrar además un segundo “Actualizar” genérico en el topbar.
 - La navegación secundaria y las acciones de fila deben tener estados hover y foco visibles.
 
 ## 7. Componentes
@@ -297,4 +299,4 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
 | 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
 | 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |
-| 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |
+| 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |\n| 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
