@@ -133,8 +133,10 @@ describe('admin shipping presentation', () => {
     expect((packageRows.match(/orders-button--compact/g) || [])).toHaveLength(4);
     expect(packageRows).toContain('data-label="Dimensiones internas"');
     expect(packageRows).toContain('data-label="Dimensiones externas"');
-    expect(renderMiPaqueteConfigScript()).toContain('data-label="Peso tara / máximo"');
-    expect(renderMiPaqueteConfigScript()).toContain('data-label="Acciones"');
+    const packageScript = renderMiPaqueteConfigScript();
+    expect(packageScript).toContain('data-label="Peso tara / máximo"');
+    expect(packageScript).toContain('data-label="Acciones"');
+    expect((packageScript.match(/data-package-action=/g) || [])).toHaveLength(4);
     const municipalityRows = renderShippingLocationRows([location], [zone]);
     expect((municipalityRows.match(/orders-button--compact/g) || [])).toHaveLength(3);
     expect(municipalityRows).toContain('class="shipping-row-actions"');
@@ -175,6 +177,7 @@ describe('admin shipping presentation', () => {
     expect(shippingCss).toContain('.shipping-package-page-card { width:100%; max-width:none; margin:0; padding:0; }');
     expect(shippingCss).toContain('.shipping-package-page-card .orders-table { min-width:1180px; }');
     expect(shippingCss).toContain('.shipping-package-page-card .shipping-row-actions { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(shippingCss).toContain('.shipping-package-page-card .shipping-row-actions>.orders-button { box-sizing:border-box; width:100%; min-width:0; justify-content:center; }');
     expect(shippingCss).toContain('.shipping-package-dialog .shipping-package-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(shippingCss).toContain('.shipping-package-dialog .shipping-package-grid input,.shipping-package-dialog .shipping-package-grid select');
     expect(shippingCss).toContain('.shipping-package-page-card .orders-table { min-width:0; }');
