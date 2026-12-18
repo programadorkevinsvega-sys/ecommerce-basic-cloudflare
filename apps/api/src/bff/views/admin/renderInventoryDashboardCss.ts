@@ -84,6 +84,7 @@ export function renderInventoryDashboardCss(): string {
     .inventory-modal-actions button { min-height:40px; }
     .inventory-adjust-error,.inventory-qty-help-error { color:var(--vs-admin-danger)!important; }
     .inventory-table-region:focus-visible { outline:3px solid var(--vs-admin-focus); outline-offset:2px; }
+    .inventory-list .taxonomy-pagination[hidden] { display:none!important; }
     @media(max-width:760px) {
       .inventory-heading { align-items:stretch; flex-direction:column; gap:16px; }
       .inventory-heading-actions { width:100%; }
