@@ -31,6 +31,9 @@ export function renderAdminOrdersCss(): string {
     .orders-button--primary:hover { border-color:var(--vs-admin-primary-hover); background:var(--vs-admin-primary-hover); }
     .orders-button--secondary { border-color:var(--vs-admin-border-strong); background:var(--vs-admin-surface); color:var(--vs-admin-ink); }
     .orders-button--secondary:hover { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary-soft); color:var(--vs-admin-primary); }
+    .orders-button--danger { border-color:var(--vs-admin-danger-border); background:var(--vs-admin-danger-bg); color:var(--vs-admin-danger); }
+    .orders-button--danger:hover:not(:disabled) { border-color:var(--vs-admin-danger); background:var(--vs-admin-danger-bg); color:var(--vs-admin-danger); }
+    .orders-button--compact { min-height:34px; gap:7px; padding:0 10px; font-size:11px; }
     .orders-card { overflow:hidden; border:1px solid var(--vs-admin-border); border-radius:10px; background:var(--vs-admin-surface); box-shadow:0 2px 8px #1b292108; }
     .orders-card-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding:20px 22px 14px; }
     .orders-card-heading .orders-section-kicker { margin-bottom:5px; }

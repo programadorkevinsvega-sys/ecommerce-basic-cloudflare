@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 2.0 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
+**Versión:** 2.1 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -351,6 +351,20 @@ Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y s
 5. Cada componente nuevo debe contemplar hover, focus, disabled, loading, vacío y error según aplique.
 6. Los cambios de UI deben incluir pruebas de renderizado o comportamiento cuando afecten estados dinámicos.
 7. Una ampliación del sistema debe actualizar esta guía en el mismo cambio de código.
+
+## 16. Aplicación en Envíos y cobertura
+
+Todas las vistas del área logística deben usar los componentes compartidos de Pedidos, sin crear una segunda biblioteca de encabezados o botones:
+
+- **Encabezados:** `.orders-heading`, `.orders-heading-copy`, `.orders-eyebrow` y `.orders-heading-actions`; título de escritorio a 30 px, 27 px en tablet y 25 px en móvil estrecho.
+- **Tarjetas:** `.orders-card`, `.orders-card-heading`, `.orders-section-kicker` y `.orders-result-count`.
+- **Acciones:** `.orders-button` con las variantes `--primary`, `--secondary`, `--danger` y `--compact`. Las acciones de fila usan 34 px de alto y se organizan en dos columnas cuando corresponda; las acciones principales y de formulario usan 40 px. No se permite `.shipping-action`, `.shipping-cancel-button` ni botones locales equivalentes.
+- **Búsqueda y filtros:** `.orders-filters` y `.orders-search`, con controles y foco del sistema compartido.
+- **Iconos:** únicamente Lucide Static 1.93.0, renderizado mediante `renderAdminIcon()`; acciones normales usan 16 px y cierre de diálogo 18 px. Sin emojis, SVG artesanales ni iconos generados.
+- **Tablas:** conservar el desplazamiento horizontal cuando columnas y acciones no puedan adaptarse a tarjetas sin perder contexto. Mantener `th`, `scope`, estados de carga, vacío y error.
+- **Responsive:** filtros y acciones pueden reorganizarse según el ancho disponible; no se deben apilar botones que puedan permanecer alineados de forma legible.
+
+Esta regla aplica a Envíos y cobertura, Municipios DANE, Transportadoras, Empaques, Seguimiento de pedidos e Imprimir guías. El refactor visual mantiene los identificadores DOM, atributos `data-*`, endpoints, permisos, payloads, paginación, estados de transportadora y operaciones de impresión. Toda modificación funcional requiere una tarea separada y pruebas específicas.
 
 ## 15. Cobertura transversal y siguientes mejoras
 

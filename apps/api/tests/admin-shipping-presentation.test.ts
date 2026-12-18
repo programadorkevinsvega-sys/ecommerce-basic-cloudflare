@@ -1,0 +1,172 @@
+import { describe, expect, it } from 'vitest';
+import { Plus, Printer, Search, X } from 'lucide-static';
+import type { CarrierIntegrationConfigDto, DivipolaLocationDto, ShippingZoneDto } from '../src/bff/gateways/shipping/ShippingGateway.js';
+import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
+import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
+import { renderAdminModuleDesignSystemCss } from '../src/bff/views/admin/renderAdminModuleDesignSystemCss.js';
+import { renderShippingInvoicesDashboardCss } from '../src/bff/views/admin/renderShippingInvoicesDashboardCss.js';
+import { renderOrderTrackingAdminCss } from '../src/bff/views/admin/renderOrderTrackingAdminCss.js';
+import { renderShippingManagementSection } from '../src/bff/views/admin/renderShippingManagementSection.js';
+import { renderShippingPackagesSection } from '../src/bff/views/admin/renderShippingPackagesSection.js';
+import { renderShippingLabelsAdminSection } from '../src/bff/views/admin/renderShippingLabelsAdminSection.js';
+import { renderOrderTrackingAdminSection } from '../src/bff/views/admin/renderOrderTrackingAdminSection.js';
+import { renderShippingFormsScript } from '../src/bff/views/admin/renderShippingFormsScript.js';
+import { renderShippingDirectoryScript } from '../src/bff/views/admin/renderShippingDirectoryScript.js';
+import { renderMiPaqueteConfigScript } from '../src/bff/views/admin/renderMiPaqueteConfigScript.js';
+import { renderOrderTrackingAdminScript } from '../src/bff/views/admin/renderOrderTrackingAdminScript.js';
+
+const zone: ShippingZoneDto = {
+  id: 'zone-medellin',
+  name: 'Medellín',
+  type: 'city',
+  priceInCents: 900000,
+  minEstimatedDays: 1,
+  maxEstimatedDays: 2,
+  allowsCashOnDelivery: true,
+  isActive: true,
+  locations: ['05001'],
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+};
+
+const location: DivipolaLocationDto = {
+  daneCode: '05001',
+  department: 'Antioquia',
+  municipality: 'Medellín',
+  type: 'municipality',
+  fullName: 'Medellín (Antioquia)',
+};
+
+const carrierConfig: CarrierIntegrationConfigDto = {
+  enabled: false,
+  originDaneCode: '05001',
+  packageWidthCm: null,
+  packageLengthCm: null,
+  packageHeightCm: null,
+  packageWeightKg: null,
+  declaredValueMode: 'sale_value',
+  cashOnDeliveryPaymentType: 101,
+  requestPickup: false,
+  selectionCriterion: 'price',
+  packageProfiles: [{
+    id: 'package-default',
+    name: 'Caja estándar',
+    innerWidthCm: 20,
+    innerLengthCm: 25,
+    innerHeightCm: 15,
+    outerWidthCm: 22,
+    outerLengthCm: 27,
+    outerHeightCm: 17,
+    tareWeightGrams: 120,
+    maxWeightGrams: 5000,
+    singleUnitProductIds: [],
+    isActive: true,
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+  }],
+  updatedAt: '2026-01-01T00:00:00.000Z',
+};
+
+describe('admin shipping presentation', () => {
+  const shipping = () => renderShippingManagementSection([zone], [location], carrierConfig);
+  const packages = () => renderShippingPackagesSection(carrierConfig);
+  const labels = () => renderShippingLabelsAdminSection();
+  const tracking = () => renderOrderTrackingAdminSection();
+
+  it('uses the shared Orders heading and card hierarchy across every shipping workspace', () => {
+    const html = [shipping(), packages(), labels(), tracking()].join('');
+    expect(html).toContain('class="shipping-screen orders-screen"');
+    expect(html).toContain('id="shipping-title">Envíos y cobertura</h1>');
+    expect(html).toContain('<h1>Municipios DANE</h1>');
+    expect(html).toContain('id="shipping-carriers-title">Transportadoras</h1>');
+    expect(html).toContain('<h1>Cajas y sobres</h1>');
+    expect(html).toContain('id="order-tracking-admin-title">Seguimiento de pedidos</h1>');
+    expect(html).toContain('id="shipping-labels-title">Imprimir guías</h1>');
+    expect(html).toContain('class="orders-card');
+    expect(html).toContain('class="orders-card-heading"');
+    expect(html).toContain('class="orders-section-kicker"');
+    expect(html).toContain('class="orders-result-count"');
+    expect(html).not.toContain('class="shipping-heading"');
+  });
+
+  it('uses shared primary, secondary and danger buttons in static and dynamic shipping rows', () => {
+    const html = [shipping(), packages(), labels(), tracking()].join('');
+    const dynamicScripts = [
+      renderShippingDirectoryScript(),
+      renderMiPaqueteConfigScript(),
+      renderOrderTrackingAdminScript(),
+    ].join('');
+    expect(html).toContain('class="orders-button orders-button--primary"');
+    expect(html).toContain('class="orders-button orders-button--secondary orders-button--compact"');
+    expect(html).toContain('class="orders-button orders-button--danger orders-button--compact"');
+    expect(html).not.toMatch(/class="(?:shipping-action|btn-primary|shipping-cancel-button)(?:\s|")/);
+    expect(dynamicScripts).toContain('orders-button orders-button--secondary orders-button--compact');
+    expect(dynamicScripts).not.toContain('orders-button orders-button--primary orders-button--compact');
+    expect(dynamicScripts).not.toContain('class="shipping-action');
+  });
+
+  it('renders only Lucide Static icons through the shared icon helper', () => {
+    const html = [shipping(), packages(), labels(), tracking()].join('');
+    for (const icon of [Plus, Printer, Search, X]) {
+      expect(html).toContain(renderAdminIcon(icon));
+    }
+    expect(html).not.toMatch(/<svg(?! aria-hidden="true" focusable="false")/);
+    expect(html).not.toContain('>🔍<');
+    expect(html).not.toContain('>📦<');
+  });
+
+  it('keeps a single typography, color and sizing contract for shipping', () => {
+    const ordersCss = renderAdminOrdersCss();
+    const moduleCss = renderAdminModuleDesignSystemCss();
+    const shippingCss = renderShippingInvoicesDashboardCss();
+    const trackingCss = renderOrderTrackingAdminCss();
+    expect(ordersCss).toContain('--vs-admin-font-sans:system-ui,-apple-system,BlinkMacSystemFont');
+    expect(ordersCss).toContain('--vs-admin-font-mono:ui-monospace,SFMono-Regular');
+    expect(ordersCss).toContain('.orders-heading h1 { margin:0; font-size:30px;');
+    expect(ordersCss).toContain('.orders-button { display:inline-flex; min-height:40px;');
+    expect(ordersCss).toContain('.orders-button svg { width:16px; height:16px; flex:none; }');
+    expect(ordersCss).toContain('.orders-button--danger');
+    expect(ordersCss).toContain('.orders-button--compact { min-height:34px;');
+    expect(moduleCss).toContain('font-size:27px!important');
+    expect(moduleCss).toContain('font-size:25px!important');
+    expect(moduleCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(moduleCss).toContain('.shipping-actions { min-width:170px; }');
+    expect(shippingCss).not.toContain('.shipping-heading h1');
+    expect(shippingCss).not.toContain('.shipping-action {');
+    expect(shippingCss).toContain('.shipping-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(shippingCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(trackingCss).toContain('var(--vs-admin-ink)');
+    expect(trackingCss).toContain('var(--vs-admin-border)');
+    expect(trackingCss).toContain('tracking-admin-filters .orders-search svg');
+    expect(trackingCss).toContain('tracking-admin-filters select { box-sizing:border-box; width:100%; min-height:39px;');
+  });
+
+  it('preserves coverage, carrier, package, order tracking and label workflows', () => {
+    const shippingForms = renderShippingFormsScript();
+    const directory = renderShippingDirectoryScript();
+    const packageScript = renderMiPaqueteConfigScript();
+    const trackingScript = renderOrderTrackingAdminScript();
+    expect(shipping()).toContain('id="newShippingZoneForm"');
+    expect(shipping()).toContain('id="shippingZonesTableBody"');
+    expect(shipping()).toContain('id="shippingLocationsTableBody"');
+    expect(shipping()).toContain('id="mipaquete-config-form"');
+    expect(packages()).toContain('id="mp-package-form"');
+    expect(labels()).toContain('id="shipment-label-body"');
+    expect(labels()).toContain('id="local-label-body"');
+    expect(tracking()).toContain('id="order-tracking-edit-form"');
+    expect(shippingForms).toContain('/api/v1/admin/shipping/zones');
+    expect(directory).toContain('/api/v1/admin/shipping/locations');
+    expect(directory).toContain('/api/v1/admin/shipping/zones');
+    expect(packageScript).toContain('/api/v1/admin/shipping/mipaquete/packages');
+    expect(packageScript).toContain('/api/v1/admin/shipping/mipaquete/config');
+    expect(packageScript).toContain('window.adminCriticalHeaders(true)');
+    expect(trackingScript).toContain('/api/v1/admin/shipping/local/labels');
+    expect(trackingScript).toContain('/api/v1/admin/shipping/mipaquete/labels');
+    expect(trackingScript).toContain('/api/v1/admin/orders/tracking/');
+    expect(trackingScript).toContain('/api/v1/admin/orders/' + "' + encodeURIComponent(orderId) + '/mipaquete");
+    expect(() => new Function(shippingForms)).not.toThrow();
+    expect(() => new Function(directory)).not.toThrow();
+    expect(() => new Function(packageScript)).not.toThrow();
+    expect(() => new Function(trackingScript)).not.toThrow();
+  });
+});
