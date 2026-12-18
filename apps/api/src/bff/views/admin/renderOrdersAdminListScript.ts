@@ -1,5 +1,5 @@
 export function renderOrdersAdminListScript(): string {
-  return \`
+  return `
     let activeOrderStatus = 'all';
     const orderStates = {
       placed: ['Recibido', 'orders-badge--neutral'],
@@ -113,7 +113,7 @@ export function renderOrdersAdminListScript(): string {
         order.id, order.createdAt, order.customerName, order.customerPhone, Math.round(Number(order.totalCents || 0) / 100),
         order.paymentMethod, order.status, order.paymentStatus,
       ].map(csvOrderCell)));
-      const blob = new Blob(['\\ufeff' + rows.map(row => row.join(',')).join('\\\\r\\\\n')], { type: 'text/csv;charset=utf-8' });
+      const blob = new Blob(['\ufeff' + rows.map(row => row.join(',')).join('\\r\\n')], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url; link.download = 'pedidos.csv'; link.click();
@@ -122,7 +122,7 @@ export function renderOrdersAdminListScript(): string {
 
     function csvOrderCell(value) {
       let text = String(value ?? '');
-      if (/^[=+@\\\\t\\\\r-]/.test(text)) text = "'" + text;
+      if (/^[=+@\\t\\r-]/.test(text)) text = "'" + text;
       return '"' + text.replace(/"/g, '""') + '"';
     }
 
@@ -180,5 +180,5 @@ export function renderOrdersAdminListScript(): string {
       if (select) window.updateOrderStatus?.(select.dataset.orderId, select.value);
     });
     window.renderAdminOrdersTable = renderAdminOrdersTable;
-  \`;
+  `;
 }
