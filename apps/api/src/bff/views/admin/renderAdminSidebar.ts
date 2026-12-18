@@ -3,7 +3,8 @@ export function renderAdminSidebar(adminLabel: string): string {
     <a class="admin-brand" href="/admin" aria-label="Vega Store, resumen">
       <span class="admin-brand-mark" aria-hidden="true">V</span><span><strong>Vega Store</strong><small>Panel de control</small></span>
     </a>
-    <nav class="admin-nav" aria-label="Principal">
+    <button id="admin-mobile-nav-toggle" class="admin-mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="admin-navigation">Abrir menú</button>
+    <nav id="admin-navigation" class="admin-nav" aria-label="Principal">
       <section class="admin-nav-group"><h2>Operación</h2><ul>
         ${navItem('summary', 'Resumen', 'summary', true)}
         ${navItem('orders', 'Pedidos', 'orders')}
