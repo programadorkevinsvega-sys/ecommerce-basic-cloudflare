@@ -156,6 +156,30 @@ export function renderAdminDashboardScript(): string {
       else alert('Error al eliminar categoría');
     }
 
+    function setMobileNavigationOpen(open, returnFocus = false) {
+      const toggle = document.getElementById('admin-mobile-nav-toggle');
+      const sidebar = document.querySelector('.admin-sidebar');
+      if (!toggle || !sidebar) return;
+      sidebar.classList.toggle('mobile-nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      if (returnFocus) toggle.focus();
+    }
+    const mobileNavToggle = document.getElementById('admin-mobile-nav-toggle');
+    mobileNavToggle?.addEventListener('click', () => {
+      setMobileNavigationOpen(mobileNavToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.querySelector('.admin-nav')?.addEventListener('click', (event) => {
+      if (window.matchMedia?.('(max-width: 760px)').matches && event.target?.closest('[data-admin-nav-action]')) {
+        setMobileNavigationOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileNavToggle?.getAttribute('aria-expanded') === 'true') {
+        setMobileNavigationOpen(false, true);
+      }
+    });
+
     window.switchTab = switchTab;
     window.setProductStatus = setProductStatus;
     window.deleteProduct = deleteProduct;
