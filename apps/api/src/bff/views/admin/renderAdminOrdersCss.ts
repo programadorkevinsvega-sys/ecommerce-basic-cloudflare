@@ -10,11 +10,10 @@ export function renderAdminOrdersCss(): string {
       --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee;
     }
     .admin-main.orders-page-active { background:var(--vs-admin-canvas); }
-    .admin-main.orders-page-active .admin-topbar { margin-bottom:24px; }
-    .admin-main.orders-page-active .admin-topbar>div>p { color:var(--vs-admin-muted); letter-spacing:.11em; }
-    .admin-main.orders-page-active .admin-topbar h1 { color:var(--vs-admin-ink); font-size:15px; font-weight:650; }
-    .admin-main.orders-page-active #admin-refresh { min-height:38px; border:1px solid var(--vs-admin-border-strong); border-radius:7px; padding:0 13px; background:var(--vs-admin-surface); color:var(--vs-admin-ink); font-size:12px; }
-    .admin-main.orders-page-active #admin-refresh:hover { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary-soft); color:var(--vs-admin-primary); }
+    /* Pedidos ya tiene un encabezado contextual propio. Ocultar el topbar
+       global evita repetir “Vega Store / Panel de administración” y duplicar
+       la acción de actualizar que ya existe junto al título de la página. */
+    .admin-main.orders-page-active .admin-topbar { display:none!important; }
     .admin-legacy-pane.orders-mode { min-height:0; border-radius:0; padding:0; background:transparent; color:var(--vs-admin-ink); }
     .orders-screen { max-width:1600px; margin:0 auto; color:var(--vs-admin-ink); font-family:inherit; }
     .orders-screen h1,.orders-screen h2,.orders-screen h3 { color:var(--vs-admin-ink); }
@@ -83,7 +82,7 @@ export function renderAdminOrdersCss(): string {
     .orders-screen .modal-content .orders-badge { display:inline-flex; }.orders-screen :focus-visible { outline:3px solid var(--vs-admin-focus); outline-offset:2px; }
     @media(max-width:1100px) { .orders-heading h1 { font-size:27px; }.orders-select-label { flex-basis:165px; min-width:145px; } }
     @media(max-width:760px) {
-      .admin-main.orders-page-active .admin-topbar { margin-bottom:18px; }.orders-heading { align-items:flex-start; flex-direction:column; margin-bottom:18px; }.orders-heading-actions { width:100%; }.orders-heading-actions .orders-button { flex:1; }
+      .orders-heading { align-items:flex-start; flex-direction:column; margin-bottom:18px; }.orders-heading-actions { width:100%; }.orders-heading-actions .orders-button { flex:1; }
       .orders-card-heading { align-items:flex-start; flex-direction:column; gap:6px; padding:17px 16px 12px; }.orders-status-tabs { padding:0 10px; }.orders-status-tab { min-height:43px; padding:0 10px; font-size:11px; }
       .orders-filters { align-items:stretch; gap:10px; padding:13px; }.orders-search { min-width:100%; max-width:none; flex-basis:100%; }.orders-select-label { min-width:0; flex:1 1 calc(50% - 8px); }
       .orders-table-region { overflow:visible; }.orders-table { min-width:0; }.orders-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
