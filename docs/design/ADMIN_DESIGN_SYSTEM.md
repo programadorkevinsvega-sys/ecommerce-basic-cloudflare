@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.8 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
+**Versión:** 1.9 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -264,7 +264,44 @@ La pantalla de Pedidos define el patrón operativo de referencia para tablas, fi
 - Alertas calculadas únicamente a partir de los 25 registros de la página actual.
 - Totales de todos los pedidos calculados sumando solo la página visible.
 
-## 10. Responsive
+## 10. UX del módulo Inventario
+
+Inventario usa el mismo lenguaje de página que Pedidos. Es una vista de control de existencias y movimientos; no debe parecer un formulario aislado ni una pantalla con una paleta independiente.
+
+**Estructura**
+1. Ocultar el topbar global al entrar al módulo: el encabezado contextual ya identifica la página.
+2. Eyebrow “Operación comercial / Existencias”, título “Inventario” y una descripción operativa breve.
+3. Acciones alineadas a la derecha: “Actualizar lista” como secundaria y “Exportar página” como primaria. Ambas usan los botones compartidos y los iconos oficiales Lucide Static 1.93.0.
+4. Cuatro indicadores con datos de resumen autorizados: SKUs registrados, unidades disponibles, unidades reservadas y alertas de stock.
+5. Bloque de control de existencias con título, total de resultados, pestañas Todos / Stock bajo / Agotado y búsqueda.
+6. Tabla con producto/SKU, stock total y desglose reservado/disponible, umbral, estado y acción “Ajustar”.
+7. Paginación y resumen de registros; panel lateral de movimientos recientes.
+8. Modal para registrar entradas, salidas y correcciones de stock.
+
+**Comportamiento y presentación**
+- Mantener el encabezado y las acciones con las mismas dimensiones, jerarquía, tipografía y paleta del encabezado de Pedidos.
+- El topbar global no debe mostrar en paralelo “VEGA STORE · ADMINISTRACIÓN”, “Panel de administración” ni el botón genérico “Actualizar”.
+- Las pestañas usan indicador inferior y texto Primary para la selección; no convertir cada pestaña en una tarjeta.
+- La búsqueda se consulta en el servidor con debounce de 250 ms. Los filtros y la paginación mantienen el contrato actual y el tamaño de 25 filas por página.
+- La exportación contiene únicamente las filas cargadas en la página actual. El botón debe decir “Exportar página”; no sugerir que se exportó todo el inventario.
+- Clasificación basada en unidades disponibles: Agotado cuando son 0 o menos, Stock bajo entre 1 y 9, y En stock desde 10. El texto acompaña siempre al color.
+- Los badges y medidores usan los tokens semánticos Success, Warning y Danger; no introducir colores hexadecimales por fila ni estilos inline para asignar color.
+- Los movimientos recientes se derivan de los registros completados que devuelve la bitácora. No inventar movimientos ni presentar cambios fallidos como exitosos.
+- El modal conserva la previsualización del stock actual, movimiento y nuevo total. Entrada y salida representan cantidades; Corrección representa el total contado.
+- No permitir un nuevo stock inferior a las unidades reservadas, negativo ni superior al límite validado. Los errores usan el token Danger y se anuncian sin depender solo del color.
+- Mantener el foco dentro del modal, permitir cierre con Escape, y devolver el foco al control que abrió el ajuste.
+- La actualización, exportación, búsqueda, filtros, paginación y ajuste conservan endpoints, permisos y auditoría existentes.
+
+**Lo que no se debe introducir**
+- KPIs calculados a partir de las 25 filas visibles cuando el endpoint ya entrega el resumen global.
+- Alertas inferidas de una página parcial.
+- Exportaciones de inventario completo cuando solo está cargada la página actual.
+- Colores o componentes específicos que compitan con el sistema visual compartido.
+- Cambios de stock que omitan la bitácora, las validaciones o el control de unidades reservadas.
+
+---
+
+## 11. Responsive
 
 - En viewports de 760 px o menos, la navegación administrativa permanece colapsada por defecto; se abre con un botón visible, con `aria-expanded` y `aria-controls` sincronizados.
 - La navegación móvil debe cerrarse al elegir un destino y con Escape; al cerrar mediante Escape, el foco vuelve al botón que la abrió.
@@ -279,7 +316,7 @@ La pantalla de Pedidos define el patrón operativo de referencia para tablas, fi
 
 El contenido no debe perder acciones esenciales en móvil. El scroll horizontal se reserva para tablas cuyo contenido no pueda transformarse en tarjetas de forma segura.
 
-## 11. Accesibilidad y estados de interacción
+## 12. Accesibilidad y estados de interacción
 
 - Objetivo de contraste WCAG 2.2 AA para texto y controles.
 - Foco de teclado visible usando el token Focus; nunca eliminar outline sin alternativa.
@@ -290,7 +327,7 @@ El contenido no debe perder acciones esenciales en móvil. El scroll horizontal 
 - Respeto a prefers-reduced-motion.
 - No depender del color, hover o iconos para explicar una acción.
 
-## 12. Voz y microcopy
+## 13. Voz y microcopy
 
 Usar español claro, profesional y directo. Los textos deben describir el estado o la acción con palabras habituales del comercio colombiano.
 
@@ -303,7 +340,7 @@ Preferir:
 
 Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y signos de exclamación innecesarios.
 
-## 13. Reglas de implementación y gobierno
+## 14. Reglas de implementación y gobierno
 
 1. Los tokens de color y componentes compartidos se definen una sola vez y se reutilizan.
 2. Los estilos de cada módulo viven en su renderer CSS dedicado, no se acumulan como excepciones en el stylesheet global.
@@ -313,7 +350,7 @@ Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y s
 6. Los cambios de UI deben incluir pruebas de renderizado o comportamiento cuando afecten estados dinámicos.
 7. Una ampliación del sistema debe actualizar esta guía en el mismo cambio de código.
 
-## 14. Cobertura transversal y siguientes mejoras
+## 15. Cobertura transversal y siguientes mejoras
 
 La base visual común se aplica a todos los módulos visibles del panel: Resumen, Pedidos, Inventario, Pagos, Envíos, Facturación, Productos y taxonomías del catálogo, Storefront, Promociones, Menús, CMS, Blog, Reseñas, Auditoría, Seguimiento y Configuración.
 
@@ -335,4 +372,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
 | 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador del Resumen y corrige su nombre accesible |
 | 1.7 | Aplica a Resumen el encabezado contextual de Pedidos, elimina el topbar redundante y unifica controles y paleta mediante tokens compartidos |
-| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |
+| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |\n| 1.9 | Refina Inventario con el encabezado y las acciones de Pedidos, filtros con indicador inferior, estados semánticos sin colores inline, controles de 40 px y reglas operativas documentadas |
