@@ -3,6 +3,7 @@ import { renderOrdersManagementSection } from '../src/bff/views/admin/renderOrde
 import { renderOrdersAdminListScript } from '../src/bff/views/admin/renderOrdersAdminListScript.js';
 import { renderOrdersAdminScript } from '../src/bff/views/admin/renderOrdersAdminScript.js';
 import { renderAdminSummaryScript } from '../src/bff/views/admin/renderAdminSummaryScript.js';
+import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
 
 describe('admin orders presentation', () => {
   it('renders the order filters, actions and original detail modal fields', () => {
@@ -27,5 +28,27 @@ describe('admin orders presentation', () => {
     expect(script).not.toContain('BASE =');
     expect(renderOrdersAdminScript()).toContain('/api/v1/admin/orders/');
     expect(renderAdminSummaryScript()).toContain('/api/v1/admin/orders/summary');
+  });
+
+  it('renders the enterprise orders layout and responsive design tokens', () => {
+    const html = renderOrdersManagementSection();
+    const css = renderAdminOrdersCss();
+    expect(html).toContain('OPERACIÓN COMERCIAL');
+    expect(html).toContain('id="orders-refresh"');
+    expect(html).toContain('id="orders-result-count"');
+    expect(html).toContain('id="orders-reset-empty"');
+    expect(html).toContain('Exportar página');
+    expect(css).toContain('--vs-admin-primary:#18563B');
+    expect(css).toContain('.orders-badge--success');
+    expect(css).toContain('@media(max-width:760px)');
+    expect(css).toContain('prefers-reduced-motion:reduce');
+  });
+
+  it('shows the empty state only when the server reports no matching orders', () => {
+    const script = renderOrdersAdminListScript();
+    expect(script).toContain('const noResults = visible.length === 0 && total === 0;');
+    expect(script).toContain('empty.hidden = !noResults;');
+    expect(script).toContain('region.hidden = noResults;');
+    expect(script).not.toContain('empty.hidden = visible.length !== 0');
   });
 });
