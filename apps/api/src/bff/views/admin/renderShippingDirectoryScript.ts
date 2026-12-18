@@ -43,12 +43,12 @@ export function renderShippingDirectoryScript(): string {
     function renderShippingDirectoryRow(item, zones) {
       const local = zones.filter((zone) => zone.type !== 'national' && zone.locations.includes(item.daneCode));
       const active = local.filter((zone) => zone.isActive);
-      const coverage = active.length ? '<span class="shipping-badge active">Entrega local activa</span><small>' + escapeHtml(active.map((zone) => zone.name).join(', ')) + '</small>' : '<span class="shipping-badge inactive">Zona local inactiva</span><small>' + escapeHtml(local.map((zone) => zone.name).join(', ')) + '</small>';
+      const coverage = active.length ? '<span class="orders-badge orders-badge--success">Entrega local activa</span><small>' + escapeHtml(active.map((zone) => zone.name).join(', ')) + '</small>' : '<span class="orders-badge orders-badge--warning">Entrega local inactiva</span><small>' + escapeHtml(local.map((zone) => zone.name).join(', ')) + '</small>';
       const zone = active[0] || local[0];
       const zoneData = encodeURIComponent(JSON.stringify(local));
       const view = '<button class="orders-button orders-button--secondary orders-button--compact" type="button" data-shipping-action="view-location" data-code="' + escapeHtml(item.daneCode) + '" data-name="' + escapeHtml(item.municipality) + '" data-department="' + escapeHtml(item.department) + '" data-type="' + escapeHtml(item.type) + '" data-zones="' + escapeHtml(zoneData) + '">Ver</button>';
       const action = zone ? '<button class="orders-button orders-button--secondary orders-button--compact" type="button" data-shipping-action="edit-zone" data-item="' + encodeURIComponent(JSON.stringify(zone)) + '">Editar</button><button class="orders-button orders-button--danger orders-button--compact" type="button" data-shipping-action="remove-location" data-item="' + encodeURIComponent(JSON.stringify(zone)) + '" data-code="' + escapeHtml(item.daneCode) + '">Eliminar</button>' : '';
-      return '<tr><td><strong>' + escapeHtml(item.municipality) + '</strong></td><td>' + escapeHtml(item.department) + '</td><td><code>' + escapeHtml(item.daneCode) + '</code></td><td>' + coverage + '</td><td><div class="shipping-row-actions">' + view + action + '</div></td></tr>';
+      return '<tr><td data-label="Municipio"><strong>' + escapeHtml(item.municipality) + '</strong></td><td data-label="Departamento">' + escapeHtml(item.department) + '</td><td data-label="Código DANE"><code>' + escapeHtml(item.daneCode) + '</code></td><td data-label="Cobertura actual">' + coverage + '</td><td data-label="Acciones"><div class="shipping-row-actions">' + view + action + '</div></td></tr>';
     }
     ${renderShippingLocationDetailsScript()}
     loadShippingZones();
