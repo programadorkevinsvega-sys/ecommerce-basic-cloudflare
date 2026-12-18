@@ -68,7 +68,7 @@ export function renderAdminDashboardPage(props: AdminDashboardProps): string {
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>
   <div class="admin-shell">
     ${renderAdminSidebar(props.adminEmail)}
-    <main id="admin-main" class="admin-main" tabindex="-1">
+    <main id="admin-main" class="admin-main summary-page-active" tabindex="-1">
       <header class="admin-topbar"><div><p>VEGA STORE · ADMINISTRACIÓN</p><h1>Panel de administración</h1></div><div class="admin-topbar-actions"><button id="admin-refresh" type="button" data-admin-action="refresh" aria-label="Actualizar esta página">${renderAdminIcon(RefreshCw)}<span>Actualizar</span></button></div></header>
       ${renderAdminSummarySection(props)}
       <div id="admin-legacy-tabs" class="admin-legacy-pane" hidden>
