@@ -86,7 +86,7 @@ export function renderPromotionsHandlersScript(): string {
     function viewPromoRuleModal(btn) {
       const data = parseItemData(btn);
       if (!data) return;
-      document.getElementById('modalPromoTitle').textContent = '🔍 Detalle: ' + data.name;
+      document.getElementById('modalPromoTitle').textContent = 'Detalle: ' + data.name;
       const disc = data.discountType === 'percentage' ? data.discountValue + '%' : '$' + Math.round(data.discountValue / 100).toLocaleString('es-CO') + ' COP';
       document.getElementById('modalPromoBody').innerHTML = '<div>' +
         '<p style="margin-bottom:0.5rem;"><strong>ID:</strong> ' + escapeHtml(data.id) + '</p>' +
@@ -138,7 +138,7 @@ export function renderPromotionsHandlersScript(): string {
     function viewCouponModal(btn) {
       const data = parseItemData(btn);
       if (!data) return;
-      document.getElementById('modalPromoTitle').textContent = '🎟️ Detalle del Cupón: ' + data.code;
+      document.getElementById('modalPromoTitle').textContent = 'Detalle del cupón: ' + data.code;
       const disc = data.discountType === 'percentage' ? data.discountValue + '%' : '$' + Math.round(data.discountValue / 100).toLocaleString('es-CO') + ' COP';
       document.getElementById('modalPromoBody').innerHTML = '<div>' +
         '<p style="margin-bottom:0.5rem;"><strong>Código:</strong> <code style="color:#f59e0b;">' + escapeHtml(data.code) + '</code></p>' +
