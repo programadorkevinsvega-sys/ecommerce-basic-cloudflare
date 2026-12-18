@@ -1,3 +1,5 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 import { ShippingZoneDto } from '../../gateways/shipping/ShippingGateway.js';
 import { BrandDto } from '../../gateways/catalog/CatalogGateway.js';
 import { AttributeDto } from '../../gateways/catalog/CatalogGateway.js';
@@ -27,7 +29,7 @@ export function renderProductFormCard(shippingZones: ShippingZoneDto[] = [], tax
     <div id="product-modal" class="product-modal" hidden>
       <button class="product-modal-backdrop" type="button" data-product-modal-close aria-label="Cerrar formulario"></button>
       <section class="product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pFormTitle" tabindex="-1">
-        <header class="product-modal-heading"><div><h2 id="pFormTitle">Crear Nuevo Producto</h2><p>Completa la información del producto y sus opciones de venta.</p></div><button class="product-modal-close" type="button" data-product-modal-close aria-label="Cerrar">×</button></header>
+        <header class="product-modal-heading"><div><h2 id="pFormTitle">Crear Nuevo Producto</h2><p>Completa la información del producto y sus opciones de venta.</p></div><button class="product-modal-close" type="button" data-product-modal-close aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
         <div class="product-modal-body"><div class="card">
       <form id="newProductForm">
         <input type="hidden" id="pEditId" value="" />
@@ -97,7 +99,7 @@ export function renderProductFormCard(shippingZones: ShippingZoneDto[] = [], tax
 
         <div style="border: 1px dashed #475569; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; background: #0f172a;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-            <label style="margin:0; font-weight:700; color:#e2e8f0;">🖼️ Imágenes del Producto (Máximo 5)</label>
+            <label style="margin:0; font-weight:700; color:#e2e8f0;">Imágenes del producto (Máximo 5)</label>
             <span id="pImageUploadStatus" style="font-size:0.8rem; color:#94a3b8;"></span>
           </div>
           <div id="pMediaGrid" style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;"></div>
