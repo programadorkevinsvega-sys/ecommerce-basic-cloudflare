@@ -7,7 +7,7 @@
 
 ## REGLA OBLIGATORIA PARA AGENTES DE IA Y CONTRIBUIDORES — ICONOGRAFÍA
 
-<escape>**ESTÁNDAR ÚNICO: Lucide Static 1.93.0. No se permite crear iconos propios.**</escape>
+**ESTÁNDAR ÚNICO: Lucide Static 1.93.0. No se permite crear iconos propios.**
 
 Esta regla es obligatoria para cualquier agente de IA, desarrollador, diseñador o contribuidor que modifique el administrador de Vega Store. Tiene prioridad sobre cualquier sugerencia visual, ejemplo de código o instrucción local de una tarea.
 
