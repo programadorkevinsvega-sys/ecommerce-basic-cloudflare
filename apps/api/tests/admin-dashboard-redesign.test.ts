@@ -4,6 +4,7 @@ import { renderAdminSummarySection } from '../src/bff/views/admin/renderAdminSum
 import { renderAdminSidebar } from '../src/bff/views/admin/renderAdminSidebar.js';
 import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashboardCss.js';
 import { renderAdminSummaryCss } from '../src/bff/views/admin/renderAdminSummaryCss.js';
+import { renderAdminModuleDesignSystemCss } from '../src/bff/views/admin/renderAdminModuleDesignSystemCss.js';
 import { renderAdminDashboardScript } from '../src/bff/views/admin/renderAdminDashboardScript.js';
 import { Bell, Download, RefreshCw } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
@@ -95,6 +96,36 @@ describe('admin dashboard presentation', () => {
     expect(css).not.toContain('#111827');
     expect(shellCss).toContain('background:var(--vs-admin-primary)');
     expect(html).toContain('.summary-export-button');
+  });
+
+  it('applies one shared visual contract to every administrative module', () => {
+    const html = renderAdminDashboardPage(props);
+    const css = renderAdminModuleDesignSystemCss();
+    const script = renderAdminDashboardScript();
+
+    expect(html).toContain(css);
+    expect(script).toContain("classList.toggle('contextual-admin-page', tabId !== 'summary')");
+    expect(css).toContain('#admin-legacy-tabs:not(.orders-mode)');
+    expect(css).toContain('var(--vs-admin-primary)');
+    expect(css).toContain('var(--vs-admin-border)');
+    expect(css).toContain('.inventory-heading');
+    expect(css).toContain('.payments-heading');
+    expect(css).toContain('.shipping-heading');
+    expect(css).toContain('.invoices-heading');
+    expect(css).toContain('.products-heading');
+    expect(css).toContain('.taxonomy-heading');
+    expect(css).toContain('.cms-heading');
+    expect(css).toContain('.blog-admin-heading');
+    expect(css).toContain('.reviews-admin-heading');
+    expect(css).toContain('.menu-admin-heading');
+    expect(css).toContain('.audit-heading');
+    expect(css).toContain('.settings-heading');
+    expect(css).toContain('.marketing-page-heading');
+    expect(css).toContain('.btn-action-view');
+    expect(css).toContain('.btn-action-delete');
+    expect(css).not.toContain('#111827');
+    expect(css).not.toContain('#344a9a');
+    expect(() => new Function(script)).not.toThrow();
   });
 
   it('escapes administrator labels in both the shell and navigation profile', () => {
