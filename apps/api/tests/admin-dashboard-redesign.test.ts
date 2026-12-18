@@ -6,7 +6,7 @@ import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashb
 import { renderAdminSummaryCss } from '../src/bff/views/admin/renderAdminSummaryCss.js';
 import { renderAdminModuleDesignSystemCss } from '../src/bff/views/admin/renderAdminModuleDesignSystemCss.js';
 import { renderAdminDashboardScript } from '../src/bff/views/admin/renderAdminDashboardScript.js';
-import { Bell, Download, RefreshCw } from 'lucide-static';
+import { Bell, Download, RefreshCw, X } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderCollectionFormScript } from '../src/bff/views/admin/renderCollectionFormScript.js';
 import type { AdminDashboardProps } from '../src/bff/views/admin/AdminDashboardProps.js';
@@ -46,6 +46,8 @@ describe('admin dashboard presentation', () => {
     expect(html).toContain('function switchTab(tabId, navButton)');
     expect(html).toContain("fetch('/api/v1/admin/orders?");
     expect(html).toContain('VEGA STORE');
+    expect(html).toContain(renderAdminIcon(X));
+    expect(html).not.toContain('>×</button>');
     expect(html).toContain(renderAdminIcon(RefreshCw));
     expect(renderAdminDashboardCss()).toContain('.admin-topbar #admin-refresh svg { width:16px; height:16px; }');
     expect(html).toContain('aria-label="Actualizar esta página"');
