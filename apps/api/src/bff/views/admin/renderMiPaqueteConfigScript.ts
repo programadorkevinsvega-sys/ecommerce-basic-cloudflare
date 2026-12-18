@@ -16,12 +16,12 @@ export function renderMiPaqueteConfigScript(): string {
     }
     async function loadCarrierPackages() {
       const { data } = await packageRequest(packagePath);
-      document.getElementById('mp-package-rows').innerHTML = data.length ? data.map(packageRow).join('') : '<tr><td colspan="7" class="shipping-empty">No hay empaques registrados.</td></tr>';
+      document.getElementById('mp-package-rows').innerHTML = data.length ? data.map(packageRow).join('') : '<tr><td colspan="7" class="orders-empty">Todavía no hay empaques configurados.</td></tr>';
     }
     function packageRow(item) {
       const dimensions = (a,b,c) => [a,b,c].join(' × ') + ' cm';
       const usage = item.singleUnitProductIds?.length ? item.singleUnitProductIds.length + ' producto(s)' : 'Pedidos múltiples';
-      return '<tr data-package-row="' + packageEscape(item.id) + '"><td data-label="Empaque"><strong>' + packageEscape(item.name) + '</strong></td><td data-label="Dimensiones internas">' + dimensions(item.innerWidthCm,item.innerLengthCm,item.innerHeightCm) + '</td><td data-label="Dimensiones externas">' + dimensions(item.outerWidthCm,item.outerLengthCm,item.outerHeightCm) + '</td><td data-label="Peso tara / máximo">' + item.tareWeightGrams + ' g / ' + item.maxWeightGrams + ' g</td><td data-label="Uso unitario">' + usage + '</td><td data-label="Estado"><span class="shipping-badge ' + (item.isActive ? 'active' : 'inactive') + '">' + (item.isActive ? 'Activo' : 'Inactivo') + '</span></td><td data-label="Acciones"><div class="shipping-row-actions"><button type="button" class="orders-button orders-button--secondary orders-button--compact" data-package-action="view">Ver</button><button type="button" class="orders-button orders-button--secondary orders-button--compact" data-package-action="edit">Editar</button><button type="button" class="orders-button orders-button--secondary orders-button--compact" data-package-action="toggle">' + (item.isActive ? 'Desactivar' : 'Activar') + '</button><button type="button" class="orders-button orders-button--danger orders-button--compact" data-package-action="delete">Eliminar</button></div></td></tr>';
+      return '<tr data-package-row="' + packageEscape(item.id) + '"><td data-label="Empaque"><strong>' + packageEscape(item.name) + '</strong></td><td data-label="Dimensiones internas">' + dimensions(item.innerWidthCm,item.innerLengthCm,item.innerHeightCm) + '</td><td data-label="Dimensiones externas">' + dimensions(item.outerWidthCm,item.outerLengthCm,item.outerHeightCm) + '</td><td data-label="Peso tara / máximo">' + item.tareWeightGrams + ' g / ' + item.maxWeightGrams + ' g</td><td data-label="Uso unitario">' + usage + '</td><td data-label="Estado"><span class="orders-badge ' + (item.isActive ? 'orders-badge--success' : 'orders-badge--neutral') + '">' + (item.isActive ? 'Activo' : 'Inactivo') + '</span></td><td data-label="Acciones"><div class="shipping-row-actions"><button type="button" class="orders-button orders-button--secondary orders-button--compact" data-package-action="view">Ver</button><button type="button" class="orders-button orders-button--secondary orders-button--compact" data-package-action="edit">Editar</button><button type="button" class="orders-button orders-button--secondary orders-button--compact" data-package-action="toggle">' + (item.isActive ? 'Desactivar' : 'Activar') + '</button><button type="button" class="orders-button orders-button--danger orders-button--compact" data-package-action="delete">Eliminar</button></div></td></tr>';
     }
     function renderSelectedPackageProducts() {
       const selected = document.getElementById('mp-package-selected-products');
@@ -141,6 +141,6 @@ export function renderMiPaqueteConfigScript(): string {
         status.classList.toggle('is-ready', credentialsReady && endpointReady);
       } catch { status.textContent = 'No se pudo consultar el estado de la integración.'; }
     }
-    loadMiPaqueteConfigStatus(); loadCarrierPackages().catch(error => { document.getElementById('mp-package-rows').innerHTML = '<tr><td colspan="7" class="shipping-empty">' + packageEscape(error.message) + '</td></tr>'; });
+    loadMiPaqueteConfigStatus(); loadCarrierPackages().catch(error => { document.getElementById('mp-package-rows').innerHTML = '<tr><td colspan="7" class="orders-empty error">' + packageEscape(error.message) + '</td></tr>'; });
   `;
 }
