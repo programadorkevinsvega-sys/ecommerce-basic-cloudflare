@@ -114,6 +114,9 @@ describe('admin shipping presentation', () => {
     expect(dynamicScripts).not.toContain('class="shipping-action');
     expect(dynamicScripts).toContain('data-label="Municipio"');
     expect(dynamicScripts).toContain('data-label="Acciones"');
+    const municipalityRows = renderShippingLocationRows([location], [zone]);
+    expect((municipalityRows.match(/orders-button--compact/g) || [])).toHaveLength(3);
+    expect(municipalityRows).toContain('class="shipping-row-actions"');
     expect(dynamicScripts).toContain('orders-badge orders-badge--success');
   });
 
@@ -142,6 +145,8 @@ describe('admin shipping presentation', () => {
     expect(moduleCss).toContain('font-size:27px!important');
     expect(moduleCss).toContain('font-size:25px!important');
     expect(moduleCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(moduleCss).toContain('#admin-legacy-tabs:not(.orders-mode) .shipping-screen [data-shipping-panel="locations"] .shipping-row-actions { display:grid; width:100%; min-width:0; grid-template-columns:repeat(3,minmax(0,1fr));');
+    expect(moduleCss).toContain('.shipping-row-actions > .orders-button { box-sizing:border-box; width:100%; min-width:0; min-height:34px;');
     expect(moduleCss).toContain('.shipping-actions { min-width:170px; }');
     expect(shippingCss).not.toContain('.shipping-heading h1');
     expect(shippingCss).not.toContain('.shipping-action {');

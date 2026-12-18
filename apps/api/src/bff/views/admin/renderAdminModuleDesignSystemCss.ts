@@ -32,6 +32,11 @@ export function renderAdminModuleDesignSystemCss(): string {
     #admin-legacy-tabs:not(.orders-mode) .shipping-actions,
     #admin-legacy-tabs:not(.orders-mode) .shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:6px; }
     #admin-legacy-tabs:not(.orders-mode) .shipping-actions { min-width:170px; }
+    /* Municipios DANE tiene tres acciones por fila. Sobrescribir la cuadrícula
+       compartida de dos columnas para mantener Ver, Editar y Eliminar en una fila. */
+    #admin-legacy-tabs:not(.orders-mode) .shipping-screen [data-shipping-panel="locations"] .orders-table td[data-label="Acciones"] { min-width:228px; }
+    #admin-legacy-tabs:not(.orders-mode) .shipping-screen [data-shipping-panel="locations"] .shipping-row-actions { display:grid; width:100%; min-width:0; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center; gap:6px; }
+    #admin-legacy-tabs:not(.orders-mode) .shipping-screen [data-shipping-panel="locations"] .shipping-row-actions > .orders-button { box-sizing:border-box; width:100%; min-width:0; min-height:34px; justify-content:center; padding:0 5px; font-size:11px; white-space:nowrap; }
     #admin-legacy-tabs:not(.orders-mode) :is(.btn-secondary,.taxonomy-secondary,.products-secondary-button,.inventory-secondary-button,.payments-secondary-button,.reviews-secondary,.menu-secondary,.cms-secondary,.blog-secondary,.landing-secondary,.invoice-secondary-button,.shipping-cancel-button) { min-height:38px; border:1px solid var(--vs-admin-border-strong)!important; border-radius:7px!important; padding:0 12px; background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important; font:inherit; font-size:12px; font-weight:650; cursor:pointer; }
     #admin-legacy-tabs:not(.orders-mode) :is(.btn-secondary,.taxonomy-secondary,.products-secondary-button,.inventory-secondary-button,.payments-secondary-button,.reviews-secondary,.menu-secondary,.cms-secondary,.blog-secondary,.landing-secondary,.invoice-secondary-button,.shipping-cancel-button):hover:not(:disabled) { border-color:var(--vs-admin-primary)!important; background:var(--vs-admin-primary-soft)!important; color:var(--vs-admin-primary)!important; }
     #admin-legacy-tabs:not(.orders-mode) input:not([type=checkbox]):not([type=radio]):not([type=file]),#admin-legacy-tabs:not(.orders-mode) select,#admin-legacy-tabs:not(.orders-mode) textarea { box-sizing:border-box; border:1px solid var(--vs-admin-border-strong)!important; border-radius:6px!important; background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important; color-scheme:light; font:inherit; font-size:12px; box-shadow:none; }
@@ -62,6 +67,7 @@ export function renderAdminModuleDesignSystemCss(): string {
       #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) h1 { font-size:27px!important; }
     }
     @media(max-width:760px) {
+      #admin-legacy-tabs:not(.orders-mode) .shipping-screen [data-shipping-panel="locations"] .orders-table td[data-label="Acciones"] { min-width:0; }
       #admin-legacy-tabs:not(.orders-mode) :is(.heading-actions,.reviews-head-actions,.payments-row-actions) { width:100%; }
       #admin-legacy-tabs:not(.orders-mode) :is(.heading-actions,.reviews-head-actions) button { flex:1 1 auto; }
       #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) { align-items:flex-start; flex-direction:column; }
