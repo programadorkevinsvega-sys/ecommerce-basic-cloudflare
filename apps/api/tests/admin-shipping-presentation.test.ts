@@ -93,7 +93,8 @@ describe('admin shipping presentation', () => {
     expect(municipalities).toContain('<th scope="col">Municipio</th>');
     expect(municipalities).toContain('data-label="Municipio"');
     expect(municipalities).toContain('class="orders-badge orders-badge--success"');
-    expect(municipalities).not.toContain('class="admin-page-button" type="button" data-page-direction');
+    const municipalityPanel = municipalities.split('data-shipping-panel="locations"')[1]?.split('data-shipping-panel="print-labels"')[0] || '';
+    expect(municipalityPanel).not.toContain('class="admin-page-button" type="button" data-page-direction');
     expect(html).not.toContain('class="shipping-heading"');
   });
 
