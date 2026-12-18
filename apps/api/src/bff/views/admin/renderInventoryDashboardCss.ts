@@ -33,17 +33,17 @@ export function renderInventoryDashboardCss(): string {
     .inventory-status-tabs { gap:4px; padding:0 18px; }
     .inventory-filter-tab { position:relative; min-height:46px; border:0; border-bottom:2px solid transparent; border-radius:0; padding:0 12px; color:var(--vs-admin-muted); font-size:12px; font-weight:650; white-space:nowrap; }
     .inventory-filter-tab:hover { color:var(--vs-admin-primary); }
-    .inventory-filter-tab.selected { border-bottom-color:var(--vs-admin-primary); background:transparent; color:var(--vs-admin-primary); }
+    #admin-legacy-tabs .inventory-screen .inventory-filter-tab.selected { border-bottom-color:var(--vs-admin-primary); background:transparent; color:var(--vs-admin-primary); }
     .inventory-filter-tab span { min-width:20px; height:20px; border-radius:10px; background:var(--vs-admin-surface-soft); color:var(--vs-admin-muted); font-size:11px; }
-    .inventory-filter-tab.selected span { background:var(--vs-admin-primary-soft); color:var(--vs-admin-primary); }
+    #admin-legacy-tabs .inventory-screen .inventory-filter-tab.selected span { background:var(--vs-admin-primary-soft); color:var(--vs-admin-primary); }
     .inventory-search-wrap { display:flex; align-items:flex-end; gap:12px; padding:17px 20px; background:var(--vs-admin-surface-soft); }
     .inventory-search { flex:1 1 300px; max-width:440px; min-width:220px; }
     .inventory-search svg { width:16px; height:16px; }
     .inventory-search input { min-height:39px; height:auto; border-radius:6px; font-size:12px; }
     .inventory-table th { padding:11px 14px; font-size:10px; font-weight:750; letter-spacing:.07em; }
-    .inventory-table td { padding:13px 14px; border-bottom-color:#edf1ee; font-size:12px; }
+    .inventory-table td { padding:13px 14px; border-bottom-color:var(--vs-admin-border); font-size:12px; }
     .inventory-table tbody tr:last-child td { border-bottom:0; }
-    .inventory-table tr:hover td { background:#fbfcfb; }
+    .inventory-table tr:hover td { background:var(--vs-admin-surface-soft); }
     .inventory-table th:first-child,.inventory-table td:first-child { padding-left:20px; }
     .inventory-table th:last-child,.inventory-table td:last-child { padding-right:20px; }
     .inventory-product strong { font-size:12px; font-weight:650; }
