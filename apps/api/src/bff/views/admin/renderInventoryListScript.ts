@@ -59,7 +59,7 @@ export function renderInventoryListScript(): string {
       return '<tr><td><div class="inventory-product"><strong>' + escapeHtml(name) + '</strong><small><code>' + escapeHtml(sku) + '</code>' + (product.brand ? ' · ' + escapeHtml(product.brand) : '') + '</small></div></td>' +
         '<td><div class="inventory-stock-cell"><strong>' + Number(stock.quantity) + ' uds</strong><small>Reservado ' + Number(stock.reservedQuantity) + ' · Disponible ' + available + '</small><span class="inventory-stock-meter inventory-stock-meter--' + state[1] + '" aria-label="' + available + ' unidades disponibles"><span class="inventory-stock-meter-fill" style="width:' + barWidth + '%"></span></span></div></td>' +
         '<td class="inventory-threshold">&lt; ' + INVENTORY_ALERT_LIMIT + ' uds</td><td><span class="inventory-badge inventory-badge--' + state[1] + '">' + state[0] + '</span></td>' +
-        '<td><button class="inventory-secondary-button" type="button" data-inventory-adjust="' + escapeHtml(stock.productId) + '" aria-haspopup="dialog">Ajustar<span class="sr-only"> stock de ' + escapeHtml(name) + '</span></button></td></tr>';
+        '<td><button class="orders-button orders-button--secondary inventory-row-action" type="button" data-inventory-adjust="' + escapeHtml(stock.productId) + '" aria-haspopup="dialog">Ajustar<span class="sr-only"> stock de ' + escapeHtml(name) + '</span></button></td></tr>';
     }
 
     function exportAdminInventory() {
