@@ -140,7 +140,7 @@ describe('admin shipping presentation', () => {
     const packageScript = renderMiPaqueteConfigScript();
     expect(packageScript).toContain('data-label="Peso tara / máximo"');
     expect(packageScript).toContain('data-label="Acciones"');
-    expect(packageScript).toContain('orders-badge orders-badge--success');
+    expect(packageScript).toContain("orders-badge ' + (item.isActive ? 'orders-badge--success' : 'orders-badge--neutral')");
     expect(packageScript).toContain('orders-badge--neutral');
     expect(packageScript).toContain('class="orders-empty error"');
     expect((packageScript.match(/data-package-action=/g) || [])).toHaveLength(4);
