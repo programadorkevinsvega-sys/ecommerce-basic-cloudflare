@@ -1,4 +1,6 @@
 import { renderInventoryAdjustModal } from './renderInventoryAdjustModal.js';
+import { Search } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 
 export function renderInventoryManagementSection(): string {
   return `<section class="inventory-screen" aria-labelledby="inventory-title">
@@ -17,7 +19,7 @@ export function renderInventoryManagementSection(): string {
         <div class="inventory-status-tabs" role="group" aria-label="Filtrar por nivel de stock">
           ${filterTab('all', 'Todos')}${filterTab('low', 'Stock bajo')}${filterTab('out', 'Agotado')}
         </div>
-        <div class="inventory-search-wrap"><label class="inventory-search">${searchIcon()}<span class="sr-only">Buscar producto o SKU</span><input id="inventory-search" type="search" placeholder="Buscar producto o SKU"></label></div>
+        <div class="inventory-search-wrap"><label class="inventory-search">${renderAdminIcon(Search)}<span class="sr-only">Buscar producto o SKU</span><input id="inventory-search" type="search" placeholder="Buscar producto o SKU"></label></div>
         <div id="inventory-empty" class="inventory-empty" role="status" hidden><h2>Ningún producto coincide</h2><p>Cambia el nivel de stock o borra la búsqueda para ver todo el inventario.</p><button class="inventory-primary-button" id="inventory-reset" type="button">Quitar filtros</button></div>
         <div id="inventory-table-region" class="inventory-table-region" role="region" aria-label="Tabla de inventario, desplazable" tabindex="0">
           <table class="inventory-table"><thead><tr><th>Producto</th><th>Stock total · reservado · disponible</th><th class="inventory-align-right">Umbral</th><th>Estado</th><th>Acción</th></tr></thead>
@@ -40,6 +42,3 @@ function filterTab(level: string, label: string): string {
   return `<button class="inventory-filter-tab${level === 'all' ? ' selected' : ''}" type="button" data-inventory-level="${level}" aria-pressed="${level === 'all'}">${label}<span data-inventory-count="${level}">0</span></button>`;
 }
 
-function searchIcon(): string {
-  return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
-}

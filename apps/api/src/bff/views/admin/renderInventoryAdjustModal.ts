@@ -1,9 +1,12 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
+
 export function renderInventoryAdjustModal(): string {
   return `<div id="inv-adjust-modal" class="inventory-modal" hidden>
     <button class="inventory-modal-backdrop" type="button" data-inventory-modal-close aria-label="Cerrar ajuste"></button>
     <section class="inventory-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="inventory-adjust-title" tabindex="-1">
       <header class="inventory-modal-heading"><div><h2 id="inventory-adjust-title">Ajustar stock</h2><p id="inv-modal-product-name"></p><small id="inv-modal-product-meta"></small></div>
-        <button class="inventory-modal-close" type="button" data-inventory-modal-close aria-label="Cerrar">${closeIcon()}</button>
+        <button class="inventory-modal-close" type="button" data-inventory-modal-close aria-label="Cerrar">${renderAdminIcon(X)}</button>
       </header>
       <form id="inventory-adjust-form" class="inventory-adjust-form" novalidate>
         <fieldset class="inventory-movement-types"><legend>Tipo de movimiento</legend>
@@ -25,6 +28,3 @@ function movementType(value: string, label: string, description: string): string
   return `<label class="inventory-type-option" for="inv-type-${value}"><input id="inv-type-${value}" type="radio" name="inventory-movement-type" value="${value}"${value === 'entry' ? ' checked' : ''}><span><strong>${label}</strong><small>${description}</small></span></label>`;
 }
 
-function closeIcon(): string {
-  return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12 M18 6L6 18"/></svg>';
-}
