@@ -17,7 +17,7 @@ export function renderOrderTrackingAdminSection(): string {
           <section class="tracking-admin-timeline"><h4>Historial del pedido</h4><ol id="tracking-edit-timeline"></ol></section>
           <label>Estado del pedido<select id="tracking-edit-status"><option value="placed">Recibido</option><option value="confirmed">Confirmado</option><option value="prepared">Preparado</option><option value="shipped">Enviado</option><option value="delivered">Entregado</option><option value="cancelled">Cancelado</option></select></label>
           <label>Nota del cambio (opcional)<input id="tracking-edit-status-note" maxlength="300" /></label>
-          <button id="tracking-edit-status-submit" class="orders-button orders-button--secondary" type="button" data-tracking-action="save-status">Actualizar estado del pedido</button>
+          <button id="tracking-edit-status-submit" class="orders-button orders-button--primary" type="button" data-tracking-action="save-status">Actualizar estado del pedido</button>
           <p id="tracking-order-message" role="status"></p>
         </section>
         <section class="tracking-admin-block tracking-shipment-status"><h3>Guía y estado del envío</h3><p>Estado independiente del pedido, informado por MiPaquete. Una guía pendiente no debe generarse de nuevo.</p>
@@ -28,7 +28,7 @@ export function renderOrderTrackingAdminSection(): string {
           <label>PDF de la guía<input id="tracking-edit-url" type="url" placeholder="Enlace del PDF devuelto por MiPaquete" /></label>
           <label>Fecha estimada de entrega (opcional)<input id="tracking-edit-date" type="date" /><small>Completa una fecha exacta solo si el proveedor la informa.</small></label>
           <p id="tracking-shipment-message" role="status"></p>
-          <div class="tracking-shipment-actions"><button class="orders-button orders-button--secondary" type="button" data-tracking-action="create-guide">Generar guía MiPaquete</button><button class="orders-button orders-button--primary" type="submit">Guardar datos de guía</button></div>
+          <div class="tracking-shipment-actions"><button class="orders-button orders-button--primary" type="button" data-tracking-action="create-guide">Generar guía MiPaquete</button><button class="orders-button orders-button--secondary" type="submit">Guardar datos de guía</button></div>
         </section>
         <footer><button class="orders-button orders-button--secondary" type="button" data-tracking-action="close">Cerrar</button></footer>
       </form>
