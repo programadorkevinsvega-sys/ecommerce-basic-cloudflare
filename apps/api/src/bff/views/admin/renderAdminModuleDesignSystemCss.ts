@@ -5,7 +5,7 @@ export function renderAdminModuleDesignSystemCss(): string {
     #admin-legacy-tabs:not(.orders-mode) .tab-content.active { color:var(--vs-admin-ink); }
     #admin-legacy-tabs:not(.orders-mode) :is(.inventory-screen,.payments-screen,.shipping-screen,.invoices-screen,.taxonomy-screen,.products-screen,.cms-screen,.blog-admin-screen,.reviews-admin-screen,.menu-admin-screen,.order-tracking-admin,.audit-screen,.settings-screen) { color:var(--vs-admin-ink)!important; }
     #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 20px; margin:0 0 24px; }
-    #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) h1 { margin:0; color:var(--vs-admin-ink)!important; font-size:28px!important; font-weight:700; line-height:1.15; letter-spacing:-.035em; }
+    #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) h1 { margin:0; color:var(--vs-admin-ink)!important; font-size:30px!important; font-weight:700; line-height:1.12; letter-spacing:-.04em; }
     #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) p { margin:7px 0 0; color:var(--vs-admin-muted)!important; font-size:13px; line-height:1.5; }
     #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading span,.cms-eyebrow,.blog-admin-heading span,.reviews-admin-heading span,.menu-admin-heading span,.audit-eyebrow,.settings-eyebrow,.products-eyebrow,.marketing-page-heading span) { color:var(--vs-admin-muted)!important; font-size:10px; font-weight:750; letter-spacing:.12em; }
     #admin-legacy-tabs:not(.orders-mode) :is(.card,.inventory-card,.payments-page-card,.taxonomy-list-card,.products-list-card,.cms-template-card,.cms-list-card,.cms-editor-card,.blog-panel,.reviews-admin-card,.menu-card,.audit-card,.settings-card,.shipping-detail-card,.invoices-list-card) { border:1px solid var(--vs-admin-border)!important; border-radius:10px!important; background:var(--vs-admin-surface)!important; color:var(--vs-admin-ink)!important; box-shadow:0 2px 8px rgba(27,41,33,.04)!important; }
@@ -55,10 +55,16 @@ export function renderAdminModuleDesignSystemCss(): string {
     #admin-legacy-tabs:not(.orders-mode) :is(.menu-tabs button.active,.blog-admin-tabs button.active,.taxonomy-tabs button.active,.inventory-status-tabs button.active) { border-color:var(--vs-admin-primary)!important; color:var(--vs-admin-primary)!important; }
     #admin-legacy-tabs:not(.orders-mode) :is(.admin-empty,.taxonomy-empty,.payments-empty-row,.shipping-empty,.invoices-empty,.reviews-empty) { color:var(--vs-admin-muted)!important; }
     #admin-legacy-tabs:not(.orders-mode) .danger,#admin-legacy-tabs:not(.orders-mode) .is-error { color:var(--vs-admin-danger); }
+    @media(max-width:1100px) {
+      #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) h1 { font-size:27px!important; }
+    }
     @media(max-width:760px) {
-      #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading-actions,.heading-actions,.reviews-head-actions,.payments-row-actions) { width:100%; }
-      #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading-actions,.heading-actions,.reviews-head-actions) button { flex:1 1 auto; }
+      #admin-legacy-tabs:not(.orders-mode) :is(.heading-actions,.reviews-head-actions,.payments-row-actions) { width:100%; }
+      #admin-legacy-tabs:not(.orders-mode) :is(.heading-actions,.reviews-head-actions) button { flex:1 1 auto; }
       #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) { align-items:flex-start; flex-direction:column; }
+    }
+    @media(max-width:430px) {
+      #admin-legacy-tabs:not(.orders-mode) :is(.inventory-heading,.payments-heading,.shipping-heading,.invoices-heading,.taxonomy-heading,.products-heading,.cms-heading,.blog-admin-heading,.reviews-admin-heading,.menu-admin-heading,.audit-heading,.settings-heading,.marketing-page-heading) h1 { font-size:25px!important; }
     }
     @media(prefers-reduced-motion:reduce) { #admin-legacy-tabs:not(.orders-mode) * { transition:none!important; animation:none!important; } }
   `;
