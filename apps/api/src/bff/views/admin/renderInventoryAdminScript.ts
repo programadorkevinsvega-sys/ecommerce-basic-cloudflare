@@ -56,9 +56,9 @@ export function renderInventoryAdminScript(): string {
       const previous = Number(fields.quantity.before || 0);
       const current = Number(fields.quantity.after);
       const delta = current - previous;
-      const color = delta >= 0 ? ['#e6f4ec', '#136b3e'] : ['#eef0f4', '#3e4656'];
+      const movementClass = delta > 0 ? 'inventory-movement-kind--increase' : delta < 0 ? 'inventory-movement-kind--decrease' : 'inventory-movement-kind--neutral';
       const date = new Date(log.createdAt).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
-      return '<li><span class="inventory-movement-kind" style="background:' + color[0] + ';color:' + color[1] + '">Ajuste</span>' +
+      return '<li><span class="inventory-movement-kind ' + movementClass + '">Ajuste</span>' +
         '<span class="inventory-movement-copy"><strong>Ajuste de inventario</strong><small>Stock: ' + previous + ' a ' + current + ' uds · ' + escapeHtml(date) + '</small></span>' +
         '<span class="inventory-movement-delta">' + (delta > 0 ? '+' : '') + delta + '</span></li>';
     }
@@ -76,6 +76,7 @@ export function renderInventoryAdminScript(): string {
       if (element) { element.hidden = true; element.textContent = ''; }
     }
 
+    document.getElementById('inventory-refresh')?.addEventListener('click', () => loadAdminInventory());
     document.getElementById('inventory-export')?.addEventListener('click', exportAdminInventory);
     window.loadAdminInventory = loadAdminInventory;
   `;
