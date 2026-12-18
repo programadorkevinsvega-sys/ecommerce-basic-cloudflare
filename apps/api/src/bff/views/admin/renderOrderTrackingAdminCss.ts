@@ -2,7 +2,7 @@ export function renderOrderTrackingAdminCss(): string {
   return `
     #admin-legacy-tabs .order-tracking-admin { color:var(--vs-admin-ink); font-family:var(--vs-admin-font-sans); }
     #admin-legacy-tabs .tracking-admin-card { margin:0 0 18px; padding:0; }
-    #admin-legacy-tabs .tracking-admin-filters { display:grid; grid-template-columns:minmax(260px,1fr) minmax(190px,260px) auto; align-items:end; gap:14px; margin-bottom:16px; }
+    #admin-legacy-tabs .tracking-admin-filters { display:grid; grid-template-columns:minmax(260px,1fr) minmax(190px,260px) auto; align-items:end; gap:14px; margin-bottom:0; padding:20px 22px 14px; }
     #admin-legacy-tabs .tracking-admin-filters label:not(.orders-search),
     #admin-legacy-tabs .tracking-admin-dialog label { display:flex; flex-direction:column; gap:7px; margin:0; color:var(--vs-admin-muted); font-size:12px; font-weight:650; }
     #admin-legacy-tabs .tracking-admin-filters input,
