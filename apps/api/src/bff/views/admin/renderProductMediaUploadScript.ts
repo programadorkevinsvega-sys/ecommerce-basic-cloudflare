@@ -44,7 +44,7 @@ export function renderProductMediaUploadScript(): string {
         ? (uploadedCount
           ? 'Se cargaron ' + uploadedCount + ' imagen(es), pero falló otra carga: ' + failures[0]
           : 'No se pudo cargar la imagen: ' + failures[0])
-        : 'Imágenes listas ( + window.currentProductMediaIds.length + '/5)';
+        : 'Imágenes listas (' + window.currentProductMediaIds.length + '/5)';
       statusSpan.style.color = failures.length ? '#b42318' : '#18764b';
     }
     document.getElementById('pMediaFileInput')?.addEventListener('change', (event) => handleProductImageSelected(event.currentTarget));
