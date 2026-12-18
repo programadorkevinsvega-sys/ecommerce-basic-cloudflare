@@ -8,6 +8,10 @@ export function renderInventoryAdminScript(): string {
       const body = document.getElementById('inventory-table-body');
       if (!body) return false;
       body.innerHTML = '<tr><td colspan="5" class="inventory-loading">Cargando inventario…</td></tr>';
+      document.getElementById('inventory-table-region')?.setAttribute('aria-busy', 'true');
+      document.getElementById('inventory-empty').hidden = true;
+      const resultCount = document.getElementById('inventory-result-count');
+      if (resultCount) resultCount.textContent = 'Consultando inventario…';
       clearInventoryMessage();
       try {
         const params = new URLSearchParams({ page: String(page), pageSize: '25' });
@@ -25,6 +29,8 @@ export function renderInventoryAdminScript(): string {
         loadRecentInventoryMovements();
         return true;
       } catch (error) {
+        document.getElementById('inventory-table-region')?.setAttribute('aria-busy', 'false');
+        if (resultCount) resultCount.textContent = 'No disponible';
         body.innerHTML = '<tr><td colspan="5" class="inventory-loading">' + escapeHtml(error.message || 'Error al cargar inventario') + '</td></tr>';
         showInventoryMessage(error.message || 'Error al cargar inventario', true);
         return false;
