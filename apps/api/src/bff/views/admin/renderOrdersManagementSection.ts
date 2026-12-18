@@ -1,7 +1,7 @@
 import { renderAdminOrderDetailModal } from './renderAdminOrderDetailModal.js';
 
 export function renderOrdersManagementSection(): string {
-  return \`<section class="orders-screen" aria-labelledby="orders-title">
+  return `<section class="orders-screen" aria-labelledby="orders-title">
     <header class="orders-heading">
       <div class="orders-heading-copy">
         <p class="orders-eyebrow">OPERACIÓN COMERCIAL <span aria-hidden="true">/</span> VENTAS</p>
@@ -9,8 +9,8 @@ export function renderOrdersManagementSection(): string {
         <p>Supervisa cada compra y gestiona su preparación, despacho y pago desde un solo lugar.</p>
       </div>
       <div class="orders-heading-actions">
-        <button class="orders-button orders-button--secondary" id="orders-refresh" type="button">\${icon('refresh')}<span>Actualizar lista</span></button>
-        <button class="orders-button orders-button--primary" id="orders-export" type="button">\${icon('download')}<span>Exportar página</span></button>
+        <button class="orders-button orders-button--secondary" id="orders-refresh" type="button">${icon('refresh')}<span>Actualizar lista</span></button>
+        <button class="orders-button orders-button--primary" id="orders-export" type="button">${icon('download')}<span>Exportar página</span></button>
       </div>
     </header>
 
@@ -24,12 +24,12 @@ export function renderOrdersManagementSection(): string {
       </div>
 
       <nav class="orders-status-tabs" aria-label="Filtrar pedidos por estado">
-        \${statusTab('all', 'Todos')}\${statusTab('placed', 'Recibidos')}\${statusTab('confirmed', 'Confirmados')}\${statusTab('prepared', 'Preparados')}\${statusTab('shipped', 'Enviados')}\${statusTab('delivered', 'Entregados')}\${statusTab('cancelled', 'Cancelados')}
+        ${statusTab('all', 'Todos')}${statusTab('placed', 'Recibidos')}${statusTab('confirmed', 'Confirmados')}${statusTab('prepared', 'Preparados')}${statusTab('shipped', 'Enviados')}${statusTab('delivered', 'Entregados')}${statusTab('cancelled', 'Cancelados')}
       </nav>
 
       <div class="orders-filters" aria-label="Filtros de pedidos">
         <label class="orders-search">
-          \${icon('search')}
+          ${icon('search')}
           <span class="sr-only">Buscar por pedido, cliente o teléfono</span>
           <input id="orders-search" type="search" placeholder="N.º de pedido, cliente o teléfono" autocomplete="off">
         </label>
@@ -55,7 +55,7 @@ export function renderOrdersManagementSection(): string {
       </div>
 
       <div id="orders-empty" class="orders-empty" role="status" aria-live="polite" hidden>
-        <span class="orders-empty-icon" aria-hidden="true">\${icon('inbox')}</span>
+        <span class="orders-empty-icon" aria-hidden="true">${icon('inbox')}</span>
         <h3>No encontramos pedidos</h3>
         <p>No hay resultados para los filtros seleccionados. Ajusta la búsqueda o limpia los filtros para consultar otros pedidos.</p>
         <button class="orders-button orders-button--secondary" id="orders-reset-empty" type="button">Limpiar filtros</button>
@@ -81,8 +81,8 @@ export function renderOrdersManagementSection(): string {
         <span>Esperando resultados…</span><span>Total de esta página <strong>—</strong></span>
       </footer>
     </section>
-    \${renderAdminOrderDetailModal()}
-  </section>\`;
+    ${renderAdminOrderDetailModal()}
+  </section>`;
 }
 
 function statusTab(status: string, label: string): string {
