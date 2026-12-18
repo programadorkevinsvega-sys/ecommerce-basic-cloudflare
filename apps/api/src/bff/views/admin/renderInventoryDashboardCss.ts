@@ -125,8 +125,6 @@ export function renderInventoryDashboardCss(): string {
     }
     @media(max-width:760px) {
       .admin-legacy-pane.inventory-mode { padding:0; }
-      .inventory-heading-actions { width:100%; }
-      .inventory-heading-actions .orders-button { flex:1 1 0; }
       .inventory-movement-types { grid-template-columns:1fr; }
       .inventory-modal { align-items:flex-end; padding:0; }
       .inventory-modal-dialog { max-height:92vh; border-radius:10px 10px 0 0; }
@@ -138,7 +136,6 @@ export function renderInventoryDashboardCss(): string {
       .inventory-kpis { gap:8px; }
       .inventory-metric { padding:13px; }
       .inventory-metric strong { font-size:23px; }
-      .inventory-card-heading { flex-direction:column; gap:5px; }
       .inventory-modal-actions { flex-direction:column-reverse; }
       .inventory-modal-actions .orders-button { width:100%; }
     }
