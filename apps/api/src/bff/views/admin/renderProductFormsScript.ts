@@ -141,7 +141,7 @@ export function renderProductFormsScript(): string {
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          msg.textContent = editId ? '✅ Producto actualizado con éxito' : '✅ Producto creado con éxito';
+          msg.textContent = editId ? 'Producto actualizado correctamente' : 'Producto creado correctamente';
           msg.style.background = '#065f46';
           msg.style.display = 'block';
           setTimeout(() => window.location.reload(), 1000);
