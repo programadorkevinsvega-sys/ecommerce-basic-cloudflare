@@ -52,6 +52,7 @@ describe('admin inventory presentation', () => {
     expect(ordersCss).toContain('.orders-heading h1 { margin:0; font-size:30px;');
     expect(ordersCss).toContain('.orders-button { display:inline-flex; min-height:40px;');
     expect(ordersCss).toContain('.orders-button svg { width:16px; height:16px; flex:none; }');
+    expect(ordersCss).toContain('.orders-button:disabled { opacity:.55; cursor:not-allowed; }');
     expect(ordersCss).toContain('.orders-search svg { position:absolute; left:12px; width:16px; height:16px;');
     expect(inventoryCss).toContain('.inventory-modal-close svg { width:18px; height:18px; }');
     expect(inventoryCss).toContain('.inventory-table .inventory-row-action { min-height:34px;');
@@ -64,7 +65,9 @@ describe('admin inventory presentation', () => {
     expect(sharedCss).toContain('font-size:25px!important');
     expect(renderAdminDashboardCss()).toContain('font-family:var(--vs-admin-font-sans); font-size:13px; line-height:1.5;');
     expect(renderAdminDashboardCss()).not.toContain('Hanken Grotesk');
+    expect(renderAdminDashboardCss()).not.toContain('IBM Plex Mono');
     expect(ordersCss).not.toContain('IBM Plex Mono');
+    expect(inventoryCss).not.toContain('IBM Plex Mono');
   });
 
   it('keeps stock states semantic and preserves empty, loading and pagination states', () => {
