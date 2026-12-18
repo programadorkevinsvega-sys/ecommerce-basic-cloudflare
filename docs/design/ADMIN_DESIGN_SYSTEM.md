@@ -1,0 +1,251 @@
+# Sistema de diseño del administrador — Vega Store
+
+**Versión:** 1.0 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
+**Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
+
+---
+
+## 1. Dirección de diseño
+
+Vega Store adopta una dirección **Enterprise Retail Operations**: sobria, precisa, funcional y orientada al control operativo. La referencia de calidad es la claridad y disciplina de los sistemas internos de grandes operadores comerciales; no se reproducen sus marcas, logotipos ni interfaces.
+
+La interfaz debe comunicar:
+- **Control:** cada dato importante tiene jerarquía y contexto.
+- **Confianza:** estados, dinero y acciones se presentan sin ambigüedad.
+- **Eficiencia:** alta densidad de información sin ruido visual.
+- **Consistencia:** un mismo componente se ve y se comporta igual en todos los módulos.
+- **Responsabilidad:** los indicadores provienen de datos reales; nunca se muestran cifras de ejemplo como si fueran datos de operación.
+
+No buscamos una estética de landing page. El administrador es una herramienta de trabajo: la prioridad es que una persona pueda detectar, decidir y ejecutar con rapidez.
+
+## 2. Principios de UI
+
+1. **Primero la información.** Los títulos describen la tarea; los metadatos explican el contexto; los adornos no compiten con los datos.
+2. **Una acción primaria por contexto.** La acción principal destaca; las acciones secundarias no deben parecer equivalentes.
+3. **Color con significado.** El verde representa la acción principal de la marca y los estados exitosos. Los demás colores se reservan para información, advertencia y error.
+4. **Densidad controlada.** Las tablas aprovechan el ancho disponible, mantienen columnas alineadas y evitan espacios vacíos innecesarios.
+5. **Sin datos ficticios.** No crear KPIs, contadores, gráficos ni tendencias si el backend no proporciona una fuente fiable.
+6. **Menos decoración.** No usar gradientes, glassmorphism, sombras intensas, tarjetas gigantes, emojis como iconografía funcional ni bordes excesivamente redondeados.
+7. **Accesibilidad integrada.** El teclado, foco visible, etiquetas y contraste forman parte del componente; no son una corrección posterior.
+
+## 3. Paleta cromática
+
+La paleta base combina superficies neutras con un verde profundo. El verde se utiliza con moderación para acciones principales, navegación activa y confirmaciones.
+
+| Token | Valor | Uso |
+|---|---|---|
+| Canvas | #F3F6F4 | Fondo de trabajo |
+| Surface | #FFFFFF | Tarjetas, tablas, formularios y modales |
+| Surface soft | #F7F9F8 | Barras de filtros, cabeceras y superficies secundarias |
+| Border | #E0E7E2 | Separadores y contornos discretos |
+| Border strong | #C8D4CC | Controles y límites interactivos |
+| Ink | #1B2921 | Texto principal y títulos |
+| Muted | #68766E | Descripciones, metadatos y etiquetas |
+| Subtle | #89958D | Ayuda secundaria y texto de menor prioridad |
+| Primary | #18563B | Botón primario, enlaces y navegación activa |
+| Primary hover | #10452F | Estado hover del verde principal |
+| Primary soft | #EAF2ED | Fondo de selección y hover suave |
+| Focus | #B8D7C4 | Anillo de foco visible |
+
+### Colores semánticos
+
+| Estado | Texto | Fondo | Aplicación |
+|---|---|---|---|
+| Neutral | #53635A | #EEF2EF | Recibido o sin clasificación |
+| Info | #315F91 | #EDF3FA | Confirmado, preparado o enviado |
+| Success | #176B45 | #E8F4ED | Pago aprobado, recaudado o entregado |
+| Warning | #956014 | #FFF4E3 | Pago pendiente o atención requerida |
+| Danger | #B23B35 | #FFF0EE | Cancelado o pago fallido |
+
+**Reglas de uso del color**
+- No colorear una fila completa para indicar un estado; usar una etiqueta semántica compacta.
+- No usar verde para cualquier elemento solo por ser el color de marca.
+- El color nunca debe ser el único medio para comunicar un estado: acompañarlo con texto.
+- Los textos secundarios deben seguir siendo legibles; no reducir contraste para conseguir una apariencia más ligera.
+- Las acciones destructivas usan el color de peligro y requieren confirmación cuando corresponda.
+
+## 4. Tipografía
+
+**Familia principal:** Hanken Grotesk, con fallback a system-ui, -apple-system y Segoe UI. Se conserva la familia que ya utiliza el administrador para evitar introducir una dependencia tipográfica remota.
+
+**Familia monoespaciada:** IBM Plex Mono, con fallback a ui-monospace, exclusivamente para identificadores técnicos, referencias y códigos.
+
+### Escala tipográfica
+
+| Nivel | Tamaño orientativo | Peso | Uso |
+|---|---:|---:|---|
+| Título de página | 27–30 px | 700 | Pedidos, Inventario, Productos |
+| Título de sección | 16–18 px | 700 | Bloques de trabajo y paneles |
+| Texto principal | 13 px | 400–500 | Descripciones y contenido |
+| Tabla y controles | 11–12 px | 500–650 | Datos, filtros y acciones |
+| Etiqueta | 9–10 px | 700–750 | Encabezados de columna y overlines |
+| Metadato | 10–11 px | 400–500 | Fechas, teléfono y contexto |
+
+Usar altura de línea suficiente para lectura prolongada. Los importes y cantidades deben utilizar cifras tabulares cuando la fuente lo permita. Evitar texto de 8–9 px para información operativa.
+
+## 5. Espaciado, dimensiones y superficies
+
+Se usa una escala basada en múltiplos de 4 px: **4, 8, 12, 16, 20, 24, 32, 40 y 48 px**.
+
+| Elemento | Estándar |
+|---|---|
+| Separación entre controles | 8–12 px |
+| Padding de campos | 10–12 px horizontal |
+| Padding de celdas | 12–16 px |
+| Padding de tarjetas | 16–22 px |
+| Separación entre secciones | 24–32 px |
+| Alto de control | 38–40 px |
+| Radio de campo | 6 px |
+| Radio de botón | 7 px |
+| Radio de tarjeta | 10 px |
+| Borde | 1 px sólido |
+
+Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. No usar sombras para simular profundidad innecesaria. Evitar tarjetas anidadas dentro de tarjetas.
+
+## 6. Layout y navegación
+
+- El shell conserva la navegación lateral existente y el contenido principal.
+- El contenido debe tener un ancho máximo de referencia de 1600 px y crecer según el viewport.
+- La navegación activa usa fondo verde suave, texto verde oscuro y un indicador claro.
+- El encabezado de página contiene contexto, título, descripción breve y acciones.
+- La jerarquía esperada es: navegación global → contexto del módulo → tarea → filtros → resultados → acciones.
+- El encabezado global no debe competir con el título del módulo.
+- La navegación secundaria y las acciones de fila deben tener estados hover y foco visibles.
+
+## 7. Componentes
+
+### Botones
+- **Primario:** fondo Primary, texto blanco; una acción principal por contexto.
+- **Secundario:** fondo blanco, borde Border strong y texto Ink.
+- **Discreto:** texto Primary, sin contenedor prominente; para limpiar filtros o acciones de baja prioridad.
+- **Destructivo:** Danger; reservar para borrar, cancelar o revocar.
+- Altura estándar: 40 px. Los controles compactos pueden usar 34 px si el contexto lo justifica.
+- El texto debe describir la acción: “Exportar página”, “Actualizar lista”, “Ver detalle”.
+
+### Campos y filtros
+- Etiquetas persistentes; no depender exclusivamente del placeholder.
+- Controles con altura mínima de 38 px, borde visible y fondo Surface.
+- Filtros relacionados se agrupan en una misma barra.
+- La búsqueda admite escritura libre y debounce de 250 ms cuando consulta al servidor.
+- Los filtros activos pueden limpiarse desde una acción visible.
+
+### Pestañas de estado
+- Una sola selección activa.
+- Indicador de selección mediante borde inferior y color de texto; no convertir cada pestaña en una tarjeta.
+- Mantener el orden del ciclo operativo.
+- En móvil, la fila puede desplazarse horizontalmente; debe permanecer claro cuál es la selección.
+
+### Tablas
+- Encabezados compactos, con mayúsculas moderadas y tracking controlado.
+- Importes alineados a la derecha y con numerales tabulares.
+- Identificadores técnicos monoespaciados y truncados visualmente cuando sean largos; el identificador completo se conserva accesible.
+- Datos secundarios (fecha, teléfono, referencia) debajo del dato principal.
+- Filas con separadores sutiles y hover discreto.
+- Las acciones no deben empujar los datos principales fuera del área visible.
+- En móvil, una fila puede transformarse en tarjeta con etiquetas de campo; nunca ocultar información sin una alternativa accesible.
+
+### Badges y estados
+- Altura aproximada de 25 px, radio de 5 px, texto corto y un indicador visual pequeño.
+- El texto siempre expresa el estado; el color solo refuerza su significado.
+- No usar el mismo color para pago y logística si representan conceptos distintos.
+
+### Vacíos, carga y error
+- **Carga:** indicar que los datos se están consultando; no mostrar “sin resultados” durante la carga.
+- **Vacío:** explicar que no hay resultados para la consulta actual y ofrecer limpiar filtros.
+- **Error:** conservar el contexto, describir el problema y permitir reintentar; no convertir un error de red en una tabla vacía.
+- **Sin permisos:** respetar las respuestas del servidor; nunca inferir ni mostrar datos que el usuario no puede consultar.
+
+### Modales
+- Reservarlos para tareas que requieren contexto adicional, confirmación o detalle.
+- Mantener título claro, jerarquía de datos y cierre accesible.
+- No convertir el detalle completo de un pedido en una pantalla llena de badges o tarjetas decorativas.
+
+## 8. UX del módulo Pedidos — piloto
+
+La pantalla de Pedidos es la primera implementación del sistema y define el patrón que después se extenderá a Inventario, Pagos, Envíos y Catálogo.
+
+**Estructura**
+1. Eyebrow contextual: Operación comercial / Ventas.
+2. Título Pedidos y descripción operativa.
+3. Acciones: actualizar la lista y exportar la página actual.
+4. Bloque Seguimiento con pestañas por estado.
+5. Barra de filtros: búsqueda, medio de pago y estado del pago.
+6. Tabla de resultados con pedido, cliente, total, medio, estado logístico, pago y acciones.
+7. Paginación y resumen de registros.
+
+**Comportamiento**
+- Los filtros se consultan en el servidor; no filtrar una muestra local como si fueran todos los pedidos.
+- La paginación conserva el contrato de la API y el máximo de 25 registros por página en esta vista.
+- Exportar página significa exportar solo los registros cargados en la página actual. No indicar que se exportó el total completo si no se consultaron todas las páginas.
+- Cambiar el estado mantiene los flujos y permisos existentes de la API.
+- El detalle del pedido conserva los importes, impuestos, comisiones, datos del comprador y datos de envío existentes.
+- El estado vacío solo aparece cuando el total del servidor es cero y la página no contiene resultados.
+- El identificador mostrado puede abreviarse; el valor íntegro se mantiene en el atributo accesible y en el detalle.
+
+**Lo que no se debe introducir sin una fuente de datos**
+- Contadores inventados por estado.
+- Ventas estimadas presentadas como ventas reales.
+- Alertas calculadas únicamente a partir de los 25 registros de la página actual.
+- Totales de todos los pedidos calculados sumando solo la página visible.
+
+## 9. Responsive
+
+| Ancho | Comportamiento |
+|---|---|
+| Escritorio amplio, >1100 px | Tabla completa, filtros en una línea cuando quepan |
+| Escritorio compacto/tablet, 761–1100 px | Filtros flexibles; tabla puede desplazarse horizontalmente |
+| Móvil, ≤760 px | Acciones apilables; filtros a ancho completo; filas como tarjetas con etiquetas |
+| Móvil estrecho, ≤430 px | Controles en una columna y acciones de ancho completo |
+
+El contenido no debe perder acciones esenciales en móvil. El scroll horizontal se reserva para tablas cuyo contenido no pueda transformarse en tarjetas de forma segura.
+
+## 10. Accesibilidad y estados de interacción
+
+- Objetivo de contraste WCAG 2.2 AA para texto y controles.
+- Foco de teclado visible usando el token Focus; nunca eliminar outline sin alternativa.
+- Botones con nombres accesibles y etiquetas para controles.
+- Tabs con aria-pressed o semántica equivalente y estado sincronizado.
+- Región de resultados y mensajes de estado anunciados con aria-live cuando corresponda.
+- Tablas con th y scope; en móvil, cada celda debe conservar un nombre de campo accesible.
+- Respeto a prefers-reduced-motion.
+- No depender del color, hover o iconos para explicar una acción.
+
+## 11. Voz y microcopy
+
+Usar español claro, profesional y directo. Los textos deben describir el estado o la acción con palabras habituales del comercio colombiano.
+
+Preferir:
+- “No encontramos pedidos” en lugar de “Ningún pedido coincide”.
+- “Limpiar filtros” en lugar de “Quitar filtros”.
+- “Ver detalle” en lugar de “Ver”.
+- “Exportar página” cuando el CSV contiene solo la página cargada.
+- “Estado del pedido” y “Estado del pago” para separar logística y recaudo.
+
+Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y signos de exclamación innecesarios.
+
+## 12. Reglas de implementación y gobierno
+
+1. Los tokens de color y componentes compartidos se definen una sola vez y se reutilizan.
+2. Los estilos de cada módulo viven en su renderer CSS dedicado, no se acumulan como excepciones en el stylesheet global.
+3. Ningún cambio visual debe alterar permisos, endpoints, filtros, paginación ni reglas de negocio sin una tarea funcional explícita.
+4. Los datos mostrados deben proceder de contratos existentes y autorizados.
+5. Cada componente nuevo debe contemplar hover, focus, disabled, loading, vacío y error según aplique.
+6. Los cambios de UI deben incluir pruebas de renderizado o comportamiento cuando afecten estados dinámicos.
+7. Una ampliación del sistema debe actualizar esta guía en el mismo cambio de código.
+
+## 13. Alcance y siguientes módulos
+
+- **Fase 1 — Piloto:** Pedidos. Validar paleta, tipografía, densidad, filtros, tabla, badges, estado vacío y comportamiento móvil.
+- **Fase 2 — Operación:** Inventario, Pagos, Envíos y Facturación.
+- **Fase 3 — Catálogo:** Productos, Colecciones, Categorías, Marcas y Variantes.
+- **Fase 4 — Gestión:** Marketing, CMS, Blog, Reseñas, Auditoría y Configuración.
+
+La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo sistema de forma masiva antes de aprobar el patrón de Pedidos.
+
+---
+
+## Registro de cambios
+
+| Versión | Cambio |
+|---|---|
+| 1.0 | Primera especificación del sistema Enterprise Retail Operations y piloto de Pedidos |

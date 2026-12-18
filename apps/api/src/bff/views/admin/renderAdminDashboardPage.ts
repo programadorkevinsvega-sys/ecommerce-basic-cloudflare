@@ -49,6 +49,7 @@ import { renderAdminNavigationStateScript } from './renderAdminNavigationStateSc
 import { renderProductEditorialFieldsScript } from './renderProductEditorialFieldsScript.js';
 import { renderFactusSettingsScript } from './renderFactusSettingsScript.js';
 import { renderProductLandingEditorCss } from './renderProductLandingEditorCss.js';
+import { renderAdminOrdersCss } from './renderAdminOrdersCss.js';
 import { renderProductLandingEditorScript } from './renderProductLandingEditorScript.js';
 
 export function renderAdminDashboardPage(props: AdminDashboardProps): string {
@@ -58,7 +59,7 @@ export function renderAdminDashboardPage(props: AdminDashboardProps): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel de Administración | Vega Store</title>
-  <style>${renderAdminDashboardCss()}${renderInventoryDashboardCss()}${renderPaymentsDashboardCss()}${renderShippingInvoicesDashboardCss()}${renderProductsDashboardCss()}${renderTaxonomyDashboardCss()}${renderCmsDashboardCss()}${renderBlogDashboardCss()}${renderAdminReviewsCss()}${renderMenuAdminCss()}${renderMarketingDashboardCss()}${renderSystemDashboardCss()}${renderAdminPaginationCss()}${renderAdminActionTokensCss()}${renderOrderTrackingAdminCss()}${renderProductLandingEditorCss()}</style>
+  <style>${renderAdminDashboardCss()}${renderInventoryDashboardCss()}${renderPaymentsDashboardCss()}${renderShippingInvoicesDashboardCss()}${renderProductsDashboardCss()}${renderTaxonomyDashboardCss()}${renderCmsDashboardCss()}${renderBlogDashboardCss()}${renderAdminReviewsCss()}${renderMenuAdminCss()}${renderMarketingDashboardCss()}${renderSystemDashboardCss()}${renderAdminPaginationCss()}${renderAdminActionTokensCss()}${renderOrderTrackingAdminCss()}${renderProductLandingEditorCss()}${renderAdminOrdersCss()}</style>
 </head>
 <body>
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>

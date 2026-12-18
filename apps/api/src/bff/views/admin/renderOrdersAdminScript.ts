@@ -51,16 +51,14 @@ export function renderOrdersAdminScript(): string {
       document.getElementById('modal-order-date').innerText = new Date(order.createdAt).toLocaleString('es-CO');
       
       const stEl = document.getElementById('modal-order-status');
-      stEl.innerText = order.status;
-      const orderState = orderStates[order.status] || ['En proceso', '#eef0f4', '#3e4656'];
-      stEl.style.background = orderState[1];
-      stEl.style.color = orderState[2];
+      const orderState = orderStates[order.status] || ['En proceso', 'orders-badge--neutral'];
+      stEl.innerText = orderState[0];
+      stEl.className = 'orders-badge ' + orderState[1];
 
       const payEl = document.getElementById('modal-payment-status');
-      payEl.innerText = order.paymentStatus;
-      const paymentState = paymentStates[order.paymentStatus] || ['Pendiente', '#eef0f4', '#3e4656'];
-      payEl.style.background = paymentState[1];
-      payEl.style.color = paymentState[2];
+      const paymentState = paymentStates[order.paymentStatus] || ['Pendiente', 'orders-badge--neutral'];
+      payEl.innerText = paymentState[0];
+      payEl.className = 'orders-badge ' + paymentState[1];
 
       document.getElementById('modal-payment-method').innerText = order.paymentMethod === 'wompi' ? '💳 Pago en línea (Wompi)' : '💵 Pago Contra Entrega';
 
