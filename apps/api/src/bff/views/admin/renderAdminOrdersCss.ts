@@ -1,5 +1,5 @@
 export function renderAdminOrdersCss(): string {
-  return \`
+  return `
     :root {
       --vs-admin-canvas:#f3f6f4; --vs-admin-surface:#fff; --vs-admin-surface-soft:#f7f9f8;
       --vs-admin-border:#e0e7e2; --vs-admin-border-strong:#c8d4cc; --vs-admin-ink:#1b2921;
@@ -86,5 +86,5 @@ export function renderAdminOrdersCss(): string {
     }
     @media(max-width:430px) { .orders-heading h1 { font-size:25px; }.orders-heading-actions { flex-direction:column; }.orders-heading-actions .orders-button { width:100%; }.orders-select-label { flex-basis:100%; }.orders-empty { padding:36px 18px; } }
     @media(prefers-reduced-motion:reduce) { .orders-button { transition:none; } }
-  \`;
+  `;
 }
