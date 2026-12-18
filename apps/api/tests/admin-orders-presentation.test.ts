@@ -63,4 +63,12 @@ describe('admin orders presentation', () => {
     expect(html).not.toContain('function icon(name:');
   });
 
+  it('keeps order detail and status actions side by side in the action column', () => {
+    const css = renderAdminOrdersCss();
+    expect(css).toContain('.orders-screen .orders-action-cell { display:grid;');
+    expect(css).toContain('grid-template-columns:88px minmax(136px,1fr)');
+    expect(css).toContain('.orders-screen .orders-action-cell .orders-status-select { display:block; width:100%; min-width:0;');
+    expect(css).toContain('color-scheme:light');
+  });
+
 });
