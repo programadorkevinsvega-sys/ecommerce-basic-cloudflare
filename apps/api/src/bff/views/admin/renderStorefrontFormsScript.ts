@@ -32,13 +32,13 @@ export function renderStorefrontFormsScript(): string {
           }
         } else {
           if (statusSpan) {
-            statusSpan.textContent = '❌ ' + (json.error || 'Error al subir');
+            statusSpan.textContent = (json.error || 'Error al subir');
             statusSpan.style.color = '#f87171';
           }
         }
       } catch (err) {
         if (statusSpan) {
-          statusSpan.textContent = '❌ Error de conexión al subir imagen';
+          statusSpan.textContent = 'Error de conexión al subir imagen';
           statusSpan.style.color = '#f87171';
         }
       }
@@ -90,12 +90,12 @@ export function renderStorefrontFormsScript(): string {
           setTimeout(() => window.location.reload(), 800);
         } else {
           const data = await res.json();
-          msg.textContent = '❌ ' + (data.error || 'Error al guardar banner');
+          msg.textContent = (data.error || 'Error al guardar banner');
           msg.style.background = '#7f1d1d';
           msg.style.display = 'block';
         }
       } catch (err) {
-        msg.textContent = '❌ Error de conexión';
+        msg.textContent = 'Error de conexión';
         msg.style.background = '#7f1d1d';
         msg.style.display = 'block';
       }
@@ -127,7 +127,7 @@ export function renderStorefrontFormsScript(): string {
         setTimeout(() => window.location.reload(), 800);
       } else {
         const data = await res.json();
-        msg.textContent = '❌ ' + (data.error || 'Error al guardar anuncio');
+        msg.textContent = (data.error || 'Error al guardar anuncio');
         msg.style.background = '#7f1d1d';
         msg.style.display = 'block';
       }
@@ -179,7 +179,7 @@ export function renderStorefrontFormsScript(): string {
         }
       } catch (error) {
         if (msg) {
-          msg.textContent = '❌ ' + (error.message || 'No se pudo guardar la configuración');
+          msg.textContent = (error.message || 'No se pudo guardar la configuración');
           msg.style.background = '#7f1d1d';
         }
       } finally {
