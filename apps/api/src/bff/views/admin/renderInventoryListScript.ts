@@ -26,8 +26,10 @@ export function renderInventoryListScript(): string {
       const body = document.getElementById('inventory-table-body');
       const region = document.getElementById('inventory-table-region');
       const empty = document.getElementById('inventory-empty');
-      region.hidden = false;
-      empty.hidden = items.length !== 0 || Number(meta.total || 0) !== 0;
+      const noResults = items.length === 0 && Number(meta.total || 0) === 0;
+      region.hidden = noResults;
+      region.setAttribute('aria-busy', 'false');
+      empty.hidden = !noResults;
       body.innerHTML = items.length ? items.map(renderInventoryRow).join('') : '<tr><td colspan="5" class="inventory-loading">No hay productos en esta página.</td></tr>';
       const start = meta.total ? (meta.page - 1) * meta.pageSize + 1 : 0;
       const end = Math.min(meta.page * meta.pageSize, meta.total);
@@ -38,6 +40,7 @@ export function renderInventoryListScript(): string {
     function renderInventoryPagination(meta) {
       const nav = document.getElementById('inventory-pagination');
       if (!nav) return;
+      nav.hidden = Number(meta.total || 0) === 0;
       nav.innerHTML = '<button type="button" data-inventory-page="previous">Anterior</button><span aria-live="polite">Página ' + Number(meta.page || 1) + ' · ' + Number(meta.total || 0) + ' productos</span><button type="button" data-inventory-page="next">Siguiente</button>';
       nav.querySelector('[data-inventory-page="previous"]').disabled = Number(meta.page) <= 1;
       nav.querySelector('[data-inventory-page="next"]').disabled = !meta.hasMore;
