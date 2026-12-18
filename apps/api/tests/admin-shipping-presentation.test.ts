@@ -75,7 +75,7 @@ describe('admin shipping presentation', () => {
 
   it('uses the shared Orders heading and card hierarchy across every shipping workspace', () => {
     const html = [shipping(), packages(), labels(), tracking()].join('');
-    expect(html).toContain('class="orders-screen"');
+    expect(html).toContain('class="shipping-screen orders-screen"');
     expect(html).toContain('id="shipping-title">Envíos y cobertura</h1>');
     expect(html).toContain('<h1>Municipios DANE</h1>');
     expect(html).toContain('id="shipping-carriers-title">Transportadoras</h1>');
