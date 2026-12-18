@@ -7,7 +7,7 @@ export function renderAdminOrdersCss(): string {
       --vs-admin-primary-hover:#10452f; --vs-admin-primary-soft:#eaf2ed; --vs-admin-focus:#b8d7c4;
       --vs-admin-success:#176b45; --vs-admin-success-bg:#e8f4ed; --vs-admin-info:#315f91;
       --vs-admin-info-bg:#edf3fa; --vs-admin-warning:#956014; --vs-admin-warning-bg:#fff4e3;
-      --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee; --vs-admin-danger-border:#efcfcc; --vs-admin-modal-shadow:rgba(27,41,33,.28);
+      --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee; --vs-admin-danger-border:#efcfcc; --vs-admin-warning-border:#eadbbd; --vs-admin-modal-shadow:rgba(27,41,33,.28);
     }
     .admin-main.orders-page-active { background:var(--vs-admin-canvas); }
     /* Pedidos ya tiene un encabezado contextual propio. Ocultar el topbar
