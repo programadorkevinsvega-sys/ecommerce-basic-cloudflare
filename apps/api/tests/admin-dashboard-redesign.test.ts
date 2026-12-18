@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { renderAdminDashboardPage } from '../src/bff/views/admin/renderAdminDashboardPage.js';
+import { renderAdminSummarySection } from '../src/bff/views/admin/renderAdminSummarySection.js';
+import { renderAdminSidebar } from '../src/bff/views/admin/renderAdminSidebar.js';
+import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashboardCss.js';
+import { renderAdminDashboardScript } from '../src/bff/views/admin/renderAdminDashboardScript.js';
+import { Bell, RefreshCw } from 'lucide-static';
+import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderCollectionFormScript } from '../src/bff/views/admin/renderCollectionFormScript.js';
 import type { AdminDashboardProps } from '../src/bff/views/admin/AdminDashboardProps.js';
 
@@ -38,7 +44,34 @@ describe('admin dashboard presentation', () => {
     expect(html).toContain('function switchTab(tabId, navButton)');
     expect(html).toContain("fetch('/api/v1/admin/orders?");
     expect(html).toContain('VEGA STORE');
+    expect(html).toContain(renderAdminIcon(RefreshCw));
+    expect(renderAdminDashboardCss()).toContain('.admin-topbar #admin-refresh svg { width:16px; height:16px; }');
+    expect(html).toContain('aria-label="Actualizar esta página"');
     expect(html).not.toContain('$286.790');
+  });
+
+  it('renders a collapsed, keyboard-operable mobile navigation without changing destinations', () => {
+    const sidebar = renderAdminSidebar('admin@example.com');
+    const css = renderAdminDashboardCss();
+    const script = renderAdminDashboardScript();
+    expect(sidebar).toContain('id="admin-mobile-nav-toggle"');
+    expect(sidebar).toContain('aria-expanded="false"');
+    expect(sidebar).toContain('aria-controls="admin-navigation"');
+    expect(sidebar).toContain('<nav id="admin-navigation" class="admin-nav"');
+    expect(css).toContain('.admin-nav { display:none; overflow:visible; }');
+    expect(css).toContain('.admin-sidebar.mobile-nav-open .admin-nav { display:block;');
+    expect(script).toContain("window.matchMedia?.('(max-width: 760px)').matches");
+    expect(script).toContain("event.key === 'Escape'");
+    expect(script).toContain('setMobileNavigationOpen(false, true);');
+    expect(() => new Function(script)).not.toThrow();
+  });
+
+  it('uses the official Lucide bell for real operational notifications and exposes its actual destination', () => {
+    const summary = renderAdminSummarySection(props);
+    expect(summary).toContain(renderAdminIcon(Bell));
+    expect(summary).toContain('aria-label="Abrir Pedidos"');
+    expect(summary).toContain('id="notification-bell-badge"');
+    expect(summary).not.toContain('<path d="M18 8a6 0 0 0-12 0c0 7-3 7-3 9');
   });
 
   it('escapes administrator labels in both the shell and navigation profile', () => {
