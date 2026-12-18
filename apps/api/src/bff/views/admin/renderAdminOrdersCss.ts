@@ -7,7 +7,7 @@ export function renderAdminOrdersCss(): string {
       --vs-admin-primary-hover:#10452f; --vs-admin-primary-soft:#eaf2ed; --vs-admin-focus:#b8d7c4;
       --vs-admin-success:#176b45; --vs-admin-success-bg:#e8f4ed; --vs-admin-info:#315f91;
       --vs-admin-info-bg:#edf3fa; --vs-admin-warning:#956014; --vs-admin-warning-bg:#fff4e3;
-      --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee; --vs-admin-danger-border:#efcfcc; --vs-admin-warning-border:#eadbbd; --vs-admin-modal-shadow:rgba(27,41,33,.28);
+      --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee; --vs-admin-danger-border:#efcfcc; --vs-admin-warning-border:#eadbbd; --vs-admin-modal-shadow:rgba(27,41,33,.28);\n      --vs-admin-font-sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;\n      --vs-admin-font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
     }
     .admin-main.orders-page-active { background:var(--vs-admin-canvas); }
     /* Pedidos ya tiene un encabezado contextual propio. Ocultar el topbar
@@ -52,7 +52,7 @@ export function renderAdminOrdersCss(): string {
     .orders-table td { padding:13px 14px; border-bottom:1px solid #edf1ee; background:#fff; color:var(--vs-admin-ink); vertical-align:middle; }
     .orders-table tbody tr:last-child td { border-bottom:0; }.orders-table tbody tr:hover td { background:#fbfcfb; }
     .orders-table th:first-child,.orders-table td:first-child { padding-left:20px; }.orders-table th:last-child,.orders-table td:last-child { padding-right:20px; }
-    .orders-id-cell,.orders-client-cell { display:flex; min-width:0; flex-direction:column; gap:4px; }.orders-id-cell a { width:max-content; max-width:100%; color:var(--vs-admin-primary); font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; font-weight:700; text-decoration:none; }
+    .orders-id-cell,.orders-client-cell { display:flex; min-width:0; flex-direction:column; gap:4px; }.orders-id-cell a { width:max-content; max-width:100%; color:var(--vs-admin-primary); font-family:var(--vs-admin-font-mono); font-size:12px; font-weight:700; text-decoration:none; }
     .orders-id-cell a:hover { text-decoration:underline; }.orders-table small { color:var(--vs-admin-muted); font-size:11px; line-height:1.35; }
     .orders-client-cell strong { overflow-wrap:anywhere; color:var(--vs-admin-ink); font-size:12px; font-weight:650; }.orders-money { color:var(--vs-admin-ink); font-size:12px; font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; }
     .orders-align-right { text-align:right; font-variant-numeric:tabular-nums; }.orders-method-label { color:var(--vs-admin-muted); font-size:11px; font-weight:600; white-space:nowrap; }
