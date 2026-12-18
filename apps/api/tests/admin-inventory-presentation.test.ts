@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { Search, X } from 'lucide-static';
+import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
+import { renderInventoryDashboardCss } from '../src/bff/views/admin/renderInventoryDashboardCss.js';
 import { renderInventoryManagementSection } from '../src/bff/views/admin/renderInventoryManagementSection.js';
 import { renderInventoryAdminScript } from '../src/bff/views/admin/renderInventoryAdminScript.js';
 import { renderInventoryListScript } from '../src/bff/views/admin/renderInventoryListScript.js';
@@ -16,6 +19,19 @@ describe('admin inventory presentation', () => {
     expect(html).toContain('name="inventory-movement-type"');
     expect(html).toContain('id="inv-adjust-quantity"');
     expect(html).toContain('id="inv-adjust-preview"');
+    expect(html).toContain(renderAdminIcon(Search));
+    expect(html).toContain(renderAdminIcon(X));
+    expect(html).not.toContain('<circle cx="11" cy="11" r="7"');
+    expect(html).not.toContain('<path d="M6 6l12 12');
+  });
+
+  it('applies the documented green-neutral palette and normalizes Lucide icon sizing', () => {
+    const css = renderInventoryDashboardCss();
+    expect(css).toContain('--vs-admin-primary:#18563b');
+    expect(css).toContain('--vs-admin-canvas:#f3f6f4');
+    expect(css).toContain('.inventory-search svg { position:absolute; left:12px; width:18px; height:18px;');
+    expect(css).toContain('.inventory-modal-close svg { width:20px; height:20px; }');
+    expect(css).toContain('@media(max-width:760px)');
   });
 
   it('keeps the existing inventory routes and safely previews absolute stock adjustments', () => {
