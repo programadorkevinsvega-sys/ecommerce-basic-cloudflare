@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 2.4 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; Transportadoras alineada con Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 2.5 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; Empaques alineada con Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -364,6 +364,7 @@ Todas las vistas del área logística deben usar los componentes compartidos de 
 - **Tablas:** conservar el desplazamiento horizontal cuando columnas y acciones no puedan adaptarse a tarjetas sin perder contexto. Mantener `th`, `scope`, estados de carga, vacío y error.
 - **Municipios DANE:** usar `.orders-table` con `data-label` en cada celda para aplicar el patrón responsive de Pedidos en móvil; la paginación usa `.orders-page-button` y los estados usan `.orders-badge`. Las acciones “Ver”, “Editar” y “Eliminar” deben conservarse en una sola fila, con tres columnas y botones compactos de igual ancho y altura, tanto en escritorio como en móvil mientras el ancho interior lo permita.
 - **Transportadoras:** presentar MiPaquete como una tarjeta `.orders-card` bajo el encabezado `.orders-heading`, sin un encabezado intermedio redundante ni un contenedor más estrecho que el área de contenido. El formulario usa dos columnas equilibradas en escritorio y una columna hasta 760 px; los campos reutilizan los controles compartidos del panel, sus etiquetas y ayudas usan tokens tipográficos y de color, y “Guardar configuración” permanece alineado al inicio de una fila propia.
+- **Empaques:** usar el título “Empaques”, el encabezado `.orders-heading`, una tarjeta `.orders-card` a todo el ancho disponible y una tabla `.orders-table` con `scope="col"` y `data-label` en cada celda. Las acciones de fila se mantienen compactas, con cuatro controles en una cuadrícula equilibrada de dos columnas y botones del mismo ancho y altura; en móvil la tabla se transforma en tarjetas y conserva todas las etiquetas. El diálogo de crear/editar reutiliza tokens de superficie, texto, bordes y controles compartidos; los campos se distribuyen en dos columnas en escritorio y una en móvil, con etiquetas enlazadas a sus inputs.
 - **Responsive:** filtros y acciones pueden reorganizarse según el ancho disponible; no se deben apilar botones que puedan permanecer alineados de forma legible. En Municipios DANE la tabla pasa a filas adaptables y el buscador conserva el fondo suave y el ancho completo del filtro compartido.
 
 Esta regla aplica a Envíos y cobertura, Municipios DANE, Transportadoras, Empaques, Seguimiento de pedidos e Imprimir guías. El refactor visual mantiene los identificadores DOM, atributos `data-*`, endpoints, permisos, payloads, paginación, estados de transportadora y operaciones de impresión. Toda modificación funcional requiere una tarea separada y pruebas específicas.
@@ -397,3 +398,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 2.2 | Unifica la tabla, badges, filtros, paginación y filas móviles de Municipios DANE con Pedidos |
 | 2.3 | Corrige la especificidad y la cuadrícula de acciones de Municipios DANE: tres botones compactos, iguales y en una sola fila |
 | 2.4 | Unifica Transportadoras con la jerarquía de Pedidos: tarjeta única, formulario de dos columnas, controles compartidos y adaptación a una columna en móvil |
+| 2.5 | Unifica Empaques con Pedidos: tabla adaptable con etiquetas accesibles, cuatro acciones compactas y diálogo de dos columnas responsive |
