@@ -51,7 +51,7 @@ export function renderPromotionsManagementSection(
           </div>
           <div id="prProductTargetWrapper" style="display:none;">
             <label>Producto Objetivo (Escribe para filtrar o selecciona)</label>
-            <input type="text" id="prProductSearch" placeholder="🔍 Escribe para buscar..." data-promo-target-search="prTargetProductSelect" style="margin-bottom:0.25rem;" />
+            <input type="text" id="prProductSearch" placeholder="Escribe para buscar..." data-promo-target-search="prTargetProductSelect" style="margin-bottom:0.25rem;" />
             <select id="prTargetProductSelect" data-promo-product-select="prSelectedProductInfo">
               <option value="">-- Selecciona un producto --</option>
               ${productOptions}
@@ -103,7 +103,7 @@ export function renderPromotionsManagementSection(
           </div>
           <div id="cpProductTargetWrapper" style="display:none;">
             <label>Producto Objetivo (Escribe para filtrar o selecciona)</label>
-            <input type="text" id="cpProductSearch" placeholder="🔍 Escribe para buscar..." data-promo-target-search="cpTargetProductSelect" style="margin-bottom:0.25rem;" />
+            <input type="text" id="cpProductSearch" placeholder="Escribe para buscar..." data-promo-target-search="cpTargetProductSelect" style="margin-bottom:0.25rem;" />
             <select id="cpTargetProductSelect" data-promo-product-select="cpSelectedProductInfo">
               <option value="">-- Selecciona un producto --</option>
               ${productOptions}
