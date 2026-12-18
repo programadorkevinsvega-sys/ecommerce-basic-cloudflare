@@ -114,6 +114,17 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 
 ## 7. Componentes
 
+### Iconografía
+- **Biblioteca oficial:** Lucide Static **1.93.0**, licencia ISC, incorporada como dependencia fijada de `@ecommerce/api`.
+- Los iconos se importan por nombre desde `lucide-static` (por ejemplo `RefreshCw`, `Download`, `Search`, `Inbox`) y se renderizan mediante el helper compartido `renderAdminIcon()`.
+- No dibujar paths SVG a mano, no usar iconos generados por IA, emojis como iconos funcionales ni imágenes remotas de CDN.
+- Usar la variante outline como estándar del administrador. Mantener la geometría nativa de Lucide (viewBox 24×24, trazo de 2 px, extremos y uniones redondeadas).
+- Tamaños de referencia: 16 px para acciones compactas, 18–20 px para controles y 20–24 px para navegación o estados vacíos. El tamaño se controla por CSS, no alterando el SVG fuente.
+- El color hereda de `currentColor`; no asignar colores decorativos al SVG por separado del control.
+- Los iconos decorativos acompañados de texto se marcan como `aria-hidden="true"`. Un botón que solo contiene un icono debe tener un nombre accesible mediante `aria-label`.
+- Los iconos proceden del paquete fijado y se entregan con el HTML del Worker; no hay dependencia de CDN, red ni carga dinámica de una fuente externa.
+- Cualquier nuevo icono debe importarse de la misma biblioteca, reutilizar el renderer común y tener una semántica clara. No mezclar otros paquetes o estilos sin una decisión documentada.
+
 ### Botones
 - **Primario:** fondo Primary, texto blanco; una acción principal por contexto.
 - **Secundario:** fondo blanco, borde Border strong y texto Ink.
@@ -249,3 +260,4 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | Versión | Cambio |
 |---|---|
 | 1.0 | Primera especificación del sistema Enterprise Retail Operations y piloto de Pedidos |
+| 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
