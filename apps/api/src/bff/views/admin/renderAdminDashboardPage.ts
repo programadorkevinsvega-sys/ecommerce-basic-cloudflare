@@ -52,6 +52,8 @@ import { renderProductEditorialFieldsScript } from './renderProductEditorialFiel
 import { renderFactusSettingsScript } from './renderFactusSettingsScript.js';
 import { renderProductLandingEditorCss } from './renderProductLandingEditorCss.js';
 import { renderAdminOrdersCss } from './renderAdminOrdersCss.js';
+import { renderAdminSummaryCss } from './renderAdminSummaryCss.js';
+import { renderAdminModuleDesignSystemCss } from './renderAdminModuleDesignSystemCss.js';
 import { renderProductLandingEditorScript } from './renderProductLandingEditorScript.js';
 
 export function renderAdminDashboardPage(props: AdminDashboardProps): string {
@@ -61,13 +63,13 @@ export function renderAdminDashboardPage(props: AdminDashboardProps): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel de Administración | Vega Store</title>
-  <style>${renderAdminDashboardCss()}${renderInventoryDashboardCss()}${renderPaymentsDashboardCss()}${renderShippingInvoicesDashboardCss()}${renderProductsDashboardCss()}${renderTaxonomyDashboardCss()}${renderCmsDashboardCss()}${renderBlogDashboardCss()}${renderAdminReviewsCss()}${renderMenuAdminCss()}${renderMarketingDashboardCss()}${renderSystemDashboardCss()}${renderAdminPaginationCss()}${renderAdminActionTokensCss()}${renderOrderTrackingAdminCss()}${renderProductLandingEditorCss()}${renderAdminOrdersCss()}</style>
+  <style>${renderAdminDashboardCss()}${renderInventoryDashboardCss()}${renderPaymentsDashboardCss()}${renderShippingInvoicesDashboardCss()}${renderProductsDashboardCss()}${renderTaxonomyDashboardCss()}${renderCmsDashboardCss()}${renderBlogDashboardCss()}${renderAdminReviewsCss()}${renderMenuAdminCss()}${renderMarketingDashboardCss()}${renderSystemDashboardCss()}${renderAdminPaginationCss()}${renderAdminActionTokensCss()}${renderOrderTrackingAdminCss()}${renderProductLandingEditorCss()}${renderAdminOrdersCss()}${renderAdminSummaryCss()}${renderAdminModuleDesignSystemCss()}</style>
 </head>
 <body>
   <a class="skip-link" href="#admin-main">Saltar al contenido</a>
   <div class="admin-shell">
     ${renderAdminSidebar(props.adminEmail)}
-    <main id="admin-main" class="admin-main" tabindex="-1">
+    <main id="admin-main" class="admin-main summary-page-active" tabindex="-1">
       <header class="admin-topbar"><div><p>VEGA STORE · ADMINISTRACIÓN</p><h1>Panel de administración</h1></div><div class="admin-topbar-actions"><button id="admin-refresh" type="button" data-admin-action="refresh" aria-label="Actualizar esta página">${renderAdminIcon(RefreshCw)}<span>Actualizar</span></button></div></header>
       ${renderAdminSummarySection(props)}
       <div id="admin-legacy-tabs" class="admin-legacy-pane" hidden>

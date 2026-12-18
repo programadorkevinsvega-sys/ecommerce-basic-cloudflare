@@ -1,3 +1,5 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 export function renderOrderTrackingAdminSection(): string {
   return `<section class="order-tracking-admin" data-shipping-panel="tracking" hidden aria-labelledby="order-tracking-admin-title">
     <header class="shipping-heading"><div><h1 id="order-tracking-admin-title">Seguimiento de pedidos</h1><p>Actualiza la preparación y la información de envío que verá el cliente.</p></div></header>
@@ -9,7 +11,7 @@ export function renderOrderTrackingAdminSection(): string {
       <nav class="admin-pagination" id="order-tracking-admin-pagination" aria-label="Paginación de seguimiento de pedidos"><button class="admin-page-button" type="button" data-page-direction="previous" disabled>Anterior</button><span>Página 1</span><button class="admin-page-button" type="button" data-page-direction="next" disabled>Siguiente</button></nav>
     </section>
     <dialog id="order-tracking-edit-dialog" class="shipping-detail-dialog tracking-admin-dialog" aria-labelledby="tracking-edit-title">
-      <form id="order-tracking-edit-form"><header><div><h2 id="tracking-edit-title">Actualizar seguimiento</h2><p id="tracking-edit-customer"></p></div><button class="shipping-modal-close" type="button" data-tracking-action="close" aria-label="Cerrar">×</button></header>
+      <form id="order-tracking-edit-form"><header><div><h2 id="tracking-edit-title">Actualizar seguimiento</h2><p id="tracking-edit-customer"></p></div><button class="shipping-modal-close" type="button" data-tracking-action="close" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
         <input id="tracking-edit-order-id" type="hidden" />
         <section class="tracking-admin-block tracking-order-status"><h3>Estado del pedido</h3><p>Este estado describe la preparación y entrega del pedido; no indica si MiPaquete ya confirmó una guía.</p>
           <section class="tracking-admin-timeline"><h4>Historial del pedido</h4><ol id="tracking-edit-timeline"></ol></section>

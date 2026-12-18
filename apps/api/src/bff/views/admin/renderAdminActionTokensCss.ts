@@ -1,6 +1,6 @@
 export function renderAdminActionTokensCss(): string {
   return `
-    :root { --admin-primary:#20563d; --admin-primary-hover:#17452f; --admin-primary-focus:#dcebe2; }
+    :root { --admin-primary:var(--vs-admin-primary); --admin-primary-hover:var(--vs-admin-primary-hover); --admin-primary-focus:var(--vs-admin-focus); }
     #admin-legacy-tabs .btn-primary,
     #admin-legacy-tabs .taxonomy-primary,
     #admin-legacy-tabs .products-primary-button,
@@ -48,11 +48,11 @@ export function renderAdminActionTokensCss(): string {
       align-items:center!important;
       justify-content:center!important;
       margin:0 2px!important;
-      border:1px solid #d5dae3!important;
+      border:1px solid var(--vs-admin-border-strong)!important;
       border-radius:7px!important;
       padding:0 10px!important;
       background:#fff!important;
-      color:#394253!important;
+      color:var(--vs-admin-ink)!important;
       font-family:inherit!important;
       font-size:12px!important;
       font-weight:600!important;
@@ -69,51 +69,51 @@ export function renderAdminActionTokensCss(): string {
     #admin-legacy-tabs .taxonomy-row-actions button:hover:not(:disabled),
     #admin-legacy-tabs .orders-action-cell .orders-secondary-button:hover:not(:disabled),
     #admin-legacy-tabs .inventory-table .inventory-secondary-button:hover:not(:disabled) {
-      border-color:#aeb7c4!important;
-      background:#f4f6f8!important;
-      color:#202936!important;
+      border-color:var(--vs-admin-border-strong)!important;
+      background:var(--vs-admin-surface-soft)!important;
+      color:var(--vs-admin-ink)!important;
     }
     #admin-legacy-tabs table .btn-action-publish,
     #admin-legacy-tabs .shipping-actions .shipping-action.primary,
     #admin-legacy-tabs .shipping-locations-page-card .shipping-action.primary,
     #admin-legacy-tabs .invoice-actions .invoice-action.primary {
-      border-color:#c8dfd0!important;
-      background:#e8f3ec!important;
-      color:#20563d!important;
+      border-color:var(--vs-admin-border-strong)!important;
+      background:var(--vs-admin-primary-soft)!important;
+      color:var(--vs-admin-primary)!important;
     }
     #admin-legacy-tabs table .btn-action-hide {
-      border-color:#eadbbd!important;
-      background:#fff7e8!important;
-      color:#805800!important;
+      border-color:var(--vs-admin-warning-border)!important;
+      background:var(--vs-admin-warning-bg)!important;
+      color:var(--vs-admin-warning)!important;
     }
     #admin-legacy-tabs table .btn-action-delete,
     #admin-legacy-tabs .shipping-actions .shipping-action.danger,
     #admin-legacy-tabs .invoice-actions .invoice-action.danger,
     #admin-legacy-tabs .taxonomy-row-actions .taxonomy-danger {
-      border-color:#efcfcc!important;
-      background:#fff3f1!important;
-      color:#a23b33!important;
+      border-color:var(--vs-admin-danger-border)!important;
+      background:var(--vs-admin-danger-bg)!important;
+      color:var(--vs-admin-danger)!important;
     }
     #admin-legacy-tabs table .btn-action-publish:hover:not(:disabled),
     #admin-legacy-tabs .shipping-actions .shipping-action.primary:hover:not(:disabled),
     #admin-legacy-tabs .shipping-locations-page-card .shipping-action.primary:hover:not(:disabled),
     #admin-legacy-tabs .invoice-actions .invoice-action.primary:hover:not(:disabled) {
-      border-color:#a9cbb5!important;
-      background:#dcece2!important;
-      color:#17452f!important;
+      border-color:var(--vs-admin-border-strong)!important;
+      background:var(--vs-admin-primary-soft)!important;
+      color:var(--vs-admin-primary-hover)!important;
     }
     #admin-legacy-tabs table .btn-action-hide:hover:not(:disabled) {
-      border-color:#ddc998!important;
-      background:#fff0ce!important;
-      color:#684700!important;
+      border-color:var(--vs-admin-warning-border)!important;
+      background:var(--vs-admin-warning-bg)!important;
+      color:var(--vs-admin-warning)!important;
     }
     #admin-legacy-tabs table .btn-action-delete:hover:not(:disabled),
     #admin-legacy-tabs .shipping-actions .shipping-action.danger:hover:not(:disabled),
     #admin-legacy-tabs .invoice-actions .invoice-action.danger:hover:not(:disabled),
     #admin-legacy-tabs .taxonomy-row-actions .taxonomy-danger:hover:not(:disabled) {
-      border-color:#e4b7b2!important;
-      background:#ffe7e3!important;
-      color:#852c26!important;
+      border-color:var(--vs-admin-danger-border)!important;
+      background:var(--vs-admin-danger-bg)!important;
+      color:var(--vs-admin-danger)!important;
     }
     #admin-legacy-tabs table .btn-action:focus-visible,
     #admin-legacy-tabs .shipping-actions .shipping-action:focus-visible,

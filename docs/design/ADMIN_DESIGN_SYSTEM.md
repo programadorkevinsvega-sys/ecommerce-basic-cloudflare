@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.6 · **Estado:** piloto visual en Pedidos; base transversal de navegación móvil y Resumen · **Ámbito:** panel administrativo interno  
+**Versión:** 1.8 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -132,6 +132,9 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 - El encabezado de página contiene contexto, título, descripción breve y acciones.
 - La jerarquía esperada es: navegación global → contexto del módulo → tarea → filtros → resultados → acciones.
 - El encabezado global no debe competir con el título del módulo.
+- **Todos los módulos administrativos usan el mismo patrón de encabezado contextual:** eyebrow de módulo cuando corresponda, título de 27–30 px, descripción operativa y acciones alineadas a la derecha.
+- Ocultar el topbar global desde el HTML inicial para Resumen y durante la navegación al entrar a cualquier módulo con encabezado contextual; no mostrar “VEGA STORE · ADMINISTRACIÓN”, “Panel de administración” ni el botón genérico “Actualizar” en paralelo.
+- Todos los módulos deben usar los componentes y tokens compartidos: campos blancos con borde neutro, acción primaria verde, acciones secundarias discretas y estados semánticos. No introducir botones negros, colores de marca arbitrarios ni paletas independientes por módulo.
 - **No repetir el contexto obvio:** evitar rótulos como “VEGA STORE · ADMINISTRACIÓN” o “Panel de administración” cuando la navegación y el propio módulo ya dejan claro dónde está el usuario. Si una vista tiene encabezado contextual propio, ocultar el encabezado global redundante en esa vista.
 - No duplicar acciones globales y acciones de página. Si el módulo ya ofrece “Actualizar lista”, no mostrar además un segundo “Actualizar” genérico en el topbar.
 - La navegación secundaria y las acciones de fila deben tener estados hover y foco visibles.
@@ -207,9 +210,34 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 - Mantener título claro, jerarquía de datos y cierre accesible.
 - No convertir el detalle completo de un pedido en una pantalla llena de badges o tarjetas decorativas.
 
-## 8. UX del módulo Pedidos — piloto
+## 8. UX del módulo Resumen
 
-La pantalla de Pedidos es la primera implementación del sistema y define el patrón que después se extenderá a Inventario, Pagos, Envíos y Catálogo.
+Resumen comparte el patrón de encabezado contextual y los componentes base de Pedidos. Es una página de operaciones, no una portada de analítica independiente.
+
+**Estructura**
+1. Ocultar el topbar global desde el primer render: no repetir el nombre de la tienda, “Panel de administración” ni una acción global de actualización.
+2. Eyebrow contextual “Operación comercial / Indicadores”.
+3. Título “Resumen” y descripción con el periodo consultado y el límite real de registros disponibles.
+4. Controles visibles y etiquetados: búsqueda, periodo, acceso a Pedidos y exportación del informe.
+5. Indicadores de ventas, pedidos, ticket promedio y pedidos pagados.
+6. Gráfico diario, distribución por estado, pedidos recientes y elementos que requieren atención.
+
+**Comportamiento y presentación**
+- Usar la misma paleta, tipografía, radios, alturas de control y jerarquía de botones que Pedidos.
+- “Exportar informe” es la única acción primaria del encabezado; búsqueda, periodo y acceso a Pedidos conservan tratamiento secundario.
+- El gráfico utiliza el verde Primary. Las barras por estado y los badges reservan Success, Info, Warning y Danger para su significado operativo.
+- Las notas debajo de los indicadores son metadatos neutros; no deben presentarse en verde como si fueran tendencias positivas.
+- Las etiquetas de campos permanecen visibles y no dependen exclusivamente del placeholder.
+- La campana abre Pedidos y debe conservar un nombre accesible que describa ese destino.
+- La tabla reciente puede mostrar como máximo los 100 pedidos que entrega el endpoint de resumen. El texto informa ese límite y no debe sugerir que representa el total histórico de la tienda.
+- Los datos no disponibles por permisos o fallos parciales no se sustituyen por cifras ficticias; los indicadores restantes conservan su contexto.
+- Mantener búsqueda, filtros, exportación CSV y destinos de navegación existentes sin alterar los contratos del backend.
+
+---
+
+## 9. UX del módulo Pedidos — piloto
+
+La pantalla de Pedidos define el patrón operativo de referencia para tablas, filtros, acciones de fila y estados. La base visual compartida se aplica ahora también a los módulos restantes mediante los mismos tokens y componentes.
 
 **Estructura**
 1. Ocultar el topbar global en esta vista: el título contextual “Pedidos” identifica el módulo y evita repetir el nombre del sistema y “Panel de administración”. La acción de actualización se mantiene junto al encabezado de Pedidos, sin un segundo botón genérico.
@@ -236,7 +264,7 @@ La pantalla de Pedidos es la primera implementación del sistema y define el pat
 - Alertas calculadas únicamente a partir de los 25 registros de la página actual.
 - Totales de todos los pedidos calculados sumando solo la página visible.
 
-## 9. Responsive
+## 10. Responsive
 
 - En viewports de 760 px o menos, la navegación administrativa permanece colapsada por defecto; se abre con un botón visible, con `aria-expanded` y `aria-controls` sincronizados.
 - La navegación móvil debe cerrarse al elegir un destino y con Escape; al cerrar mediante Escape, el foco vuelve al botón que la abrió.
@@ -251,7 +279,7 @@ La pantalla de Pedidos es la primera implementación del sistema y define el pat
 
 El contenido no debe perder acciones esenciales en móvil. El scroll horizontal se reserva para tablas cuyo contenido no pueda transformarse en tarjetas de forma segura.
 
-## 10. Accesibilidad y estados de interacción
+## 11. Accesibilidad y estados de interacción
 
 - Objetivo de contraste WCAG 2.2 AA para texto y controles.
 - Foco de teclado visible usando el token Focus; nunca eliminar outline sin alternativa.
@@ -262,7 +290,7 @@ El contenido no debe perder acciones esenciales en móvil. El scroll horizontal 
 - Respeto a prefers-reduced-motion.
 - No depender del color, hover o iconos para explicar una acción.
 
-## 11. Voz y microcopy
+## 12. Voz y microcopy
 
 Usar español claro, profesional y directo. Los textos deben describir el estado o la acción con palabras habituales del comercio colombiano.
 
@@ -275,7 +303,7 @@ Preferir:
 
 Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y signos de exclamación innecesarios.
 
-## 12. Reglas de implementación y gobierno
+## 13. Reglas de implementación y gobierno
 
 1. Los tokens de color y componentes compartidos se definen una sola vez y se reutilizan.
 2. Los estilos de cada módulo viven en su renderer CSS dedicado, no se acumulan como excepciones en el stylesheet global.
@@ -285,14 +313,13 @@ Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y s
 6. Los cambios de UI deben incluir pruebas de renderizado o comportamiento cuando afecten estados dinámicos.
 7. Una ampliación del sistema debe actualizar esta guía en el mismo cambio de código.
 
-## 13. Alcance y siguientes módulos
+## 14. Cobertura transversal y siguientes mejoras
 
-- **Fase 1 — Piloto:** Pedidos. Validar paleta, tipografía, densidad, filtros, tabla, badges, estado vacío y comportamiento móvil.
-- **Fase 2 — Operación:** Inventario, Pagos, Envíos y Facturación.
-- **Fase 3 — Catálogo:** Productos, Colecciones, Categorías, Marcas y Variantes.
-- **Fase 4 — Gestión:** Marketing, CMS, Blog, Reseñas, Auditoría y Configuración.
+La base visual común se aplica a todos los módulos visibles del panel: Resumen, Pedidos, Inventario, Pagos, Envíos, Facturación, Productos y taxonomías del catálogo, Storefront, Promociones, Menús, CMS, Blog, Reseñas, Auditoría, Seguimiento y Configuración.
 
-La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo sistema de forma masiva antes de aprobar el patrón de Pedidos.
+La capa transversal carga después de los estilos históricos y normaliza encabezados, paleta, botones primarios/secundarios, campos, tablas, tarjetas, estados, modales, foco y comportamiento responsive. Los módulos conservan sus layouts y componentes funcionales específicos, pero no pueden redefinir una paleta o un lenguaje de botones independiente.
+
+Las siguientes mejoras deben ser refinamientos funcionales o de composición de cada módulo, no nuevas interpretaciones del sistema visual. Cada cambio mantiene sus pruebas de presentación y no altera permisos, endpoints, datos ni auditoría salvo que la tarea lo solicite expresamente.
 
 ---
 
@@ -306,4 +333,6 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |
 | 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |
 | 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
-| 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador real de novedades del Resumen y corrige su nombre accesible |
+| 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador del Resumen y corrige su nombre accesible |
+| 1.7 | Aplica a Resumen el encabezado contextual de Pedidos, elimina el topbar redundante y unifica controles y paleta mediante tokens compartidos |
+| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |

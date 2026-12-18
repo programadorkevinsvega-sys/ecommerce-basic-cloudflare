@@ -7,13 +7,14 @@ export function renderAdminOrdersCss(): string {
       --vs-admin-primary-hover:#10452f; --vs-admin-primary-soft:#eaf2ed; --vs-admin-focus:#b8d7c4;
       --vs-admin-success:#176b45; --vs-admin-success-bg:#e8f4ed; --vs-admin-info:#315f91;
       --vs-admin-info-bg:#edf3fa; --vs-admin-warning:#956014; --vs-admin-warning-bg:#fff4e3;
-      --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee; --vs-admin-danger-border:#efcfcc; --vs-admin-modal-shadow:rgba(27,41,33,.28);
+      --vs-admin-danger:#b23b35; --vs-admin-danger-bg:#fff0ee; --vs-admin-danger-border:#efcfcc; --vs-admin-warning-border:#eadbbd; --vs-admin-modal-shadow:rgba(27,41,33,.28);
     }
     .admin-main.orders-page-active { background:var(--vs-admin-canvas); }
     /* Pedidos ya tiene un encabezado contextual propio. Ocultar el topbar
        global evita repetir “Vega Store / Panel de administración” y duplicar
        la acción de actualizar que ya existe junto al título de la página. */
     .admin-main.orders-page-active .admin-topbar { display:none!important; }
+    .admin-main.contextual-admin-page .admin-topbar { display:none!important; }
     .admin-legacy-pane.orders-mode { min-height:0; border-radius:0; padding:0; background:transparent; color:var(--vs-admin-ink); }
     .orders-screen { max-width:1600px; margin:0 auto; color:var(--vs-admin-ink); font-family:inherit; }
     .orders-screen h1,.orders-screen h2,.orders-screen h3 { color:var(--vs-admin-ink); }

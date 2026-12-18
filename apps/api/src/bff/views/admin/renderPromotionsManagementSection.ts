@@ -1,3 +1,5 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 import { PromotionRuleDto, CouponDto } from '../../gateways/promotions/PromotionsGateway.js';
 import { CategoryDto } from '../../gateways/catalog/CatalogGateway.js';
 import { ProductAdminListItem } from '../../../modules/catalog/domain/ports/ProductAdminListItem.js';
@@ -49,7 +51,7 @@ export function renderPromotionsManagementSection(
           </div>
           <div id="prProductTargetWrapper" style="display:none;">
             <label>Producto Objetivo (Escribe para filtrar o selecciona)</label>
-            <input type="text" id="prProductSearch" placeholder="🔍 Escribe para buscar..." data-promo-target-search="prTargetProductSelect" style="margin-bottom:0.25rem;" />
+            <input type="text" id="prProductSearch" placeholder="Escribe para buscar..." data-promo-target-search="prTargetProductSelect" style="margin-bottom:0.25rem;" />
             <select id="prTargetProductSelect" data-promo-product-select="prSelectedProductInfo">
               <option value="">-- Selecciona un producto --</option>
               ${productOptions}
@@ -101,7 +103,7 @@ export function renderPromotionsManagementSection(
           </div>
           <div id="cpProductTargetWrapper" style="display:none;">
             <label>Producto Objetivo (Escribe para filtrar o selecciona)</label>
-            <input type="text" id="cpProductSearch" placeholder="🔍 Escribe para buscar..." data-promo-target-search="cpTargetProductSelect" style="margin-bottom:0.25rem;" />
+            <input type="text" id="cpProductSearch" placeholder="Escribe para buscar..." data-promo-target-search="cpTargetProductSelect" style="margin-bottom:0.25rem;" />
             <select id="cpTargetProductSelect" data-promo-product-select="cpSelectedProductInfo">
               <option value="">-- Selecciona un producto --</option>
               ${productOptions}
@@ -135,7 +137,7 @@ export function renderPromotionsManagementSection(
       <div class="admin-section-heading"><div><h2>Reglas de envío gratis</h2><p>Asigna el beneficio a todo el catálogo, productos, categorías o colecciones.</p></div><button class="btn-primary" type="button" data-promotion-action="open-free-shipping">+ Crear regla</button></div>
       <div class="table-responsive"><table data-server-pagination="true"><thead><tr><th>Regla</th><th>Alcance</th><th>Compra mínima</th><th>Vigencia</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="free-shipping-rules-body"><tr><td colspan="6">Cargando reglas…</td></tr></tbody></table></div>
       <nav class="admin-pagination" aria-label="Paginación de reglas de envío gratis"><button class="admin-page-button" id="free-shipping-prev" type="button" data-promotion-action="free-shipping-previous">Anterior</button><span id="free-shipping-page-label">Página 1</span><button class="admin-page-button" id="free-shipping-next" type="button" data-promotion-action="free-shipping-next">Siguiente</button></nav>
-      <dialog id="free-shipping-rule-modal" class="marketing-modal" aria-labelledby="free-shipping-form-title"><form id="free-shipping-rule-form"><header class="marketing-modal-heading"><h2 id="free-shipping-form-title">Crear regla de envío gratis</h2><button class="marketing-modal-close" type="button" data-promotion-action="close-free-shipping">×</button></header><input type="hidden" id="fs-rule-id"><div class="form-grid">
+      <dialog id="free-shipping-rule-modal" class="marketing-modal" aria-labelledby="free-shipping-form-title"><form id="free-shipping-rule-form"><header class="marketing-modal-heading"><h2 id="free-shipping-form-title">Crear regla de envío gratis</h2><button class="marketing-modal-close" type="button" data-promotion-action="close-free-shipping">${renderAdminIcon(X)}</button></header><input type="hidden" id="fs-rule-id"><div class="form-grid">
         <div><label for="fs-rule-name">Nombre</label><input id="fs-rule-name" required maxlength="120"></div>
         <div><label for="fs-rule-target-type">Aplicar a</label><select id="fs-rule-target-type"><option value="all">Todo el catálogo</option><option value="product">Producto específico</option><option value="category">Categoría</option><option value="collection">Colección</option></select></div>
         <div id="fs-rule-target-wrap" hidden><label for="fs-rule-target-search">Buscar destino</label><input id="fs-rule-target-search" type="search" placeholder="Nombre o SKU"><select id="fs-rule-target" size="5" required></select><div class="admin-pagination"><button class="admin-page-button" id="fs-target-prev" type="button">Anterior</button><span id="fs-target-page">Página 1</span><button class="admin-page-button" id="fs-target-next" type="button">Siguiente</button></div></div>

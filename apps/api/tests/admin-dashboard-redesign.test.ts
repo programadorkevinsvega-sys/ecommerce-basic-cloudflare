@@ -3,8 +3,11 @@ import { renderAdminDashboardPage } from '../src/bff/views/admin/renderAdminDash
 import { renderAdminSummarySection } from '../src/bff/views/admin/renderAdminSummarySection.js';
 import { renderAdminSidebar } from '../src/bff/views/admin/renderAdminSidebar.js';
 import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashboardCss.js';
+import { renderAdminActionTokensCss } from '../src/bff/views/admin/renderAdminActionTokensCss.js';
+import { renderAdminSummaryCss } from '../src/bff/views/admin/renderAdminSummaryCss.js';
+import { renderAdminModuleDesignSystemCss } from '../src/bff/views/admin/renderAdminModuleDesignSystemCss.js';
 import { renderAdminDashboardScript } from '../src/bff/views/admin/renderAdminDashboardScript.js';
-import { Bell, RefreshCw } from 'lucide-static';
+import { Bell, Download, RefreshCw, X } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderCollectionFormScript } from '../src/bff/views/admin/renderCollectionFormScript.js';
 import type { AdminDashboardProps } from '../src/bff/views/admin/AdminDashboardProps.js';
@@ -44,6 +47,8 @@ describe('admin dashboard presentation', () => {
     expect(html).toContain('function switchTab(tabId, navButton)');
     expect(html).toContain("fetch('/api/v1/admin/orders?");
     expect(html).toContain('VEGA STORE');
+    expect(html).toContain(renderAdminIcon(X));
+    expect(html).not.toContain('>×</button>');
     expect(html).toContain(renderAdminIcon(RefreshCw));
     expect(renderAdminDashboardCss()).toContain('.admin-topbar #admin-refresh svg { width:16px; height:16px; }');
     expect(html).toContain('aria-label="Actualizar esta página"');
@@ -72,6 +77,61 @@ describe('admin dashboard presentation', () => {
     expect(summary).toContain('aria-label="Abrir Pedidos"');
     expect(summary).toContain('id="notification-bell-badge"');
     expect(summary).not.toContain('<path d="M18 8a6 0 0 0-12 0c0 7-3 7-3 9');
+  });
+
+  it('applies the shared page header, palette and controls to Resumen', () => {
+    const html = renderAdminDashboardPage(props);
+    const summary = renderAdminSummarySection(props);
+    const css = renderAdminSummaryCss();
+    const shellCss = renderAdminDashboardCss();
+
+    expect(html).toContain('class="admin-main summary-page-active"');
+    expect(summary).toContain('Operación comercial');
+    expect(summary).toContain('<h1 id="summary-title">Resumen</h1>');
+    expect(summary).toContain('Buscar pedido');
+    expect(summary).toContain('Periodo');
+    expect(summary).toContain(renderAdminIcon(Download));
+    expect(summary).not.toContain('Datos operativos');
+    expect(summary).not.toContain('›');
+    expect(css).toContain('.admin-main.summary-page-active .admin-topbar');
+    expect(css).toContain('background:var(--vs-admin-primary)');
+    expect(css).toContain('var(--vs-admin-primary-soft)');
+    expect(css).not.toContain('#111827');
+    expect(shellCss).toContain('background:var(--vs-admin-primary)');
+    expect(html).toContain('.summary-export-button');
+  });
+
+  it('applies one shared visual contract to every administrative module', () => {
+    const html = renderAdminDashboardPage(props);
+    const css = renderAdminModuleDesignSystemCss();
+    const actionCss = renderAdminActionTokensCss();
+    const script = renderAdminDashboardScript();
+
+    expect(html).toContain(css);
+    expect(script).toContain("classList.toggle('contextual-admin-page', tabId !== 'summary')");
+    expect(css).toContain('#admin-legacy-tabs:not(.orders-mode)');
+    expect(css).toContain('var(--vs-admin-primary)');
+    expect(css).toContain('var(--vs-admin-border)');
+    expect(css).toContain('.inventory-heading');
+    expect(css).toContain('.payments-heading');
+    expect(css).toContain('.shipping-heading');
+    expect(css).toContain('.invoices-heading');
+    expect(css).toContain('.products-heading');
+    expect(css).toContain('.taxonomy-heading');
+    expect(css).toContain('.cms-heading');
+    expect(css).toContain('.blog-admin-heading');
+    expect(css).toContain('.reviews-admin-heading');
+    expect(css).toContain('.menu-admin-heading');
+    expect(css).toContain('.audit-heading');
+    expect(css).toContain('.settings-heading');
+    expect(css).toContain('.marketing-page-heading');
+    expect(css).toContain('.btn-action-view');
+    expect(html).toContain(actionCss);
+    expect(actionCss).toContain('#admin-legacy-tabs table .btn-action-delete');
+    expect(actionCss).toContain('var(--vs-admin-danger)');
+    expect(css).not.toContain('#111827');
+    expect(css).not.toContain('#344a9a');
+    expect(() => new Function(script)).not.toThrow();
   });
 
   it('escapes administrator labels in both the shell and navigation profile', () => {

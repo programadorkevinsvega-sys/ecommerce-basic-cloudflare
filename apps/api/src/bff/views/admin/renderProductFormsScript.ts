@@ -70,7 +70,7 @@ export function renderProductFormsScript(): string {
         const rawSpecs = document.getElementById('pSpecs').value;
         if (rawSpecs.trim()) specs = JSON.parse(rawSpecs);
       } catch {
-        msg.textContent = '❌ Formato JSON inválido en especificaciones';
+        msg.textContent = 'Formato JSON inválido en especificaciones';
         msg.style.background = '#7f1d1d';
         msg.style.display = 'block';
         return;
@@ -126,7 +126,7 @@ export function renderProductFormsScript(): string {
         status: 'published'
       };
       if (payload.allowedPaymentMethods.length === 0) {
-        msg.textContent = '❌ Activa al menos Wompi o permite el pago contra entrega para este producto.';
+        msg.textContent = 'Activa al menos Wompi o permite el pago contra entrega para este producto.';
         msg.style.background = '#7f1d1d';
         msg.style.display = 'block';
         return;
@@ -141,17 +141,17 @@ export function renderProductFormsScript(): string {
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          msg.textContent = editId ? '✅ Producto actualizado con éxito' : '✅ Producto creado con éxito';
+          msg.textContent = editId ? 'Producto actualizado correctamente' : 'Producto creado correctamente';
           msg.style.background = '#065f46';
           msg.style.display = 'block';
           setTimeout(() => window.location.reload(), 1000);
         } else {
-          msg.textContent = '❌ ' + productRequestError(res, data, 'Error al guardar');
+          msg.textContent = productRequestError(res, data, 'Error al guardar');
           msg.style.background = '#7f1d1d';
           msg.style.display = 'block';
         }
       } catch {
-        msg.textContent = '❌ No se pudo conectar para guardar el producto. Revisa tu conexión e inténtalo de nuevo.';
+        msg.textContent = 'No se pudo conectar para guardar el producto. Revisa tu conexión e inténtalo de nuevo.';
         msg.style.display = 'block';
       }
     });
