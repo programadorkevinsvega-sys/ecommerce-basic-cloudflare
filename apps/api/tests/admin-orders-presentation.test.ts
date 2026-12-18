@@ -38,7 +38,7 @@ describe('admin orders presentation', () => {
     expect(html).toContain('id="orders-result-count"');
     expect(html).toContain('id="orders-reset-empty"');
     expect(html).toContain('Exportar página');
-    expect(css).toContain('--vs-admin-primary:#18563B');
+    expect(css).toContain('--vs-admin-primary:#18563b');
     expect(css).toContain('.orders-badge--success');
     expect(css).toContain('@media(max-width:760px)');
     expect(css).toContain('prefers-reduced-motion:reduce');
