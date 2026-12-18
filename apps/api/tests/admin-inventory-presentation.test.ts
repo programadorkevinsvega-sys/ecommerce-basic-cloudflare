@@ -52,7 +52,7 @@ describe('admin inventory presentation', () => {
     expect(css).toContain('--vs-admin-primary');
     expect(css).not.toContain('--vs-admin-primary:#18563b');
     expect(css).toContain('.inventory-primary-button { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary); color:#fff; }');
-    expect(css).toContain('.inventory-search svg { width:16px; height:16px; }');
+    expect(css).toContain('.inventory-search svg { position:absolute; left:12px; width:16px; height:16px; pointer-events:none; }');
     expect(css).toContain('.inventory-modal-close svg { width:18px; height:18px; }');
     expect(css).toContain('.inventory-card-heading');
     expect(css).toContain('#admin-legacy-tabs .inventory-screen .inventory-filter-tab.selected { border-bottom-color:var(--vs-admin-primary);');
