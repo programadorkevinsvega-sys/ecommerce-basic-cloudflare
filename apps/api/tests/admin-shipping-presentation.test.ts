@@ -131,6 +131,8 @@ describe('admin shipping presentation', () => {
     expect(moduleCss).toContain('font-size:25px!important');
     expect(shippingCss).not.toContain('.shipping-heading h1');
     expect(shippingCss).not.toContain('.shipping-action {');
+    expect(shippingCss).toContain('.shipping-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(shippingCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(trackingCss).toContain('var(--vs-admin-ink)');
     expect(trackingCss).toContain('var(--vs-admin-border)');
     expect(trackingCss).toContain('tracking-admin-filters .orders-search svg');
