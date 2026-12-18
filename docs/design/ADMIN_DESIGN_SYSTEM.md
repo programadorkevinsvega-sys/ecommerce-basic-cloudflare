@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.7 · **Estado:** base visual aplicada en Resumen y Pedidos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
+**Versión:** 1.8 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -132,9 +132,9 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 - El encabezado de página contiene contexto, título, descripción breve y acciones.
 - La jerarquía esperada es: navegación global → contexto del módulo → tarea → filtros → resultados → acciones.
 - El encabezado global no debe competir con el título del módulo.
-- **Resumen y Pedidos usan el mismo patrón de encabezado contextual:** eyebrow de módulo, título de 27–30 px, descripción operativa y acciones alineadas a la derecha.
-- Cuando una vista tiene encabezado contextual propio, ocultar el topbar global desde el HTML inicial y durante la navegación; no mostrar “VEGA STORE · ADMINISTRACIÓN”, “Panel de administración” ni el botón genérico “Actualizar” en paralelo.
-- Los controles de Resumen deben usar los componentes y tokens compartidos: campos blancos con borde neutro, acción primaria verde, acciones secundarias discretas y estados semánticos. No introducir botones negros, colores de marca arbitrarios ni una paleta analítica azul independiente.
+- **Todos los módulos administrativos usan el mismo patrón de encabezado contextual:** eyebrow de módulo cuando corresponda, título de 27–30 px, descripción operativa y acciones alineadas a la derecha.
+- Ocultar el topbar global desde el HTML inicial para Resumen y durante la navegación al entrar a cualquier módulo con encabezado contextual; no mostrar “VEGA STORE · ADMINISTRACIÓN”, “Panel de administración” ni el botón genérico “Actualizar” en paralelo.
+- Todos los módulos deben usar los componentes y tokens compartidos: campos blancos con borde neutro, acción primaria verde, acciones secundarias discretas y estados semánticos. No introducir botones negros, colores de marca arbitrarios ni paletas independientes por módulo.
 - **No repetir el contexto obvio:** evitar rótulos como “VEGA STORE · ADMINISTRACIÓN” o “Panel de administración” cuando la navegación y el propio módulo ya dejan claro dónde está el usuario. Si una vista tiene encabezado contextual propio, ocultar el encabezado global redundante en esa vista.
 - No duplicar acciones globales y acciones de página. Si el módulo ya ofrece “Actualizar lista”, no mostrar además un segundo “Actualizar” genérico en el topbar.
 - La navegación secundaria y las acciones de fila deben tener estados hover y foco visibles.
@@ -237,7 +237,7 @@ Resumen comparte el patrón de encabezado contextual y los componentes base de P
 
 ## 9. UX del módulo Pedidos — piloto
 
-La pantalla de Pedidos es la primera implementación del sistema y define el patrón que después se extenderá a Inventario, Pagos, Envíos y Catálogo.
+La pantalla de Pedidos define el patrón operativo de referencia para tablas, filtros, acciones de fila y estados. La base visual compartida se aplica ahora también a los módulos restantes mediante los mismos tokens y componentes.
 
 **Estructura**
 1. Ocultar el topbar global en esta vista: el título contextual “Pedidos” identifica el módulo y evita repetir el nombre del sistema y “Panel de administración”. La acción de actualización se mantiene junto al encabezado de Pedidos, sin un segundo botón genérico.
@@ -313,14 +313,13 @@ Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y s
 6. Los cambios de UI deben incluir pruebas de renderizado o comportamiento cuando afecten estados dinámicos.
 7. Una ampliación del sistema debe actualizar esta guía en el mismo cambio de código.
 
-## 14. Alcance y siguientes módulos
+## 14. Cobertura transversal y siguientes mejoras
 
-- **Fase 1 — Base y piloto:** shell compartido, Resumen y Pedidos. Validar encabezado contextual, paleta, tipografía, densidad, filtros, tablas, badges, estados vacíos y comportamiento móvil.
-- **Fase 2 — Operación:** Inventario, Pagos, Envíos y Facturación.
-- **Fase 3 — Catálogo:** Productos, Colecciones, Categorías, Marcas y Variantes.
-- **Fase 4 — Gestión:** Marketing, CMS, Blog, Reseñas, Auditoría y Configuración.
+La base visual común se aplica a todos los módulos visibles del panel: Resumen, Pedidos, Inventario, Pagos, Envíos, Facturación, Productos y taxonomías del catálogo, Storefront, Promociones, Menús, CMS, Blog, Reseñas, Auditoría, Seguimiento y Configuración.
 
-La expansión de fases depende de validar la base compartida en Resumen y el patrón operativo en Pedidos. No se debe aplicar el nuevo sistema de forma masiva antes de migrar cada módulo con sus pruebas de presentación.
+La capa transversal carga después de los estilos históricos y normaliza encabezados, paleta, botones primarios/secundarios, campos, tablas, tarjetas, estados, modales, foco y comportamiento responsive. Los módulos conservan sus layouts y componentes funcionales específicos, pero no pueden redefinir una paleta o un lenguaje de botones independiente.
+
+Las siguientes mejoras deben ser refinamientos funcionales o de composición de cada módulo, no nuevas interpretaciones del sistema visual. Cada cambio mantiene sus pruebas de presentación y no altera permisos, endpoints, datos ni auditoría salvo que la tarea lo solicite expresamente.
 
 ---
 
@@ -335,4 +334,5 @@ La expansión de fases depende de validar la base compartida en Resumen y el pat
 | 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |
 | 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
 | 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador del Resumen y corrige su nombre accesible |
-| 1.7 | Aplica a Resumen el encabezado contextual de Pedidos, elimina el topbar redundante, unifica controles y paleta mediante tokens compartidos y formaliza su implementación como parte de la base visual |
+| 1.7 | Aplica a Resumen el encabezado contextual de Pedidos, elimina el topbar redundante y unifica controles y paleta mediante tokens compartidos |
+| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |
