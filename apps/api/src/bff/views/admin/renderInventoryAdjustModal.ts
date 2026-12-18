@@ -18,7 +18,7 @@ export function renderInventoryAdjustModal(): string {
         <div class="inventory-modal-field"><label for="inv-adjust-note">Nota <span>(opcional)</span></label><input id="inv-adjust-note" type="text" maxlength="120" placeholder="Proveedor, factura o detalle"><small>La nota se guardará junto al motivo del movimiento.</small></div>
         <dl id="inv-adjust-preview" class="inventory-adjust-preview" aria-live="polite"><div><dt>Stock actual</dt><dd id="inv-preview-current">—</dd></div><div><dt>Movimiento</dt><dd id="inv-preview-delta">—</dd></div><div class="inventory-preview-total"><dt>Stock nuevo</dt><dd id="inv-preview-new">—</dd></div></dl>
         <p id="inv-adjust-error" class="inventory-adjust-error" role="alert" hidden></p>
-        <footer class="inventory-modal-actions"><button class="inventory-secondary-button" type="button" data-inventory-modal-close>Cancelar</button><button id="inv-adjust-submit" class="inventory-primary-button" type="submit" disabled>Registrar movimiento</button></footer>
+        <footer class="inventory-modal-actions"><button class="orders-button orders-button--secondary" type="button" data-inventory-modal-close>Cancelar</button><button id="inv-adjust-submit" class="orders-button orders-button--primary" type="submit" disabled>Registrar movimiento</button></footer>
       </form>
     </section>
   </div>`;
