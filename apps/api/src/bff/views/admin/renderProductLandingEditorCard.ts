@@ -1,3 +1,5 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 export function renderProductLandingEditorCard(): string {
   return `
     <div id="product-landing-modal" class="landing-modal" hidden>
@@ -5,7 +7,7 @@ export function renderProductLandingEditorCard(): string {
       <section class="landing-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pl-title" tabindex="-1">
         <header class="landing-modal-heading">
           <div><span class="landing-eyebrow">EDITOR COMERCIAL</span><h2 id="pl-title">Landing page del producto</h2><p id="pl-product-name">Configura la presentación de venta.</p></div>
-          <button type="button" class="landing-close" data-close-product-landing aria-label="Cerrar editor">×</button>
+          <button type="button" class="landing-close" data-close-product-landing aria-label="Cerrar editor">${renderAdminIcon(X)}</button>
         </header>
         <form id="productLandingForm" class="landing-form">
           <input type="hidden" id="plProductId" />
