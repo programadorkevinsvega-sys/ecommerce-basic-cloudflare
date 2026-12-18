@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Search, X } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderInventoryDashboardCss } from '../src/bff/views/admin/renderInventoryDashboardCss.js';
+import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
 import { renderInventoryManagementSection } from '../src/bff/views/admin/renderInventoryManagementSection.js';
 import { renderInventoryAdminScript } from '../src/bff/views/admin/renderInventoryAdminScript.js';
 import { renderInventoryListScript } from '../src/bff/views/admin/renderInventoryListScript.js';
@@ -27,8 +28,12 @@ describe('admin inventory presentation', () => {
 
   it('applies the documented green-neutral palette and normalizes Lucide icon sizing', () => {
     const css = renderInventoryDashboardCss();
-    expect(css).toContain('--vs-admin-primary:#18563b');
-    expect(css).toContain('--vs-admin-canvas:#f3f6f4');
+    expect(renderAdminOrdersCss()).toContain('--vs-admin-primary:#18563b');
+    expect(renderAdminOrdersCss()).toContain('--vs-admin-danger-border:#efcfcc');
+    expect(renderAdminOrdersCss()).toContain('--vs-admin-modal-shadow:rgba(27,41,33,.28)');
+    expect(css).toContain('--border:var(--vs-admin-border)');
+    expect(css).toContain('--vs-admin-primary');
+    expect(css).not.toContain('--vs-admin-primary:#18563b');
     expect(css).toContain('.inventory-primary-button { border:0; background:var(--vs-admin-primary);');
     expect(css).toContain('.inventory-search svg { position:absolute; left:12px; width:18px; height:18px;');
     expect(css).toContain('.inventory-modal-close svg { width:20px; height:20px; }');
