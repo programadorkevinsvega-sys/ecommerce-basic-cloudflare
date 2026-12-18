@@ -3,8 +3,9 @@ import { renderAdminDashboardPage } from '../src/bff/views/admin/renderAdminDash
 import { renderAdminSummarySection } from '../src/bff/views/admin/renderAdminSummarySection.js';
 import { renderAdminSidebar } from '../src/bff/views/admin/renderAdminSidebar.js';
 import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashboardCss.js';
+import { renderAdminSummaryCss } from '../src/bff/views/admin/renderAdminSummaryCss.js';
 import { renderAdminDashboardScript } from '../src/bff/views/admin/renderAdminDashboardScript.js';
-import { Bell, RefreshCw } from 'lucide-static';
+import { Bell, Download, RefreshCw } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderCollectionFormScript } from '../src/bff/views/admin/renderCollectionFormScript.js';
 import type { AdminDashboardProps } from '../src/bff/views/admin/AdminDashboardProps.js';
@@ -72,6 +73,28 @@ describe('admin dashboard presentation', () => {
     expect(summary).toContain('aria-label="Abrir Pedidos"');
     expect(summary).toContain('id="notification-bell-badge"');
     expect(summary).not.toContain('<path d="M18 8a6 0 0 0-12 0c0 7-3 7-3 9');
+  });
+
+  it('applies the shared page header, palette and controls to Resumen', () => {
+    const html = renderAdminDashboardPage(props);
+    const summary = renderAdminSummarySection(props);
+    const css = renderAdminSummaryCss();
+    const shellCss = renderAdminDashboardCss();
+
+    expect(html).toContain('class="admin-main summary-page-active"');
+    expect(summary).toContain('Operación comercial');
+    expect(summary).toContain('<h1 id="summary-title">Resumen</h1>');
+    expect(summary).toContain('Buscar pedido');
+    expect(summary).toContain('Periodo');
+    expect(summary).toContain(renderAdminIcon(Download));
+    expect(summary).not.toContain('Datos operativos');
+    expect(summary).not.toContain('›');
+    expect(css).toContain('.admin-main.summary-page-active .admin-topbar');
+    expect(css).toContain('background:var(--vs-admin-primary)');
+    expect(css).toContain('var(--vs-admin-primary-soft)');
+    expect(css).not.toContain('#111827');
+    expect(shellCss).toContain('background:var(--vs-admin-primary)');
+    expect(html).toContain('.summary-export-button');
   });
 
   it('escapes administrator labels in both the shell and navigation profile', () => {
