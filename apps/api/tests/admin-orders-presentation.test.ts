@@ -4,6 +4,7 @@ import { renderOrdersAdminListScript } from '../src/bff/views/admin/renderOrders
 import { renderOrdersAdminScript } from '../src/bff/views/admin/renderOrdersAdminScript.js';
 import { renderAdminSummaryScript } from '../src/bff/views/admin/renderAdminSummaryScript.js';
 import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
+import { renderAdminActionTokensCss } from '../src/bff/views/admin/renderAdminActionTokensCss.js';
 import { Download, Inbox, RefreshCw, Search } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 
@@ -63,11 +64,15 @@ describe('admin orders presentation', () => {
     expect(html).not.toContain('function icon(name:');
   });
 
-  it('keeps order detail and status actions side by side in the action column', () => {
+  it('keeps order detail and status actions side by side despite the legacy admin CSS cascade', () => {
     const css = renderAdminOrdersCss();
-    expect(css).toContain('.orders-screen .orders-action-cell { display:grid;');
+    const legacyCss = renderAdminActionTokensCss();
+    expect(legacyCss).toContain('#admin-legacy-tabs .orders-action-cell { display:flex;');
+    // The module selector must include the same ancestor ID and an extra class,
+    // otherwise the legacy flex-wrap rule wins and stacks the controls.
+    expect(css).toContain('#admin-legacy-tabs .orders-screen .orders-action-cell { display:grid;');
     expect(css).toContain('grid-template-columns:88px minmax(136px,1fr)');
-    expect(css).toContain('.orders-screen .orders-action-cell .orders-status-select { display:block; width:100%; min-width:0;');
+    expect(css).toContain('#admin-legacy-tabs .orders-screen .orders-action-cell .orders-status-select { display:block; box-sizing:border-box; width:100%; min-width:0;');
     expect(css).toContain('color-scheme:light');
   });
 

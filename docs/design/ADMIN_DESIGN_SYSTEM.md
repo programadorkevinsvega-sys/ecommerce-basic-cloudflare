@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.3 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 1.4 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -174,6 +174,8 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 ### Acciones por fila en tablas
 - Cuando una fila tenga una acción de detalle y un control de cambio de estado, deben alinearse horizontalmente en una sola fila cuando el ancho disponible lo permita.
 - Definir una columna de acciones con ancho suficiente y una distribución explícita (grid/flex) para evitar que estilos globales de formularios fuercen controles al 100% y los apilen.
+- **Controlar la especificidad CSS:** los estilos de módulo deben superar las reglas globales del shell administrativo. Por ejemplo, si `#admin-legacy-tabs .orders-action-cell` declara `display:flex` y `flex-wrap:wrap`, una regla `.orders-screen .orders-action-cell` no la reemplaza. El selector de Pedidos debe incluir el ancestro ID del shell y el scope del módulo (por ejemplo `#admin-legacy-tabs .orders-screen .orders-action-cell`) para imponer el layout de dos columnas.
+- En escritorio y tablet, reservar al menos 231 px para la fila de acciones: columna compacta para “Ver detalle”, separación de 7 px y selector flexible. Mantener ambos controles a la misma altura. En móvil solo apilar cuando el ancho interior real no permita mantener ambos controles legibles y operables.
 - Mantener alturas equivalentes, separación constante y jerarquía clara: acción secundaria compacta + selector de estado.
 - En móvil, usar el ancho completo de la tarjeta; conservar ambos controles en paralelo mientras quepan y apilarlos solo cuando el viewport no permita una interacción cómoda.
 - Los selectores del administrador deben mantener el esquema claro de la paleta, sin interfaces nativas oscuras que rompan el lenguaje visual.
@@ -295,3 +297,4 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
 | 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
 | 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |
+| 1.4 | Especificidad CSS obligatoria frente a reglas globales del shell; acciones de fila en dos columnas en escritorio/tablet y apilado solo cuando no quepan |

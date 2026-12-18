@@ -63,10 +63,12 @@ export function renderAdminOrdersCss(): string {
     /* Keep row actions aligned: the legacy admin select rule sets width:100%, so
        this scoped grid explicitly allocates space to both controls. */
     .orders-table th:last-child,.orders-table td:last-child { min-width:248px; }
-    .orders-screen .orders-action-cell { display:grid; width:100%; min-width:231px; grid-template-columns:88px minmax(136px,1fr); align-items:center; gap:7px; }
-    .orders-screen .orders-action-cell .orders-row-action { display:inline-flex; width:100%; min-width:0; min-height:34px; align-items:center; justify-content:center; white-space:nowrap; flex:none; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 6px; background:#fff; color:var(--vs-admin-primary); font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
-    .orders-screen .orders-action-cell .orders-row-action:hover { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary-soft); }
-    .orders-screen .orders-action-cell .orders-status-select { display:block; width:100%; min-width:0; min-height:34px; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 7px; background:#fff; color:var(--vs-admin-ink); color-scheme:light; font:inherit; font-size:11px; }
+    /* The admin-wide #admin-legacy-tabs .orders-action-cell rule has an ID-level
+       selector. Match and exceed its specificity so the row controls stay inline. */
+    #admin-legacy-tabs .orders-screen .orders-action-cell { display:grid; box-sizing:border-box; width:100%; min-width:231px; grid-template-columns:88px minmax(136px,1fr); align-items:center; gap:7px; }
+    #admin-legacy-tabs .orders-screen .orders-action-cell .orders-row-action { display:inline-flex; box-sizing:border-box; width:100%; min-width:0; min-height:34px; align-items:center; justify-content:center; white-space:nowrap; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 6px; background:#fff; color:var(--vs-admin-primary); font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
+    #admin-legacy-tabs .orders-screen .orders-action-cell .orders-row-action:hover { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary-soft); }
+    #admin-legacy-tabs .orders-screen .orders-action-cell .orders-status-select { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:34px; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 7px; background:#fff; color:var(--vs-admin-ink); color-scheme:light; font:inherit; font-size:11px; }
     .orders-select-label select { color-scheme:light; }
     .orders-select-label select option,.orders-status-select option { background:#fff; color:var(--vs-admin-ink); }
     .orders-loading { padding:30px!important; color:var(--vs-admin-muted)!important; text-align:center; }.orders-empty { display:flex; flex-direction:column; align-items:center; border-top:1px solid var(--vs-admin-border); padding:48px 22px; text-align:center; }
@@ -89,8 +91,8 @@ export function renderAdminOrdersCss(): string {
       .orders-table td { display:flex; min-width:0; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; border:0; padding:8px 0!important; background:transparent!important; text-align:left; }
       .orders-table td::before { color:var(--vs-admin-subtle); content:attr(data-label); font-size:9px; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
       .orders-table td[data-label="Pedido"],.orders-table td[data-label="Cliente"],.orders-table td[data-label="Acciones"] { grid-column:1/-1; }.orders-table td[data-label="Total"] { align-items:flex-start; }
-      .orders-screen .orders-action-cell { width:100%; min-width:0; grid-template-columns:88px minmax(136px,1fr); gap:7px; }
-      .orders-screen .orders-action-cell .orders-status-select { min-width:0; width:100%; }.orders-summary { padding:12px 14px; }
+      #admin-legacy-tabs .orders-screen .orders-action-cell { width:100%; min-width:0; grid-template-columns:88px minmax(136px,1fr); gap:7px; }
+      #admin-legacy-tabs .orders-screen .orders-action-cell .orders-status-select { min-width:0; width:100%; }.orders-summary { padding:12px 14px; }
     }
     @media(max-width:430px) { .orders-heading h1 { font-size:25px; }.orders-heading-actions { flex-direction:column; }.orders-heading-actions .orders-button { width:100%; }.orders-select-label { flex-basis:100%; }.orders-empty { padding:36px 18px; } }
     @media(prefers-reduced-motion:reduce) { .orders-button { transition:none; } }
