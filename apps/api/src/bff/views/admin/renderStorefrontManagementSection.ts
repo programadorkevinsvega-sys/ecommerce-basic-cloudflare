@@ -21,7 +21,7 @@ export function renderStorefrontManagementSection(
       const toggle = `<button class="btn-action ${b.isActive ? 'btn-action-hide' : 'btn-action-publish'}" data-storefront-action="toggle-banner" data-id="${escapeHtml(b.id)}" data-active="${!b.isActive}">${b.isActive ? 'Ocultar' : 'Publicar'}</button>`;
       const hasCta = Boolean(b.buttonText?.trim() && b.linkUrl?.trim());
       const ctaMeta = isPromo && hasCta
-        ? `<div style="font-size:0.75rem; color:#6ee7b7;">Botón: "${escapeHtml(b.buttonText || 'Explorar colección')}" → ${escapeHtml(b.linkUrl)}</div>`
+        ? `<div style="font-size:0.75rem; color:#6ee7b7;">Botón: "${escapeHtml(b.buttonText || 'Explorar colección')}" Destino: ${escapeHtml(b.linkUrl)}</div>`
         : isPromo ? '<div style="font-size:0.75rem; color:#94a3b8;">Sin botón CTA</div>'
         : `<div style="font-size:0.75rem; color:#94a3b8;">Informativo (Sin botón de acción)</div>`;
       return `
@@ -80,7 +80,7 @@ export function renderStorefrontManagementSection(
           <div><label>Prioridad / orden</label><input type="number" id="pbSortOrder" value="0" /></div>
         </div>
         <div style="border: 1px dashed #475569; border-radius: 8px; padding: 0.9rem; margin: 0.85rem 0; background: #0f172a;">
-          <label style="display:block; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">🖼️ Imagen del Banner (Subir archivo a R2 o usar URL)</label>
+          <label style="display:block; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">Imagen del banner (Subir archivo a R2 o usar URL)</label>
           <div style="display:flex; gap:0.9rem; align-items:center; flex-wrap:wrap;">
             <div style="width:70px; height:50px; border-radius:6px; background:#1e293b; overflow:hidden; border:1px solid #334155; display:grid; place-items:center;">
               <img id="pbImgPreview" data-banner-preview alt="Vista previa del banner" hidden style="width:100%; height:100%; object-fit:cover;" /><span aria-hidden="true" style="font-size:11px; color:#687283;">Sin imagen</span>
@@ -127,7 +127,7 @@ export function renderStorefrontManagementSection(
         </div>
 
         <div style="border: 1px dashed #475569; border-radius: 8px; padding: 0.9rem; margin: 0.85rem 0; background: #0f172a;">
-          <label style="display:block; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">🖼️ Imagen del Banner (Subir archivo a R2 o usar URL)</label>
+          <label style="display:block; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">Imagen del banner (Subir archivo a R2 o usar URL)</label>
           <div style="display:flex; gap:0.9rem; align-items:center; flex-wrap:wrap;">
             <div style="width:70px; height:50px; border-radius:6px; background:#1e293b; overflow:hidden; border:1px solid #334155; display:grid; place-items:center;">
               <img id="ibImgPreview" data-banner-preview alt="Vista previa del banner" hidden style="width:100%; height:100%; object-fit:cover;" /><span aria-hidden="true" style="font-size:11px; color:#687283;">Sin imagen</span>
