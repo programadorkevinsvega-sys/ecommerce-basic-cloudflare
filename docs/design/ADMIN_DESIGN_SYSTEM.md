@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 2.1 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
+**Versión:** 2.2 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; navegación móvil consolidada · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -362,7 +362,8 @@ Todas las vistas del área logística deben usar los componentes compartidos de 
 - **Búsqueda y filtros:** `.orders-filters` y `.orders-search`, con controles y foco del sistema compartido.
 - **Iconos:** únicamente Lucide Static 1.93.0, renderizado mediante `renderAdminIcon()`; acciones normales usan 16 px y cierre de diálogo 18 px. Sin emojis, SVG artesanales ni iconos generados.
 - **Tablas:** conservar el desplazamiento horizontal cuando columnas y acciones no puedan adaptarse a tarjetas sin perder contexto. Mantener `th`, `scope`, estados de carga, vacío y error.
-- **Responsive:** filtros y acciones pueden reorganizarse según el ancho disponible; no se deben apilar botones que puedan permanecer alineados de forma legible.
+- **Municipios DANE:** usar `.orders-table` con `data-label` en cada celda para aplicar el patrón responsive de Pedidos en móvil; la paginación usa `.orders-page-button` y los estados usan `.orders-badge`.
+- **Responsive:** filtros y acciones pueden reorganizarse según el ancho disponible; no se deben apilar botones que puedan permanecer alineados de forma legible. En Municipios DANE la tabla pasa a filas adaptables y el buscador conserva el fondo suave y el ancho completo del filtro compartido.
 
 Esta regla aplica a Envíos y cobertura, Municipios DANE, Transportadoras, Empaques, Seguimiento de pedidos e Imprimir guías. El refactor visual mantiene los identificadores DOM, atributos `data-*`, endpoints, permisos, payloads, paginación, estados de transportadora y operaciones de impresión. Toda modificación funcional requiere una tarea separada y pruebas específicas.
 
@@ -388,4 +389,8 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 1.5 | Elimina el topbar redundante en Pedidos y evita duplicar la acción de actualización |
 | 1.6 | Añade navegación móvil colapsable; usa Lucide Static 1.93.0 en el indicador del Resumen y corrige su nombre accesible |
 | 1.7 | Aplica a Resumen el encabezado contextual de Pedidos, elimina el topbar redundante y unifica controles y paleta mediante tokens compartidos |
-| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |\n| 1.9 | Refina Inventario con el encabezado y las acciones de Pedidos, filtros con indicador inferior, estados semánticos sin colores inline, controles de 40 px y reglas operativas documentadas |\n| 2.0 | Unifica Inventario con los mismos componentes de Pedidos; corrige especificidad del encabezado transversal y declara stacks tipográficos disponibles, compartidos y verificables sin fuentes remotas |
+| 1.8 | Extiende la base visual a todos los módulos administrativos con una capa transversal posterior a los estilos históricos; normaliza encabezados, acciones, campos, tablas, tarjetas, estados, modales y topbar contextual |
+| 1.9 | Refina Inventario con el encabezado y las acciones de Pedidos, filtros con indicador inferior, estados semánticos sin colores inline, controles de 40 px y reglas operativas documentadas |
+| 2.0 | Unifica Inventario con los mismos componentes de Pedidos; corrige especificidad del encabezado transversal y declara stacks tipográficos disponibles, compartidos y verificables sin fuentes remotas |
+| 2.1 | Unifica Envíos y cobertura con la jerarquía visual de Pedidos, botones compartidos y Lucide Static 1.93.0 |
+| 2.2 | Unifica la tabla, badges, filtros, paginación y filas móviles de Municipios DANE con Pedidos |
