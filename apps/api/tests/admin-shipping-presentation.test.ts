@@ -138,6 +138,7 @@ describe('admin shipping presentation', () => {
     expect(trackingCss).toContain('var(--vs-admin-ink)');
     expect(trackingCss).toContain('var(--vs-admin-border)');
     expect(trackingCss).toContain('tracking-admin-filters .orders-search svg');
+    expect(trackingCss).toContain('tracking-admin-filters select { box-sizing:border-box; width:100%; min-height:39px;');
   });
 
   it('preserves coverage, carrier, package, order tracking and label workflows', () => {
