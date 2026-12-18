@@ -4,6 +4,8 @@ import { renderOrdersAdminListScript } from '../src/bff/views/admin/renderOrders
 import { renderOrdersAdminScript } from '../src/bff/views/admin/renderOrdersAdminScript.js';
 import { renderAdminSummaryScript } from '../src/bff/views/admin/renderAdminSummaryScript.js';
 import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
+import { Download, Inbox, RefreshCw, Search } from 'lucide-static';
+import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 
 describe('admin orders presentation', () => {
   it('renders the order filters, actions and original detail modal fields', () => {
@@ -51,4 +53,14 @@ describe('admin orders presentation', () => {
     expect(script).toContain('region.hidden = noResults;');
     expect(script).not.toContain('empty.hidden = visible.length !== 0');
   });
+
+  it('uses only the pinned Lucide Static icon assets for orders UI controls', () => {
+    const html = renderOrdersManagementSection();
+    for (const icon of [RefreshCw, Download, Search, Inbox]) {
+      expect(html).toContain(renderAdminIcon(icon));
+    }
+    expect(html).toContain('aria-hidden="true" focusable="false"');
+    expect(html).not.toContain('function icon(name:');
+  });
+
 });
