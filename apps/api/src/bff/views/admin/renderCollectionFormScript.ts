@@ -1,4 +1,8 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
+
 export function renderCollectionFormScript(): string {
+  const removeIcon = renderAdminIcon(X);
   return `
     const selectedCollectionProducts = new Map();
     let collectionSearchTimer, collectionSearchAbort, collectionUploadAbort, collectionSearchPage = 1, collectionSearchHasMore = false;
@@ -32,7 +36,7 @@ export function renderCollectionFormScript(): string {
       selectedCollectionProducts.forEach((product, id) => {
         const chip = document.createElement('span'); chip.className = 'collection-selected-product';
         chip.append(document.createTextNode(product.name + ' · ' + product.sku));
-        const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Quitar ' + product.name);
+        const remove = document.createElement('button'); remove.type = 'button'; remove.innerHTML = ${JSON.stringify(removeIcon)}; remove.setAttribute('aria-label', 'Quitar ' + product.name);
         remove.addEventListener('click', () => { selectedCollectionProducts.delete(id); renderSelectedCollectionProducts(); renderCollectionProductResults(window.lastCollectionProductResults || []); });
         chip.append(remove); root.append(chip);
       });
