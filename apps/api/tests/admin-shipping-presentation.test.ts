@@ -129,6 +129,8 @@ describe('admin shipping presentation', () => {
     expect(ordersCss).toContain('.orders-button--compact { min-height:34px;');
     expect(moduleCss).toContain('font-size:27px!important');
     expect(moduleCss).toContain('font-size:25px!important');
+    expect(moduleCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(moduleCss).toContain('.shipping-actions { min-width:170px; }');
     expect(shippingCss).not.toContain('.shipping-heading h1');
     expect(shippingCss).not.toContain('.shipping-action {');
     expect(shippingCss).toContain('.shipping-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
