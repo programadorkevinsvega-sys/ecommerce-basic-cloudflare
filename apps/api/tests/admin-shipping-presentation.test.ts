@@ -9,6 +9,7 @@ import { renderOrderTrackingAdminCss } from '../src/bff/views/admin/renderOrderT
 import { renderShippingManagementSection } from '../src/bff/views/admin/renderShippingManagementSection.js';
 import { renderShippingPackagesSection } from '../src/bff/views/admin/renderShippingPackagesSection.js';
 import { renderShippingLabelsAdminSection } from '../src/bff/views/admin/renderShippingLabelsAdminSection.js';
+import { renderShippingLocationRows } from '../src/bff/views/admin/renderShippingLocationRows.js';
 import { renderOrderTrackingAdminSection } from '../src/bff/views/admin/renderOrderTrackingAdminSection.js';
 import { renderShippingFormsScript } from '../src/bff/views/admin/renderShippingFormsScript.js';
 import { renderShippingDirectoryScript } from '../src/bff/views/admin/renderShippingDirectoryScript.js';
@@ -86,6 +87,13 @@ describe('admin shipping presentation', () => {
     expect(html).toContain('class="orders-card-heading"');
     expect(html).toContain('class="orders-section-kicker"');
     expect(html).toContain('class="orders-result-count"');
+    const municipalities = shipping();
+    expect(municipalities).toContain('class="shipping-table orders-table"');
+    expect(municipalities).toContain('class="orders-page-button"');
+    expect(municipalities).toContain('<th scope="col">Municipio</th>');
+    expect(municipalities).toContain('data-label="Municipio"');
+    expect(municipalities).toContain('class="orders-badge orders-badge--success"');
+    expect(municipalities).not.toContain('class="admin-page-button" type="button" data-page-direction');
     expect(html).not.toContain('class="shipping-heading"');
   });
 
@@ -103,6 +111,9 @@ describe('admin shipping presentation', () => {
     expect(dynamicScripts).toContain('orders-button orders-button--secondary orders-button--compact');
     expect(dynamicScripts).not.toContain('orders-button orders-button--primary orders-button--compact');
     expect(dynamicScripts).not.toContain('class="shipping-action');
+    expect(dynamicScripts).toContain('data-label="Municipio"');
+    expect(dynamicScripts).toContain('data-label="Acciones"');
+    expect(dynamicScripts).toContain('orders-badge orders-badge--success');
   });
 
   it('renders only Lucide Static icons through the shared icon helper', () => {
@@ -133,12 +144,24 @@ describe('admin shipping presentation', () => {
     expect(moduleCss).toContain('.shipping-actions { min-width:170px; }');
     expect(shippingCss).not.toContain('.shipping-heading h1');
     expect(shippingCss).not.toContain('.shipping-action {');
+    expect(shippingCss).toContain('.shipping-table:not(.orders-table)');
+    expect(shippingCss).toContain('.shipping-locations-page-card .orders-table { min-width:760px; }');
+    expect(shippingCss).toContain('@media(max-width:760px)');
+    expect(shippingCss).toContain('color:var(--vs-admin-muted); font-size:12px; line-height:1.5;');
     expect(shippingCss).toContain('.shipping-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(shippingCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(trackingCss).toContain('var(--vs-admin-ink)');
     expect(trackingCss).toContain('var(--vs-admin-border)');
     expect(trackingCss).toContain('tracking-admin-filters .orders-search svg');
     expect(trackingCss).toContain('tracking-admin-filters select { box-sizing:border-box; width:100%; min-height:39px;');
+  });
+
+  it('renders assigned municipalities with inactive local zones in the initial response', () => {
+    const inactiveZone = { ...zone, isActive: false };
+    const html = renderShippingLocationRows([location], [inactiveZone]);
+    expect(html).toContain('Entrega local inactiva');
+    expect(html).toContain('orders-badge orders-badge--warning');
+    expect(html).toContain('data-label="Código DANE"');
   });
 
   it('preserves coverage, carrier, package, order tracking and label workflows', () => {
