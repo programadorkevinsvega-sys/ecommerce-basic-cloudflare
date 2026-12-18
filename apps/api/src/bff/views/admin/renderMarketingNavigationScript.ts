@@ -1,4 +1,8 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
+
 export function renderMarketingNavigationScript(): string {
+  const closeIcon = renderAdminIcon(X);
   return `
     const marketingPages = {
       'promo-banners': ['Banners Hero Promocionales', 'Campañas visuales con CTA para la tienda.'],
@@ -55,7 +59,7 @@ export function renderMarketingNavigationScript(): string {
         const title = document.createElement('h2');
         title.textContent = action;
         const close = document.createElement('button');
-        close.type = 'button'; close.className = 'marketing-modal-close'; close.textContent = '×';
+        close.type = 'button'; close.className = 'marketing-modal-close'; close.innerHTML = ${JSON.stringify(closeIcon)};
         close.setAttribute('aria-label', 'Cerrar formulario');
         close.addEventListener('click', () => dialog.close());
         heading.append(title, close);
