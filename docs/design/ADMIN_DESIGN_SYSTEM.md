@@ -358,7 +358,7 @@ Todas las vistas del área logística deben usar los componentes compartidos de 
 
 - **Encabezados:** `.orders-heading`, `.orders-heading-copy`, `.orders-eyebrow` y `.orders-heading-actions`; título de escritorio a 30 px, 27 px en tablet y 25 px en móvil estrecho.
 - **Tarjetas:** `.orders-card`, `.orders-card-heading`, `.orders-section-kicker` y `.orders-result-count`.
-- **Acciones:** `.orders-button` con las variantes `--primary`, `--secondary`, `--danger` y `--compact`. Las acciones de fila usan 34 px de alto; las acciones principales y de formulario usan 40 px. No se permite `.shipping-action`, `.shipping-cancel-button` ni botones locales equivalentes.
+- **Acciones:** `.orders-button` con las variantes `--primary`, `--secondary`, `--danger` y `--compact`. Las acciones de fila usan 34 px de alto y se organizan en dos columnas cuando corresponda; las acciones principales y de formulario usan 40 px. No se permite `.shipping-action`, `.shipping-cancel-button` ni botones locales equivalentes.
 - **Búsqueda y filtros:** `.orders-filters` y `.orders-search`, con controles y foco del sistema compartido.
 - **Iconos:** únicamente Lucide Static 1.93.0, renderizado mediante `renderAdminIcon()`; acciones normales usan 16 px y cierre de diálogo 18 px. Sin emojis, SVG artesanales ni iconos generados.
 - **Tablas:** conservar el desplazamiento horizontal cuando columnas y acciones no puedan adaptarse a tarjetas sin perder contexto. Mantener `th`, `scope`, estados de carga, vacío y error.
