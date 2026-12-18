@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 2.5 · **Estado:** sistema visual transversal aplicado a todos los módulos administrativos; Empaques alineada con Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 2.6 · **Estado:** cascada transversal corregida para preservar los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -351,6 +351,7 @@ Evitar textos técnicos, mensajes vagos, mayúsculas sostenidas en párrafos y s
 5. Cada componente nuevo debe contemplar hover, focus, disabled, loading, vacío y error según aplique.
 6. Los cambios de UI deben incluir pruebas de renderizado o comportamiento cuando afecten estados dinámicos.
 7. Una ampliación del sistema debe actualizar esta guía en el mismo cambio de código.
+8. Las reglas genéricas del panel legado deben excluir los componentes propiedad de Pedidos: `.orders-card`, `.orders-table` y `.orders-button`. No aplicar reglas de tablas con mayor especificidad ni `!important` sobre sus celdas; deben conservar su paleta, tipografía, espaciado y transformación responsive. Los formularios que usen los controles compartidos tampoco deben redefinir bordes, radios, fondos o alturas de forma local.
 
 ## 16. Aplicación en Envíos y cobertura
 
@@ -399,3 +400,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 2.3 | Corrige la especificidad y la cuadrícula de acciones de Municipios DANE: tres botones compactos, iguales y en una sola fila |
 | 2.4 | Unifica Transportadoras con la jerarquía de Pedidos: tarjeta única, formulario de dos columnas, controles compartidos y adaptación a una columna en móvil |
 | 2.5 | Unifica Empaques con Pedidos: tabla adaptable con etiquetas accesibles, cuatro acciones compactas y diálogo de dos columnas responsive |
+| 2.6 | Corrige la cascada transversal: excluye `.orders-card` y `.orders-table` de estilos genéricos y centraliza los controles compartidos |
