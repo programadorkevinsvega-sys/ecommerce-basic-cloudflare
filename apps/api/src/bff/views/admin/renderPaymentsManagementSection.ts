@@ -1,3 +1,5 @@
+import { X } from 'lucide-static';
+import { renderAdminIcon } from './renderAdminIcon.js';
 export function renderPaymentsManagementSection(): string {
   return `
     <section class="payments-screen" aria-labelledby="payments-title">
@@ -28,7 +30,7 @@ export function renderPaymentsManagementSection(): string {
       <div id="cod-collection-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-cod" aria-label="Cerrar formulario de recaudo"></button>
         <section class="payments-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cod-modal-title" tabindex="-1">
-          <header><div><h2 id="cod-modal-title">Crear nuevo recaudo</h2><p>Elige un pedido local marcado como entregado y registra el efectivo recibido.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-cod" aria-label="Cerrar">×</button></header>
+          <header><div><h2 id="cod-modal-title">Crear nuevo recaudo</h2><p>Elige un pedido local marcado como entregado y registra el efectivo recibido.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-cod" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
           <form class="payments-modal-form" data-payment-form="cod">
             <div class="payments-modal-field"><label for="cod-order-id">Entrega local pendiente de recaudo *</label><select id="cod-order-id" required><option value="">Cargando entregas…</option></select><nav class="admin-pagination"><button type="button" id="cod-order-prev" disabled>Anterior</button><span id="cod-order-page">Página 1</span><button type="button" id="cod-order-next" disabled>Siguiente</button></nav></div>
             <div class="payments-modal-field"><label for="cod-amount">Monto recibido (COP) *</label><input id="cod-amount" data-cop-input inputmode="numeric" autocomplete="off" type="text" placeholder="50.000" required /></div>
@@ -40,7 +42,7 @@ export function renderPaymentsManagementSection(): string {
       <div id="settlement-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-settlement" aria-label="Cerrar formulario de conciliación"></button>
         <section class="payments-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settlement-modal-title" tabindex="-1">
-          <header><div><h2 id="settlement-modal-title">Crear conciliación</h2><p>Usa los datos reales del reporte de liquidación de Wompi.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-settlement" aria-label="Cerrar">×</button></header>
+          <header><div><h2 id="settlement-modal-title">Crear conciliación</h2><p>Usa los datos reales del reporte de liquidación de Wompi.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-settlement" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
           <form class="payments-modal-form" data-payment-form="settlement">
             <div class="payments-modal-field"><label for="settlement-order-id">Pedido Wompi aprobado *</label><input id="settlement-order-id" required /></div>
             <div class="payments-modal-field"><label for="settlement-fee">Comisión real (COP) *</label><input id="settlement-fee" data-cop-input type="text" inputmode="numeric" autocomplete="off" placeholder="1.450" required /></div>
@@ -52,7 +54,7 @@ export function renderPaymentsManagementSection(): string {
       <div id="settlement-correction-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-correction" aria-label="Cerrar corrección"></button>
         <section class="payments-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settlement-correction-title" tabindex="-1">
-          <header><div><h2 id="settlement-correction-title">Corregir conciliación</h2><p>Se conservará el registro anterior y esta corrección quedará en la auditoría.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-correction" aria-label="Cerrar">×</button></header>
+          <header><div><h2 id="settlement-correction-title">Corregir conciliación</h2><p>Se conservará el registro anterior y esta corrección quedará en la auditoría.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-correction" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
           <form class="payments-modal-form" data-payment-form="correction">
             <input id="settlement-correction-order" type="hidden" />
             <div class="payments-modal-field"><label for="settlement-correction-fee">Comisión real corregida (COP) *</label><input id="settlement-correction-fee" data-cop-input type="text" inputmode="numeric" autocomplete="off" required /></div>
@@ -63,7 +65,7 @@ export function renderPaymentsManagementSection(): string {
         </section>
       </div>
       <dialog id="payment-record-details" class="payments-detail-dialog" aria-labelledby="payment-detail-title">
-        <header><h2 id="payment-detail-title">Detalle del movimiento</h2><form method="dialog"><button class="payments-modal-close" aria-label="Cerrar">×</button></form></header>
+        <header><h2 id="payment-detail-title">Detalle del movimiento</h2><form method="dialog"><button class="payments-modal-close" aria-label="Cerrar">${renderAdminIcon(X)}</button></form></header>
         <dl id="payment-detail-fields"></dl>
       </dialog>
     </section>
