@@ -171,7 +171,7 @@ export function renderAdminDashboardScript(): string {
     });
     document.querySelector('.admin-nav')?.addEventListener('click', (event) => {
       if (window.matchMedia?.('(max-width: 760px)').matches && event.target?.closest('[data-admin-nav-action]')) {
-        setMobileNavigationOpen(false);
+        setMobileNavigationOpen(false, true);
       }
     });
     document.addEventListener('keydown', (event) => {
