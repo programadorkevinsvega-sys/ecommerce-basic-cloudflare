@@ -60,8 +60,15 @@ export function renderAdminOrdersCss(): string {
     .orders-badge::before { width:6px; height:6px; border-radius:50%; background:currentColor; content:''; }
     .orders-badge--neutral { background:#eef2ef; color:#53635a; }.orders-badge--info { background:var(--vs-admin-info-bg); color:var(--vs-admin-info); }
     .orders-badge--success { background:var(--vs-admin-success-bg); color:var(--vs-admin-success); }.orders-badge--warning { background:var(--vs-admin-warning-bg); color:var(--vs-admin-warning); }.orders-badge--danger { background:var(--vs-admin-danger-bg); color:var(--vs-admin-danger); }
-    .orders-action-cell { display:flex; min-width:200px; align-items:center; gap:7px; }.orders-row-action { min-height:34px; flex:none; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 10px; background:#fff; color:var(--vs-admin-primary); font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
-    .orders-row-action:hover { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary-soft); }.orders-status-select { min-width:120px; min-height:34px; flex:1 1 auto; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 7px; background:#fff; color:var(--vs-admin-ink); font:inherit; font-size:11px; }
+    /* Keep row actions aligned: the legacy admin select rule sets width:100%, so
+       this scoped grid explicitly allocates space to both controls. */
+    .orders-table th:last-child,.orders-table td:last-child { min-width:248px; }
+    .orders-screen .orders-action-cell { display:grid; width:100%; min-width:231px; grid-template-columns:88px minmax(136px,1fr); align-items:center; gap:7px; }
+    .orders-screen .orders-action-cell .orders-row-action { display:inline-flex; width:100%; min-width:0; min-height:34px; align-items:center; justify-content:center; white-space:nowrap; flex:none; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 6px; background:#fff; color:var(--vs-admin-primary); font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
+    .orders-screen .orders-action-cell .orders-row-action:hover { border-color:var(--vs-admin-primary); background:var(--vs-admin-primary-soft); }
+    .orders-screen .orders-action-cell .orders-status-select { display:block; width:100%; min-width:0; min-height:34px; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:0 7px; background:#fff; color:var(--vs-admin-ink); color-scheme:light; font:inherit; font-size:11px; }
+    .orders-select-label select { color-scheme:light; }
+    .orders-select-label select option,.orders-status-select option { background:#fff; color:var(--vs-admin-ink); }
     .orders-loading { padding:30px!important; color:var(--vs-admin-muted)!important; text-align:center; }.orders-empty { display:flex; flex-direction:column; align-items:center; border-top:1px solid var(--vs-admin-border); padding:48px 22px; text-align:center; }
     .orders-empty-icon { display:grid; width:44px; height:44px; place-items:center; margin-bottom:14px; border:1px solid var(--vs-admin-border); border-radius:10px; background:var(--vs-admin-surface-soft); color:var(--vs-admin-muted); }
     .orders-empty-icon svg { width:21px; height:21px; }.orders-empty h3 { margin:0 0 7px; font-size:16px; font-weight:700; }.orders-empty p { max-width:48ch; margin:0 0 16px; color:var(--vs-admin-muted); font-size:12px; line-height:1.5; }
@@ -82,7 +89,8 @@ export function renderAdminOrdersCss(): string {
       .orders-table td { display:flex; min-width:0; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; border:0; padding:8px 0!important; background:transparent!important; text-align:left; }
       .orders-table td::before { color:var(--vs-admin-subtle); content:attr(data-label); font-size:9px; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
       .orders-table td[data-label="Pedido"],.orders-table td[data-label="Cliente"],.orders-table td[data-label="Acciones"] { grid-column:1/-1; }.orders-table td[data-label="Total"] { align-items:flex-start; }
-      .orders-action-cell { width:100%; min-width:0; flex-wrap:wrap; }.orders-status-select { min-width:145px; }.orders-summary { padding:12px 14px; }
+      .orders-screen .orders-action-cell { width:100%; min-width:0; grid-template-columns:88px minmax(136px,1fr); gap:7px; }
+      .orders-screen .orders-action-cell .orders-status-select { min-width:0; width:100%; }.orders-summary { padding:12px 14px; }
     }
     @media(max-width:430px) { .orders-heading h1 { font-size:25px; }.orders-heading-actions { flex-direction:column; }.orders-heading-actions .orders-button { width:100%; }.orders-select-label { flex-basis:100%; }.orders-empty { padding:36px 18px; } }
     @media(prefers-reduced-motion:reduce) { .orders-button { transition:none; } }
