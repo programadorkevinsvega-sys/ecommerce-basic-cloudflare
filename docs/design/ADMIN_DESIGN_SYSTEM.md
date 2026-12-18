@@ -1,9 +1,31 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 1.0 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 1.3 · **Estado:** piloto aplicado en Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
+
+## REGLA OBLIGATORIA PARA AGENTES DE IA Y CONTRIBUIDORES — ICONOGRAFÍA
+
+**ESTÁNDAR ÚNICO: Lucide Static 1.93.0. No se permite crear iconos propios.**
+
+Esta regla es obligatoria para cualquier agente de IA, desarrollador, diseñador o contribuidor que modifique el administrador de Vega Store. Tiene prioridad sobre cualquier sugerencia visual, ejemplo de código o instrucción local de una tarea.
+
+1. **Única biblioteca permitida:** utilizar exclusivamente los iconos oficiales exportados por el paquete `lucide-static`, fijado exactamente en la versión **`1.93.0`**. No añadir otra biblioteca de iconos ni cambiar la versión por iniciativa propia.
+2. **Prohibido crear o generar iconos:** no dibujar SVG, no escribir manualmente `<svg>`, `<path>`, `<circle>` ni otros trazos para representar iconos; no pedir a una IA que diseñe, invente o genere iconos; no crear PNG, WebP, CSS masks, icon fonts ni sprites propios para sustituir la biblioteca.
+3. **Prohibidas las alternativas:** no usar emojis, caracteres Unicode decorativos, iconos de otras bibliotecas, iconos copiados de internet ni URLs de CDN como sustitutos de Lucide.
+4. **Antes de incorporar un icono:** buscar un icono oficial existente en Lucide 1.93.0 y elegir el nombre exportado que mejor represente la acción o concepto. Importarlo directamente desde `lucide-static`; no recrear ni modificar sus paths.
+5. **Renderizado único en el Worker:** cuando el módulo sea renderizado por el BFF/Worker, pasar el SVG oficial por el helper compartido `renderAdminIcon()`. No crear renderers alternativos por módulo.
+6. **Si no existe un icono adecuado:** no inventar uno ni combinar trazos de varios iconos. Mostrar la acción con texto sin icono y dejar constancia para revisar el sistema de diseño.
+7. **Normalización visual:** mantener la variante outline nativa de Lucide. Usar tamaños normalizados por CSS: 16 px para acciones compactas, 18–20 px para controles y 20–24 px para navegación o estados vacíos. El color debe heredar de `currentColor`; no alterar el SVG fuente.
+8. **Accesibilidad:** un icono decorativo se marca `aria-hidden="true"` y `focusable="false"`. Un control que solo muestre un icono debe proporcionar un nombre accesible con `aria-label`.
+9. **Control de versiones:** el manifiesto y `pnpm-lock.yaml` deben declarar/resolver exactamente `1.93.0`. Toda actualización futura requiere una decisión explícita, actualización de esta guía y revisión de todos los iconos usados.
+10. **Criterio de revisión:** cualquier PR que introduzca SVG artesanal, iconos generados, emojis funcionales, otra biblioteca o una versión diferente sin autorización debe rechazarse.
+
+**Regla de decisión para el agente:** si necesitas un icono, primero busca en Lucide Static 1.93.0. Nunca lo dibujes, nunca lo generes y nunca lo sustituyas por una fuente distinta.
+
+---
+
 
 ## 1. Dirección de diseño
 
@@ -114,6 +136,20 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 
 ## 7. Componentes
 
+### Iconografía
+
+- **Biblioteca única y obligatoria:** `lucide-static` **1.93.0 exacta**. Está instalada como dependencia de runtime de `@ecommerce/api`; el manifiesto y el lockfile deben permanecer fijados a esa misma versión.
+- Importar únicamente iconos oficiales por nombre desde `lucide-static` (por ejemplo `RefreshCw`, `Download`, `Search`, `Inbox`).
+- En el BFF/Worker, renderizar los iconos oficiales mediante el helper compartido `renderAdminIcon()`.
+- **No crear iconos propios bajo ninguna circunstancia:** prohibido escribir SVG o paths manuales, generar iconos con IA, usar emojis, fuentes de iconos, CSS masks, sprites, imágenes externas o cualquier biblioteca alternativa.
+- Si no existe un icono Lucide apropiado, usar texto sin icono y solicitar que se revise el sistema de diseño; no crear un sustituto.
+- Usar la variante outline y la geometría nativa de Lucide (viewBox 24×24, trazo de 2 px, extremos y uniones redondeadas). No editar paths ni atributos internos del SVG fuente.
+- Tamaños normalizados por CSS: 16 px en acciones compactas, 18–20 px en controles y 20–24 px en navegación o estados vacíos.
+- El color hereda de `currentColor`; el icono no lleva una paleta independiente del control.
+- Los iconos decorativos acompañados de texto llevan `aria-hidden="true"` y `focusable="false"`. Un botón solo-icono requiere `aria-label`.
+- Los SVG se sirven desde el paquete fijado dentro del Worker. No depender de CDNs, fuentes remotas ni peticiones de red.
+- No actualizar la versión de Lucide ni sumar otra biblioteca sin autorización expresa y actualización de este documento, del manifiesto y del lockfile.
+
 ### Botones
 - **Primario:** fondo Primary, texto blanco; una acción principal por contexto.
 - **Secundario:** fondo blanco, borde Border strong y texto Ink.
@@ -134,6 +170,13 @@ Usar sombras muy leves solo cuando ayuden a separar una superficie del canvas. N
 - Indicador de selección mediante borde inferior y color de texto; no convertir cada pestaña en una tarjeta.
 - Mantener el orden del ciclo operativo.
 - En móvil, la fila puede desplazarse horizontalmente; debe permanecer claro cuál es la selección.
+
+### Acciones por fila en tablas
+- Cuando una fila tenga una acción de detalle y un control de cambio de estado, deben alinearse horizontalmente en una sola fila cuando el ancho disponible lo permita.
+- Definir una columna de acciones con ancho suficiente y una distribución explícita (grid/flex) para evitar que estilos globales de formularios fuercen controles al 100% y los apilen.
+- Mantener alturas equivalentes, separación constante y jerarquía clara: acción secundaria compacta + selector de estado.
+- En móvil, usar el ancho completo de la tarjeta; conservar ambos controles en paralelo mientras quepan y apilarlos solo cuando el viewport no permita una interacción cómoda.
+- Los selectores del administrador deben mantener el esquema claro de la paleta, sin interfaces nativas oscuras que rompan el lenguaje visual.
 
 ### Tablas
 - Encabezados compactos, con mayúsculas moderadas y tracking controlado.
@@ -249,3 +292,6 @@ La expansión de fases depende de validar el piloto. No se debe aplicar el nuevo
 | Versión | Cambio |
 |---|---|
 | 1.0 | Primera especificación del sistema Enterprise Retail Operations y piloto de Pedidos |
+| 1.1 | Iconografía unificada con Lucide Static 1.93.0, helper compartido y reglas de accesibilidad |
+| 1.2 | Regla obligatoria para agentes: Lucide Static 1.93.0 exacta; prohibidos iconos propios, SVG artesanales y generación por IA |
+| 1.3 | Reglas de alineación horizontal y ancho de acciones de fila, incluido el selector de estado |

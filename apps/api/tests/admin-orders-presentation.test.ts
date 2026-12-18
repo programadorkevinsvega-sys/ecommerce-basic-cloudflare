@@ -4,6 +4,8 @@ import { renderOrdersAdminListScript } from '../src/bff/views/admin/renderOrders
 import { renderOrdersAdminScript } from '../src/bff/views/admin/renderOrdersAdminScript.js';
 import { renderAdminSummaryScript } from '../src/bff/views/admin/renderAdminSummaryScript.js';
 import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
+import { Download, Inbox, RefreshCw, Search } from 'lucide-static';
+import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 
 describe('admin orders presentation', () => {
   it('renders the order filters, actions and original detail modal fields', () => {
@@ -51,4 +53,22 @@ describe('admin orders presentation', () => {
     expect(script).toContain('region.hidden = noResults;');
     expect(script).not.toContain('empty.hidden = visible.length !== 0');
   });
+
+  it('uses only the pinned Lucide Static icon assets for orders UI controls', () => {
+    const html = renderOrdersManagementSection();
+    for (const icon of [RefreshCw, Download, Search, Inbox]) {
+      expect(html).toContain(renderAdminIcon(icon));
+    }
+    expect(html).toContain('<svg aria-hidden="true" focusable="false"');
+    expect(html).not.toContain('function icon(name:');
+  });
+
+  it('keeps order detail and status actions side by side in the action column', () => {
+    const css = renderAdminOrdersCss();
+    expect(css).toContain('.orders-screen .orders-action-cell { display:grid;');
+    expect(css).toContain('grid-template-columns:88px minmax(136px,1fr)');
+    expect(css).toContain('.orders-screen .orders-action-cell .orders-status-select { display:block; width:100%; min-width:0;');
+    expect(css).toContain('color-scheme:light');
+  });
+
 });
