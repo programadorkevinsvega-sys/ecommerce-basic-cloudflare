@@ -3,6 +3,7 @@ import { renderAdminDashboardPage } from '../src/bff/views/admin/renderAdminDash
 import { renderAdminSummarySection } from '../src/bff/views/admin/renderAdminSummarySection.js';
 import { renderAdminSidebar } from '../src/bff/views/admin/renderAdminSidebar.js';
 import { renderAdminDashboardCss } from '../src/bff/views/admin/renderAdminDashboardCss.js';
+import { renderAdminActionTokensCss } from '../src/bff/views/admin/renderAdminActionTokensCss.js';
 import { renderAdminSummaryCss } from '../src/bff/views/admin/renderAdminSummaryCss.js';
 import { renderAdminModuleDesignSystemCss } from '../src/bff/views/admin/renderAdminModuleDesignSystemCss.js';
 import { renderAdminDashboardScript } from '../src/bff/views/admin/renderAdminDashboardScript.js';
@@ -103,6 +104,7 @@ describe('admin dashboard presentation', () => {
   it('applies one shared visual contract to every administrative module', () => {
     const html = renderAdminDashboardPage(props);
     const css = renderAdminModuleDesignSystemCss();
+    const actionCss = renderAdminActionTokensCss();
     const script = renderAdminDashboardScript();
 
     expect(html).toContain(css);
@@ -124,7 +126,9 @@ describe('admin dashboard presentation', () => {
     expect(css).toContain('.settings-heading');
     expect(css).toContain('.marketing-page-heading');
     expect(css).toContain('.btn-action-view');
-    expect(css).toContain('.btn-action-delete');
+    expect(html).toContain(actionCss);
+    expect(actionCss).toContain('#admin-legacy-tabs table .btn-action-delete');
+    expect(actionCss).toContain('var(--vs-admin-danger)');
     expect(css).not.toContain('#111827');
     expect(css).not.toContain('#344a9a');
     expect(() => new Function(script)).not.toThrow();
