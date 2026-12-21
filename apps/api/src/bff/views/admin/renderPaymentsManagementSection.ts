@@ -1,15 +1,51 @@
-import { X } from 'lucide-static';
+import { AlertCircle, Inbox, Plus, X } from 'lucide-static';
 import { renderAdminIcon } from './renderAdminIcon.js';
 export function renderPaymentsManagementSection(): string {
   return `
-    <section class="payments-screen" aria-labelledby="payments-title">
-      <header class="payments-heading">
-        <div><h1 id="payments-title">Pagos</h1><p>Consulta transacciones, registra recaudos y concilia las liquidaciones.</p></div>
+    <section class="orders-screen payments-screen" aria-labelledby="payments-title">
+      <header class="orders-heading">
+        <div class="orders-heading-copy">
+          <p class="orders-eyebrow">OPERACIÓN FINANCIERA <span aria-hidden="true">/</span> PAGOS</p>
+          <h1 id="payments-title">Pagos</h1>
+          <p>Administra los recaudos contra entrega, las conciliaciones y los movimientos de pago.</p>
+        </div>
       </header>
       <section class="payments-page-panel" data-payment-panel="collections" aria-labelledby="payments-page-collections">
-        <div id="cod-collection-section" class="card payments-page-card">
-          <header class="payments-card-heading"><div><h2 id="payments-page-collections">Recaudos contra entrega</h2><p>Consulta los recaudos registrados y crea uno al confirmar la entrega. Los registros son inmutables para conservar el historial del pago y del pedido.</p></div><button type="button" class="btn-primary" data-payment-action="open-cod">Crear nuevo recaudo</button></header>
-          <div class="payments-table-scroll"><table class="payments-table"><thead><tr><th>Pedido</th><th>Recibo / guía</th><th>Monto recibido</th><th>Fecha</th><th>Registrado por</th><th>Acciones</th></tr></thead><tbody id="cod-collections-table-body"><tr><td colspan="6">Cargando recaudos…</td></tr></tbody></table></div><nav id="payments-pagination-collections" class="admin-pagination" aria-label="Paginación de recaudos"></nav>
+        <div id="cod-collection-section" class="orders-card">
+          <header class="orders-card-heading">
+            <div>
+              <p class="orders-section-kicker">HISTORIAL DE RECAUDOS</p>
+              <h2 id="payments-page-collections">Recaudos contra entrega</h2>
+            </div>
+            <div class="orders-heading-actions">
+              <span id="cod-collections-result-count" class="orders-result-count" aria-live="polite">Cargando recaudos…</span>
+              <button type="button" class="orders-button orders-button--primary" data-payment-action="open-cod">${renderAdminIcon(Plus)}<span>Crear nuevo recaudo</span></button>
+            </div>
+          </header>
+          <div id="cod-collections-empty" class="orders-empty" role="status" aria-live="polite" hidden>
+            <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(Inbox)}</span>
+            <h3>No hay recaudos registrados</h3>
+            <p>Los recaudos confirmados aparecerán aquí con su pedido, valor, fecha y responsable.</p>
+          </div>
+          <div id="cod-collections-error" class="orders-empty" role="alert" aria-live="assertive" hidden>
+            <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(AlertCircle)}</span>
+            <h3>No se pudieron cargar los recaudos</h3>
+            <p>Verifica la conexión e inténtalo de nuevo.</p>
+          </div>
+          <div id="cod-collections-table-region" class="orders-table-region" role="region" aria-label="Recaudos registrados" tabindex="0">
+            <table class="orders-table">
+              <thead><tr>
+                <th scope="col">Pedido</th>
+                <th scope="col">Recibo / guía</th>
+                <th scope="col" class="orders-align-right">Monto recibido</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Registrado por</th>
+                <th scope="col">Acciones</th>
+              </tr></thead>
+              <tbody id="cod-collections-table-body"><tr><td colspan="6" class="orders-loading">Cargando recaudos…</td></tr></tbody>
+            </table>
+          </div>
+          <nav id="payments-pagination-collections" class="admin-pagination" aria-label="Paginación de recaudos"></nav>
         </div>
       </section>
       <section class="payments-page-panel" data-payment-panel="conciliation" aria-labelledby="payments-page-conciliation" hidden>
@@ -29,13 +65,13 @@ export function renderPaymentsManagementSection(): string {
       </section>
       <div id="cod-collection-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-cod" aria-label="Cerrar formulario de recaudo"></button>
-        <section class="payments-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cod-modal-title" tabindex="-1">
+        <section class="payments-modal-dialog cod-collection-dialog" role="dialog" aria-modal="true" aria-labelledby="cod-modal-title" tabindex="-1">
           <header><div><h2 id="cod-modal-title">Crear nuevo recaudo</h2><p>Elige un pedido local marcado como entregado y registra el efectivo recibido.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-cod" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
           <form class="payments-modal-form" data-payment-form="cod">
-            <div class="payments-modal-field"><label for="cod-order-id">Entrega local pendiente de recaudo *</label><select id="cod-order-id" required><option value="">Cargando entregas…</option></select><nav class="admin-pagination"><button type="button" id="cod-order-prev" disabled>Anterior</button><span id="cod-order-page">Página 1</span><button type="button" id="cod-order-next" disabled>Siguiente</button></nav></div>
+            <div class="payments-modal-field"><label for="cod-order-id">Entrega local pendiente de recaudo *</label><select id="cod-order-id" required><option value="">Cargando entregas…</option></select><nav class="admin-pagination cod-order-pager" aria-label="Paginación de entregas pendientes"><button class="orders-page-button" type="button" id="cod-order-prev" disabled>Anterior</button><span id="cod-order-page">Página 1</span><button class="orders-page-button" type="button" id="cod-order-next" disabled>Siguiente</button></nav></div>
             <div class="payments-modal-field"><label for="cod-amount">Monto recibido (COP) *</label><input id="cod-amount" data-cop-input inputmode="numeric" autocomplete="off" type="text" placeholder="50.000" required /></div>
             <div class="payments-modal-field"><label for="cod-receipt">Recibo / referencia de entrega local</label><input id="cod-receipt" type="text" maxlength="120" placeholder="Se completa al elegir el pedido" /></div>
-            <footer><button type="button" class="payments-secondary-button" data-payment-action="close-cod">Cancelar</button><button type="submit" class="btn-primary">Registrar recaudo</button></footer>
+            <footer><button type="button" class="orders-button orders-button--secondary" data-payment-action="close-cod">Cancelar</button><button type="submit" class="orders-button orders-button--primary">Registrar recaudo</button></footer>
           </form>
         </section>
       </div>
