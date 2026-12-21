@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 2.6 · **Estado:** cascada transversal corregida para preservar los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 2.9 · **Estado:** cascada transversal corregida para preservar los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -382,6 +382,18 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 
 ---
 
+## 17. Aplicación en Pagos y facturas
+
+**Recaudos contra entrega** adopta la misma composición y los mismos componentes de Pedidos; no puede conservar una paleta, tabla o botones heredados:
+
+- **Encabezado:** usar .orders-screen, .orders-heading, .orders-heading-copy y .orders-eyebrow. El título del módulo puede permanecer como contexto, mientras que el panel de recaudos identifica claramente la operación.
+- **Tarjeta y acciones:** usar .orders-card, .orders-card-heading, .orders-section-kicker y .orders-button. La acción principal “Crear nuevo recaudo” utiliza .orders-button--primary; cancelar usa .orders-button--secondary. No usar .btn-primary, .payments-row-action ni botones financieros heredados en la vista de recaudos.
+- **Tabla:** usar exclusivamente .orders-table, encabezados scope="col", celdas con data-label y montos con .orders-money. En móvil se conserva el patrón de tarjetas de Pedidos sin perder etiquetas. No usar .payments-table para el historial de recaudos.
+- **Estados y paginación:** usar .orders-loading, .orders-empty, contador .orders-result-count y botones .orders-page-button. Los errores deben distinguirse de un historial vacío; no mostrar cifras de ejemplo ni datos ficticios.
+- **Formulario:** el diálogo de crear recaudo conserva sus campos y validaciones, con controles de 40 px, tokens --vs-admin-*, foco visible y acciones secundarias/primarias del sistema. La paginación de entregas elegibles mantiene sus controles alineados; los botones del formulario permanecen en una fila cuando el ancho disponible lo permite.
+- **Iconografía:** usar únicamente Lucide Static 1.93.0 mediante renderAdminIcon(); normalizar el icono de acción a 16 px y el de cierre a 18 px. Sin emojis, SVG artesanales ni iconos generados.
+- **Integridad funcional:** conservar IDs DOM, data-payment-action, data-payment-form, atributos de pedido y recaudo, permisos, paginación y contratos existentes. Se mantienen las consultas y operaciones /api/v1/admin/payments, /api/v1/admin/payments/cod/local-deliveries y /api/v1/admin/payments/cod/collect; el cambio es exclusivamente visual y de presentación.
+
 ## Registro de cambios
 
 | Versión | Cambio |
@@ -405,3 +417,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 2.6 | Corrige la cascada transversal: excluye `.orders-card` y `.orders-table` de estilos genéricos y centraliza los controles compartidos |
 | 2.7 | Migra Seguimiento de pedidos al sistema visual compartido de Pedidos: tabla adaptable, estados semánticos, vacíos y controles de diálogo unificados |
 | 2.8 | Migra Imprimir guías al sistema visual de Pedidos: dos listas independientes con tablas adaptables, estados y paginación compartidos, botones de impresión alineados |
+| 2.9 | Migra Recaudos contra entrega al sistema visual de Pedidos: tabla adaptable, estados de carga/vacío/error, paginación, botones y formulario con tokens compartidos |
