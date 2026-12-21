@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Plus, Printer, Search, X } from 'lucide-static';
+import { Inbox, Plus, Printer, Search, X } from 'lucide-static';
 import type { CarrierIntegrationConfigDto, DivipolaLocationDto, ShippingZoneDto } from '../src/bff/gateways/shipping/ShippingGateway.js';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderAdminOrdersCss } from '../src/bff/views/admin/renderAdminOrdersCss.js';
@@ -94,6 +94,13 @@ describe('admin shipping presentation', () => {
     expect(emptyPackagePage).toContain('class="orders-empty"');
     expect(packagePage).toContain('aria-labelledby="mp-package-title"');
     expect(html).toContain('id="order-tracking-admin-title">Seguimiento de pedidos</h1>');
+    const trackingPage = tracking();
+    expect(trackingPage).toContain('class="orders-table tracking-admin-table"');
+    expect(trackingPage).toContain('<th scope="col">Pedido / Cliente</th>');
+    expect(trackingPage).toContain('class="orders-empty tracking-admin-empty"');
+    expect(trackingPage).toContain('class="orders-page-button"');
+    expect(trackingPage).not.toContain('shipping-table');
+    expect(trackingPage).not.toContain('shipping-badge');
     expect(html).toContain('id="shipping-labels-title">Imprimir guías</h1>');
     expect(html).toContain('class="orders-card');
     expect(html).toContain('class="orders-card-heading"');
@@ -152,7 +159,7 @@ describe('admin shipping presentation', () => {
 
   it('renders only Lucide Static icons through the shared icon helper', () => {
     const html = [shipping(), packages(), labels(), tracking()].join('');
-    for (const icon of [Plus, Printer, Search, X]) {
+    for (const icon of [Inbox, Plus, Printer, Search, X]) {
       expect(html).toContain(renderAdminIcon(icon));
     }
     expect(html).not.toMatch(/<svg(?! aria-hidden="true" focusable="false")/);
@@ -209,8 +216,10 @@ describe('admin shipping presentation', () => {
     expect(shippingCss).toContain('.shipping-row-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
     expect(trackingCss).toContain('var(--vs-admin-ink)');
     expect(trackingCss).toContain('var(--vs-admin-border)');
-    expect(trackingCss).toContain('tracking-admin-filters .orders-search svg');
-    expect(trackingCss).toContain('tracking-admin-filters select { box-sizing:border-box; width:100%; min-height:39px;');
+    expect(trackingCss).toContain('.tracking-admin-table { min-width:900px; }');
+    expect(trackingCss).toContain('.tracking-shipment-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));');
+    expect(trackingCss).not.toContain('tracking-admin-dialog input:not');
+    expect(trackingCss).not.toContain('tracking-admin-filters select {');
   });
 
   it('renders assigned municipalities with inactive local zones in the initial response', () => {

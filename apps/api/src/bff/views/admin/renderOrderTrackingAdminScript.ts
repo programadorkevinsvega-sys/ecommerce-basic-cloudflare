@@ -1,4 +1,5 @@
 import { renderOrderTrackingAdminShipmentScript } from './renderOrderTrackingAdminShipmentScript.js';
+import { renderOrderTrackingAdminListScript } from './renderOrderTrackingAdminListScript.js';
 
 export function renderOrderTrackingAdminScript(): string {
   return `
@@ -42,32 +43,9 @@ export function renderOrderTrackingAdminScript(): string {
     async function markShipmentPrinted(id) { const response = await fetch('/api/v1/admin/shipping/mipaquete/' + encodeURIComponent(id) + '/printed', { method: 'POST', headers: adminHeaders(true) }); if (!response.ok) { alert('No se pudo registrar la impresión'); return; } await loadShipmentLabels(labelPage); }
     async function printUnprintedGuideBatch() { const unprinted = labelItems.filter((item) => !item.printedAt && item.guideUrl); if (!unprinted.length) { alert('No hay guías pendientes de impresión en esta página.'); return; } unprinted.forEach((item) => window.open(item.guideUrl, '_blank', 'noopener')); if (confirm('¿Confirmas que imprimiste las ' + unprinted.length + ' guías abiertas?')) { for (const item of unprinted) await markShipmentPrinted(item.id); }     }
     const trackingStatusLabels = {placed:'Recibido',confirmed:'Confirmado',prepared:'Preparado',shipped:'Enviado',delivered:'Entregado',cancelled:'Cancelado'};
+    const trackingStatusBadgeClasses = {placed:'info',confirmed:'info',prepared:'warning',shipped:'info',delivered:'success',cancelled:'danger'};
     ${renderOrderTrackingAdminShipmentScript()}
-    async function loadAdminOrderTracking(page = trackingAdminPage) {
-      trackingAdminPage = page;
-      const body = document.getElementById('order-tracking-admin-body');
-      if (!body) return;
-      body.innerHTML = '<tr><td colspan="5" class="shipping-empty">Cargando pedidos…</td></tr>';
-      const params = new URLSearchParams({ page: String(page), pageSize: '25', q: document.getElementById('tracking-admin-query').value.trim(), status: document.getElementById('tracking-admin-status').value });
-      try {
-        const response = await fetch('/api/v1/admin/orders/tracking?' + params);
-        const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.error || 'No se pudo cargar el seguimiento');
-        trackingAdminItems = data.items || []; trackingAdminTotal = data.total || 0;
-        renderAdminOrderTracking();
-      } catch (error) { body.innerHTML = '<tr><td colspan="5" class="shipping-empty">' + escapeHtml(error.message || 'Error al cargar pedidos') + '</td></tr>'; }
-    }
-    function renderAdminOrderTracking() {
-      const body = document.getElementById('order-tracking-admin-body');
-      body.innerHTML = trackingAdminItems.length ? trackingAdminItems.map((item) => '<tr><td><strong>#' + escapeHtml(item.orderId) + '</strong><small>' + escapeHtml(item.customerName) + '</small><small>' + escapeHtml(item.customerEmail) + '</small></td><td><span class="shipping-badge neutral">' + escapeHtml(trackingStatusLabels[item.status] || item.status) + '</span></td><td>' + escapeHtml(item.shippingCarrier || '—') + '<small>' + escapeHtml(item.shippingTrackingNumber || 'Sin guía') + '</small></td><td>' + escapeHtml(item.estimatedDeliveryDate || (item.minEstimatedDays != null ? item.minEstimatedDays + '–' + item.maxEstimatedDays + ' días hábiles' : 'No definida')) + '</td><td><div class="shipping-row-actions"><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-order-id="' + encodeURIComponent(item.orderId) + '">Gestionar</button></div></td></tr>').join('') : '<tr><td colspan="5" class="shipping-empty">No hay pedidos que coincidan con la búsqueda.</td></tr>';
-      body.querySelectorAll('[data-order-id]').forEach((button) => button.addEventListener('click', () => openOrderTrackingEditor(button.dataset.orderId)));
-      const pager = document.getElementById('order-tracking-admin-pagination');
-      const totalPages = Math.max(1, Math.ceil(trackingAdminTotal / 25));
-      const from = trackingAdminTotal ? (trackingAdminPage - 1) * 25 + 1 : 0;
-      pager.querySelector('span').textContent = from + '–' + Math.min(trackingAdminPage * 25, trackingAdminTotal) + ' de ' + trackingAdminTotal + ' · Página ' + trackingAdminPage + ' de ' + totalPages;
-      pager.querySelector('[data-page-direction="previous"]').disabled = trackingAdminPage <= 1;
-      pager.querySelector('[data-page-direction="next"]').disabled = trackingAdminPage >= totalPages;
-    }
+    ${renderOrderTrackingAdminListScript()}
     async function openOrderTrackingEditor(encodedId) {
       const orderId = decodeURIComponent(encodedId);
       const response = await fetch('/api/v1/admin/orders/tracking/' + encodeURIComponent(orderId));
