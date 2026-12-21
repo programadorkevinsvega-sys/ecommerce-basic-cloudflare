@@ -12,33 +12,45 @@ export function renderOrderTrackingAdminScript(): string {
     let localLabelPage = 1; let localLabelItems = []; let localLabelTotal = 0;
     async function loadLocalDeliveryLabels(page = localLabelPage) {
       localLabelPage = page; const body = document.getElementById('local-label-body'); if (!body) return;
-      try { const params = new URLSearchParams({ page: String(page), pageSize: '25', unprinted: 'true' });
+      const count = document.getElementById('local-label-count');
+      try {
+        const params = new URLSearchParams({ page: String(page), pageSize: '25', unprinted: 'true' });
         const response = await fetch('/api/v1/admin/shipping/local/labels?' + params); const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'No se pudieron cargar las etiquetas locales');
         localLabelItems = data.items || []; localLabelTotal = data.total || 0;
-        body.innerHTML = localLabelItems.length ? localLabelItems.map((item) => '<tr><td>#' + escapeHtml(item.orderId) + '</td><td>' + escapeHtml(item.customerName) + '<small>' + escapeHtml(item.customerPhone) + '</small></td><td>' + escapeHtml(item.municipality) + '<small>' + escapeHtml(item.addressLine) + '</small></td><td><div class="shipping-row-actions"><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-local-print="' + escapeHtml(item.orderId) + '">Imprimir etiqueta</button><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-local-mark="' + escapeHtml(item.orderId) + '">Marcar impresa</button></div></td></tr>').join('') : '<tr><td colspan="4" class="shipping-empty">No hay etiquetas locales pendientes de impresión.</td></tr>';
+        if (count) count.textContent = localLabelTotal + (localLabelTotal === 1 ? ' etiqueta pendiente' : ' etiquetas pendientes');
+        body.innerHTML = localLabelItems.length ? localLabelItems.map((item) => '<tr><td data-label="Pedido"><div class="orders-id-cell"><strong>#' + escapeHtml(item.orderId) + '</strong></div></td><td data-label="Destinatario"><div class="orders-client-cell"><strong>' + escapeHtml(item.customerName) + '</strong><small>' + escapeHtml(item.customerPhone) + '</small></div></td><td data-label="Destino"><div class="orders-client-cell"><strong>' + escapeHtml(item.municipality) + '</strong><small>' + escapeHtml(item.addressLine) + '</small></div></td><td data-label="Acciones"><div class="shipping-row-actions"><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-local-print="' + escapeHtml(item.orderId) + '">Imprimir etiqueta</button><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-local-mark="' + escapeHtml(item.orderId) + '">Marcar impresa</button></div></td></tr>').join('') : '<tr><td colspan="4" class="shipping-labels-state-cell"><div class="orders-empty shipping-labels-empty" role="status">No hay etiquetas locales pendientes de impresión.</div></td></tr>';
         body.querySelectorAll('[data-local-print]').forEach((button) => button.addEventListener('click', () => { window.open('/api/v1/admin/shipping/local/labels/' + encodeURIComponent(button.dataset.localPrint) + '/print', '_blank', 'noopener'); }));
         body.querySelectorAll('[data-local-mark]').forEach((button) => button.addEventListener('click', () => markLocalLabelPrinted(button.dataset.localMark)));
         const pager = document.getElementById('local-label-pagination'); const pages = Math.max(1, Math.ceil(localLabelTotal / 25));
         pager.querySelector('span').textContent = (localLabelTotal ? (page - 1) * 25 + 1 : 0) + '–' + Math.min(page * 25, localLabelTotal) + ' de ' + localLabelTotal + ' · Página ' + page + ' de ' + pages;
         pager.querySelector('[data-page-direction="previous"]').disabled = page <= 1; pager.querySelector('[data-page-direction="next"]').disabled = page >= pages;
-      } catch (error) { body.innerHTML = '<tr><td colspan="4" class="shipping-empty">' + escapeHtml(error.message || 'Error al cargar etiquetas') + '</td></tr>'; }
+      } catch (error) {
+        if (count) count.textContent = 'No se pudieron cargar las etiquetas';
+        body.innerHTML = '<tr><td colspan="4" class="shipping-labels-state-cell"><div class="orders-empty error shipping-labels-empty" role="alert">' + escapeHtml(error.message || 'Error al cargar etiquetas') + '</div></td></tr>';
+      }
     }
     async function markLocalLabelPrinted(orderId) { const response = await fetch('/api/v1/admin/shipping/local/labels/' + encodeURIComponent(orderId) + '/printed', { method: 'POST', headers: adminHeaders(true) }); if (!response.ok) { alert('No se pudo registrar la impresión'); return; } await loadLocalDeliveryLabels(localLabelPage); }
     async function printLocalLabelBatch() { const pending = localLabelItems; if (!pending.length) { alert('No hay etiquetas locales pendientes en esta página.'); return; } pending.forEach((item) => window.open('/api/v1/admin/shipping/local/labels/' + encodeURIComponent(item.orderId) + '/print', '_blank', 'noopener')); if (confirm('¿Confirmas que imprimiste las ' + pending.length + ' etiquetas abiertas?')) for (const item of pending) await markLocalLabelPrinted(item.orderId); }
     async function loadShipmentLabels(page = labelPage) {
       labelPage = page; const body = document.getElementById('shipment-label-body'); if (!body) return;
-      const params = new URLSearchParams({ page: String(page), pageSize: '25', unprinted: 'true' });
-      try { const response = await fetch('/api/v1/admin/shipping/mipaquete/labels?' + params);
+      const count = document.getElementById('shipment-label-count');
+      try {
+        const params = new URLSearchParams({ page: String(page), pageSize: '25', unprinted: 'true' });
+        const response = await fetch('/api/v1/admin/shipping/mipaquete/labels?' + params);
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'No se pudieron cargar las guías');
         labelItems = data.items || []; labelTotal = data.total || 0;
-        body.innerHTML = labelItems.length ? labelItems.map((item) => '<tr><td>#' + escapeHtml(item.orderId) + '</td><td>' + escapeHtml(item.carrierName || 'MiPaquete') + '</td><td>' + escapeHtml(item.guideNumber || item.mipaqueteCode || '—') + '</td><td><div class="shipping-row-actions"><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-print-id="' + escapeHtml(item.id) + '">Abrir guía</button><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-mark-id="' + escapeHtml(item.id) + '">Marcar impresa</button></div></td></tr>').join('') : '<tr><td colspan="4" class="shipping-empty">No hay guías pendientes de impresión.</td></tr>';
+        if (count) count.textContent = labelTotal + (labelTotal === 1 ? ' guía pendiente' : ' guías pendientes');
+        body.innerHTML = labelItems.length ? labelItems.map((item) => '<tr><td data-label="Pedido"><div class="orders-id-cell"><strong>#' + escapeHtml(item.orderId) + '</strong></div></td><td data-label="Transportadora"><div class="orders-client-cell"><strong>' + escapeHtml(item.carrierName || 'MiPaquete') + '</strong></div></td><td data-label="Guía"><div class="orders-id-cell"><strong>' + escapeHtml(item.guideNumber || item.mipaqueteCode || '—') + '</strong></div></td><td data-label="Acciones"><div class="shipping-row-actions"><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-print-id="' + escapeHtml(item.id) + '">Abrir guía</button><button class="orders-button orders-button--secondary orders-button--compact" type="button" data-mark-id="' + escapeHtml(item.id) + '">Marcar impresa</button></div></td></tr>').join('') : '<tr><td colspan="4" class="shipping-labels-state-cell"><div class="orders-empty shipping-labels-empty" role="status">No hay guías pendientes de impresión.</div></td></tr>';
         body.querySelectorAll('[data-print-id]').forEach((button) => button.addEventListener('click', () => { const item = labelItems.find((entry) => entry.id === button.dataset.printId); if (item) window.open(item.guideUrl, '_blank', 'noopener'); }));
         body.querySelectorAll('[data-mark-id]').forEach((button) => button.addEventListener('click', () => markShipmentPrinted(button.dataset.markId)));
         const pager = document.getElementById('shipment-label-pagination'); const pages = Math.max(1, Math.ceil(labelTotal / 25));
         pager.querySelector('span').textContent = (labelTotal ? (page - 1) * 25 + 1 : 0) + '–' + Math.min(page * 25, labelTotal) + ' de ' + labelTotal + ' · Página ' + page + ' de ' + pages;
         pager.querySelector('[data-page-direction="previous"]').disabled = page <= 1; pager.querySelector('[data-page-direction="next"]').disabled = page >= pages;
-      } catch (error) { body.innerHTML = '<tr><td colspan="5" class="shipping-empty">' + escapeHtml(error.message || 'Error al cargar guías') + '</td></tr>'; }
+      } catch (error) {
+        if (count) count.textContent = 'No se pudieron cargar las guías';
+        body.innerHTML = '<tr><td colspan="4" class="shipping-labels-state-cell"><div class="orders-empty error shipping-labels-empty" role="alert">' + escapeHtml(error.message || 'Error al cargar guías') + '</div></td></tr>';
+      }
     }
     async function markShipmentPrinted(id) { const response = await fetch('/api/v1/admin/shipping/mipaquete/' + encodeURIComponent(id) + '/printed', { method: 'POST', headers: adminHeaders(true) }); if (!response.ok) { alert('No se pudo registrar la impresión'); return; } await loadShipmentLabels(labelPage); }
     async function printUnprintedGuideBatch() { const unprinted = labelItems.filter((item) => !item.printedAt && item.guideUrl); if (!unprinted.length) { alert('No hay guías pendientes de impresión en esta página.'); return; } unprinted.forEach((item) => window.open(item.guideUrl, '_blank', 'noopener')); if (confirm('¿Confirmas que imprimiste las ' + unprinted.length + ' guías abiertas?')) { for (const item of unprinted) await markShipmentPrinted(item.id); }     }
