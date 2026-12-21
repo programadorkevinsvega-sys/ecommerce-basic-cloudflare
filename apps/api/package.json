@@ -23,20 +23,20 @@
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.4",
-    "@sentry/cloudflare": "^11.26.0",
+    "@sentry/cloudflare": "^11.28.0",
     "hono": "^4.13.16",
     "pdf-lib": "^1.17.1",
     "qrcode-svg": "^1.1.0",
     "xss": "^1.0.17",
     "zod": "^4.6.7",
-    "lucide-static": "1.93.0"
+    "lucide-static": "1.94.0"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.11.3",
-    "@cloudflare/workers-types": "^5.20261209.1",
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/qrcode-svg": "^1.1.5",
     "typescript": "^5.7.3",
-    "vitest": "^5.1.1",
-    "wrangler": "^4.173.1"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   }
 }
