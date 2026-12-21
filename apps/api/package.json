@@ -24,7 +24,7 @@
   "dependencies": {
     "@hono/zod-openapi": "^1.6.4",
     "@sentry/cloudflare": "^11.26.0",
-    "hono": "^4.13.16",
+    "hono": "^5.0.3",
     "pdf-lib": "^1.17.1",
     "qrcode-svg": "^1.1.0",
     "xss": "^1.0.17",
