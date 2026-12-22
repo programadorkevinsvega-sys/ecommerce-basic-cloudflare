@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AlertCircle, Inbox, Plus, X } from 'lucide-static';
+import { AlertCircle, Inbox, Plus, Search, X } from 'lucide-static';
 import { renderAdminIcon } from '../src/bff/views/admin/renderAdminIcon.js';
 import { renderPaymentsManagementSection } from '../src/bff/views/admin/renderPaymentsManagementSection.js';
 import { renderPaymentsDashboardCss } from '../src/bff/views/admin/renderPaymentsDashboardCss.js';
@@ -29,7 +29,7 @@ describe('admin COD collections presentation', () => {
 
   it('renders only Lucide Static icons in the collection and modal controls', () => {
     const html = renderPaymentsManagementSection();
-    for (const icon of [AlertCircle, Inbox, Plus, X]) {
+    for (const icon of [AlertCircle, Inbox, Plus, Search, X]) {
       expect(html).toContain(renderAdminIcon(icon));
     }
     expect(html).toContain('<svg aria-hidden="true" focusable="false"');
@@ -101,5 +101,42 @@ describe('admin COD collections presentation', () => {
     expect(css).toContain('grid-template-columns:repeat(2,minmax(0,1fr))');
     expect(css).toContain('settlement-correction-dialog');
     expect(css).toContain('var(--vs-admin-focus)');
+  });
+  it('uses the shared Orders card, search, responsive table and states for recent transactions', () => {
+    const html = renderPaymentsManagementSection();
+    const start = html.indexOf('data-payment-panel="transactions"');
+    const end = html.indexOf('id="cod-collection-modal"', start);
+    const panel = html.slice(start, end);
+    expect(panel).toContain('class="orders-card"');
+    expect(panel).toContain('class="orders-card-heading"');
+    expect(panel).toContain('class="orders-filters"');
+    expect(panel).toContain('class="orders-search"');
+    expect(panel).toContain('class="orders-table"');
+    expect(panel).toContain('scope="col"');
+    expect(panel).toContain('id="payments-transactions-result-count"');
+    expect(panel).toContain('id="payments-transactions-empty"');
+    expect(panel).toContain('id="payments-transactions-error"');
+    expect(panel).toContain('id="payments-transactions-table-region"');
+    expect(panel).not.toContain('payments-page-card');
+    expect(panel).not.toContain('payments-table-scroll');
+    expect(panel).not.toContain('class="payments-transactions-table"');
+  });
+
+  it('preserves transaction search and pagination while using accessible status badges and server states', () => {
+    const script = renderPaymentsAdminScript();
+    expect(() => new Function(script)).not.toThrow();
+    expect(script).toContain('function renderAdminPaymentTransactions(meta)');
+    expect(script).toContain('data-label="Referencia transacción"');
+    expect(script).toContain('data-label="Factura"');
+    expect(script).toContain('data-label="Pedido"');
+    expect(script).toContain('data-label="Cliente"');
+    expect(script).toContain('orders-badge orders-badge--');
+    expect(script).toContain("renderPaymentPagination('transactions', meta)");
+    expect(script).toContain("params.set('q', query)");
+    expect(script).toContain("setTimeout(() => loadAdminPayments({ transactions: 1 }), 250)");
+    expect(script).toContain('transactionsRegion.hidden = true');
+    expect(script).toContain('transactionsEmpty.hidden = true');
+    expect(script).toContain('transactionsError.hidden = false');
+    expect(script).not.toContain('payments-status-badge');
   });
 });
