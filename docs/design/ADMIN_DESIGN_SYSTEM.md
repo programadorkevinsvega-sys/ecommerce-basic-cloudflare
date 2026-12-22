@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 3.0 · **Estado:** cascada transversal corregida para preservar los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 3.1 · **Estado:** Pagos y facturas alineado con los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -404,6 +404,16 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 - **Iconografía:** solo Lucide Static 1.93.0 a través de `renderAdminIcon()`; cierre a 18 px y acciones a 16 px. Sin SVG artesanales, emojis ni iconos generados.
 - **Integridad financiera:** conservar rutas `/api/v1/admin/payments/{orderId}/settlement` y `/api/v1/admin/payments/{orderId}/settlement/corrections`, permisos, campos `actualFeeCents`, `reportReference` y `reason`, y la naturaleza append-only de las correcciones. No recalcular importes ni cambiar la lógica de conciliación.
 
+### Transacciones recientes
+
+- **Composición:** usar `.orders-card`, `.orders-card-heading`, `.orders-section-kicker` y `.orders-result-count`, dentro del panel de Pagos. El título contextual es “Transacciones recientes”; no añadir un encabezado administrativo redundante.
+- **Búsqueda:** reutilizar `.orders-filters` y `.orders-search`, con icono Lucide Static `Search` a través de `renderAdminIcon()`. Conservar el identificador `payments-search`, el debounce y la consulta existente al servidor.
+- **Tabla:** utilizar exclusivamente `.orders-table`, encabezados con `scope="col"`, celdas con `data-label` y `.orders-money` para el monto. En móvil cada campo conserva su etiqueta mediante el patrón de tarjetas compartido; no usar `.payments-table`, `.payments-table-scroll` ni `.payments-transactions-table`.
+- **Estados:** separar carga, resultados vacíos y error de consulta con `.orders-loading` y `.orders-empty`. El contador y la paginación usan el total y los metadatos devueltos por el servidor; una falla no puede mostrarse como una búsqueda sin resultados.
+- **Estado del pago:** usar `.orders-badge` y las variantes semánticas `--success`, `--warning`, `--danger` y `--neutral`. El texto de cada estado permanece visible; no usar `.payments-status-badge` ni depender solo del color.
+- **Iconografía:** exclusivamente Lucide Static 1.93.0 mediante `renderAdminIcon()`; icono de búsqueda de 16 px según el sistema compartido. Sin SVG artesanales, emojis ni iconos generados.
+- **Integridad funcional:** conservar `payments-search`, `payments-table-body`, `payments-pagination-transactions`, la consulta `/api/v1/admin/payments`, el parámetro `q`, la paginación, los datos de transacción, pedido y factura, y la traducción de estados. El cambio es de presentación; no modifica endpoints, filtros, permisos, contratos ni datos financieros.
+
 ## Registro de cambios
 
 | Versión | Cambio |
@@ -429,3 +439,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 2.8 | Migra Imprimir guías al sistema visual de Pedidos: dos listas independientes con tablas adaptables, estados y paginación compartidos, botones de impresión alineados |
 | 2.9 | Migra Recaudos contra entrega al sistema visual de Pedidos: tabla adaptable, estados de carga/vacío/error, paginación, botones y formulario con tokens compartidos |
 | 3.0 | Migra Conciliar liquidaciones de Wompi al sistema visual de Pedidos: tabla adaptable, diferencias, correcciones, estados y formularios compartidos |
+| 3.1 | Migra Transacciones recientes al sistema visual de Pedidos: búsqueda, tabla móvil, badges semánticos, estados y paginación compartidos |
