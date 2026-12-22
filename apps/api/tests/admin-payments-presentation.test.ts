@@ -58,4 +58,48 @@ describe('admin COD collections presentation', () => {
     expect(css).toContain('.payments-modal-form footer .orders-button');
     expect(css).toContain('@media(max-width:560px)');
   });
+
+  it('uses the shared Orders card, table and states for Wompi settlements', () => {
+    const html = renderPaymentsManagementSection();
+    const start = html.indexOf('data-payment-panel="conciliation"');
+    const end = html.indexOf('data-payment-panel="transactions"', start);
+    const panel = html.slice(start, end);
+    expect(panel).toContain('class="orders-card"');
+    expect(panel).toContain('class="orders-card-heading"');
+    expect(panel).toContain('class="orders-table"');
+    expect(panel).toContain('scope="col"');
+    expect(panel).toContain('id="settlement-result-count"');
+    expect(panel).toContain('id="settlement-empty"');
+    expect(panel).toContain('id="settlement-error"');
+    expect(panel).toContain('id="settlement-table-region"');
+    expect(panel).not.toContain('payments-table');
+    expect(panel).not.toContain('btn-primary');
+    expect(panel).not.toContain('payments-row-action');
+  });
+
+  it('keeps Wompi settlement operations and row actions while rendering the responsive list', () => {
+    const script = renderPaymentsAdminScript();
+    expect(() => new Function(script)).not.toThrow();
+    expect(script).toContain('function renderPaymentSettlementsList(meta)');
+    expect(script).toContain('data-label=\\'Pedido\\'');
+    expect(script).toContain('data-payment-action=\\'view-settlement\\'');
+    expect(script).toContain('data-payment-action=\\'correct-settlement\\'');
+    expect(script).toContain('/settlement');
+    expect(script).toContain('/settlement/corrections');
+    expect(script).toContain('settlementsRegion.hidden = true');
+    expect(script).toContain('settlementsError.hidden = false');
+  });
+
+  it('styles the create and correction dialogs with shared controls and aligned actions', () => {
+    const html = renderPaymentsManagementSection();
+    const css = renderPaymentsDashboardCss();
+    expect(html).toContain('class="payments-modal-dialog settlement-dialog"');
+    expect(html).toContain('class="payments-modal-dialog settlement-correction-dialog"');
+    expect(html).toContain('class="orders-button orders-button--primary">Guardar conciliación</button>');
+    expect(html).toContain('class="orders-button orders-button--primary">Guardar corrección</button>');
+    expect(css).toContain('.settlements-row-actions');
+    expect(css).toContain('grid-template-columns:repeat(2,minmax(0,1fr))');
+    expect(css).toContain('settlement-correction-dialog');
+    expect(css).toContain('var(--vs-admin-focus)');
+  });
 });
