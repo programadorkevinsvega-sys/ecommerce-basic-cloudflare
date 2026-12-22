@@ -119,7 +119,7 @@ describe('admin COD collections presentation', () => {
     expect(panel).toContain('id="payments-transactions-table-region"');
     expect(panel).not.toContain('payments-page-card');
     expect(panel).not.toContain('payments-table-scroll');
-    expect(panel).not.toContain('payments-transactions-table');
+    expect(panel).not.toContain('class="payments-transactions-table"');
   });
 
   it('preserves transaction search and pagination while using accessible status badges and server states', () => {
