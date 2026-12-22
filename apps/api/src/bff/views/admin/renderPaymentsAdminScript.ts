@@ -2,6 +2,7 @@ import { renderPaymentRecordDetailsScript } from './renderPaymentRecordDetailsSc
 import { renderCodCollectionAdminScript } from './renderCodCollectionAdminScript.js';
 import { renderPaymentPaginationScript } from './renderPaymentsPaginationScript.js';
 import { renderPaymentSettlementsListScript } from './renderPaymentSettlementsListScript.js';
+import { renderPaymentTransactionsListScript } from './renderPaymentTransactionsListScript.js';
 
 export function renderPaymentsAdminScript(): string {
   return `
@@ -34,7 +35,7 @@ export function renderPaymentsAdminScript(): string {
         _adminPaymentOrders = new Map(data.details.map(item => [item.orderId, item.order || {}]));
         _adminPaymentInvoices = new Map();
         data.details.forEach(item => { if (item.invoice) _adminPaymentInvoices.set(item.orderId, item.invoice); });
-        renderAdminPaymentTransactions();
+        renderAdminPaymentTransactions(data.transactions);
         const collectionsBody = document.getElementById('cod-collections-table-body');
         const collectionsRegion = document.getElementById('cod-collections-table-region');
         const collectionsEmpty = document.getElementById('cod-collections-empty');
@@ -54,18 +55,7 @@ export function renderPaymentsAdminScript(): string {
     }
     ${renderPaymentPaginationScript()}
     ${renderPaymentSettlementsListScript()}
-    function renderAdminPaymentTransactions() {
-      const tbody = document.getElementById('payments-table-body');
-      if (!tbody) return;
-      const rows = _adminPaymentTransactions;
-      tbody.innerHTML = rows.map(transaction => {
-        const order = _adminPaymentOrders.get(transaction.orderId) || {};
-        const invoice = _adminPaymentInvoices.get(transaction.orderId) || {};
-        const amount = Math.round(Number(transaction.amountInCents || 0) / 100);
-        return \`<tr><td><code>\${escapeHtml(transaction.reference || '—')}</code></td><td><strong class="invoice-number">\${escapeHtml(invoice.invoiceNumber || '—')}</strong></td><td><code>\${escapeHtml(transaction.orderId || '—')}</code></td><td><div class="invoice-client"><strong>\${escapeHtml(order.customerName || invoice.customerName || '—')}</strong><small>\${escapeHtml(order.customerEmail || invoice.customerEmail || '')}</small></div></td><td>\${escapeHtml(transaction.paymentMethod || '—')}</td><td class="payments-amount">$\${amount.toLocaleString('es-CO')}</td><td><span class="payments-status-badge \${paymentStatusClass(transaction.status)}">\${escapeHtml(paymentStatusLabel(transaction.status))}</span></td><td>\${escapeHtml(new Date(transaction.createdAt).toLocaleString('es-CO'))}</td></tr>\`;
-      }).join('') || '<tr><td colspan="8">No hay transacciones que coincidan con la búsqueda.</td></tr>';
-      renderPaymentPagination('transactions', _paymentMeta.transactions);
-    }
+    ${renderPaymentTransactionsListScript()}
     function normalizePaymentSearch(value) {
       return String(value).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().trim();
     }
@@ -74,7 +64,7 @@ export function renderPaymentsAdminScript(): string {
     function paymentStatusClass(status) {
       const normalized = String(status || '').toLowerCase();
       if (normalized === 'approved' || normalized === 'collected') return 'success';
-      if (normalized === 'pending') return 'pending';
+      if (normalized === 'pending') return 'warning';
       if (['declined', 'failed', 'error', 'voided', 'refunded'].includes(normalized)) return 'danger';
       return 'neutral';
     }
