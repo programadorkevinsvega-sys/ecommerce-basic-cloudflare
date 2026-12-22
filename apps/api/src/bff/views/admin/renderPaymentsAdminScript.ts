@@ -1,5 +1,6 @@
 import { renderPaymentRecordDetailsScript } from './renderPaymentRecordDetailsScript.js';
 import { renderCodCollectionAdminScript } from './renderCodCollectionAdminScript.js';
+import { renderPaymentPaginationScript } from './renderPaymentsPaginationScript.js';
 
 export function renderPaymentsAdminScript(): string {
   return `
@@ -34,26 +35,33 @@ export function renderPaymentsAdminScript(): string {
         data.details.forEach(item => { if (item.invoice) _adminPaymentInvoices.set(item.orderId, item.invoice); });
         renderAdminPaymentTransactions();
         const collectionsBody = document.getElementById('cod-collections-table-body');
-        if (collectionsBody) collectionsBody.innerHTML = _adminPaymentCollections.map(row => \`<tr><td><code>\${escapeHtml(row.orderId)}</code></td><td>\${escapeHtml(row.receiptNumber || '—')}</td><td class="payments-amount">$\${(Number(row.amountInCents)/100).toLocaleString('es-CO')}</td><td>\${escapeHtml(new Date(row.collectedAt || row.createdAt).toLocaleString('es-CO'))}</td><td>\${escapeHtml(row.collectedBy || '—')}</td><td><button class="payments-row-action" type="button" data-payment-action="view-collection" data-collection-id="\${escapeHtml(row.id)}">Ver</button></td></tr>\`).join('') || '<tr><td colspan="6">No hay recaudos registrados.</td></tr>';
+        const collectionsRegion = document.getElementById('cod-collections-table-region');
+        const collectionsEmpty = document.getElementById('cod-collections-empty');
+        const collectionsError = document.getElementById('cod-collections-error');
+        const collectionsCount = document.getElementById('cod-collections-result-count');
+        const hasCollections = _adminPaymentCollections.length > 0;
+        if (collectionsBody) collectionsBody.innerHTML = _adminPaymentCollections.map(row => \`<tr><td data-label='Pedido'><span class='orders-id-cell'><code>\${escapeHtml(row.orderId)}</code></span></td><td data-label='Recibo / guía'>\${escapeHtml(row.receiptNumber || '—')}</td><td data-label='Monto recibido' class='orders-align-right'><span class='orders-money'>$\${(Number(row.amountInCents)/100).toLocaleString('es-CO')}</span></td><td data-label='Fecha'>\${escapeHtml(new Date(row.collectedAt || row.createdAt).toLocaleString('es-CO'))}</td><td data-label='Registrado por'>\${escapeHtml(row.collectedBy || '—')}</td><td data-label='Acciones'><div class='payments-row-actions'><button class='orders-button orders-button--secondary orders-button--compact' type='button' data-payment-action='view-collection' data-collection-id='\${escapeHtml(row.id)}'>Ver</button></div></td></tr>\`).join('');
+        if (collectionsCount) collectionsCount.textContent = Number(data.collections.total || 0).toLocaleString('es-CO') + ' recaudos';
+        if (collectionsRegion) collectionsRegion.hidden = !hasCollections;
+        if (collectionsEmpty) collectionsEmpty.hidden = hasCollections;
+        if (collectionsError) collectionsError.hidden = true;
         renderPaymentPagination('collections', data.collections);
         const settlementBody = document.getElementById('settlement-table-body');
         if (settlementBody) settlementBody.innerHTML = _adminPaymentSettlements.map(row => \`<tr><td><code>\${escapeHtml(row.orderId)}</code>\${row.corrected ? '<small class="payments-corrected-label">Corregida</small>' : ''}</td><td>$\${(Number(row.estimatedFeeCents)/100).toLocaleString('es-CO')}</td><td>$\${(Number(row.actualFeeCents)/100).toLocaleString('es-CO')}</td><td>$\${(Number(row.varianceCents)/100).toLocaleString('es-CO')}</td><td>\${escapeHtml(row.reportReference || '—')}</td><td><div class="payments-row-actions"><button class="payments-row-action" type="button" data-payment-action="view-settlement" data-settlement-order="\${escapeHtml(row.orderId)}">Ver</button><button class="payments-row-action" type="button" data-payment-action="correct-settlement" data-settlement-order="\${escapeHtml(row.orderId)}">Corregir</button></div></td></tr>\`).join('') || '<tr><td colspan="6">Aún no hay conciliaciones registradas.</td></tr>';
         renderPaymentPagination('settlements', data.settlementCosts);
       } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="8" style="padding:1.5rem; text-align:center; color:#dc2626;">Error al cargar pagos</td></tr>';
+        const collectionsRegion = document.getElementById('cod-collections-table-region');
+        const collectionsEmpty = document.getElementById('cod-collections-empty');
+        const collectionsError = document.getElementById('cod-collections-error');
+        const collectionsCount = document.getElementById('cod-collections-result-count');
+        if (collectionsRegion) collectionsRegion.hidden = true;
+        if (collectionsEmpty) collectionsEmpty.hidden = true;
+        if (collectionsError) collectionsError.hidden = false;
+        if (collectionsCount) collectionsCount.textContent = 'No disponible';
+        tbody.innerHTML = '<tr><td colspan="8" class="orders-loading">No se pudieron cargar los pagos.</td></tr>';
       }
     }
-    function renderPaymentPagination(key, meta) {
-      const nav = document.getElementById('payments-pagination-' + key);
-      if (!nav) return;
-      const from = meta.total ? (meta.page - 1) * meta.pageSize + 1 : 0;
-      const to = Math.min(meta.page * meta.pageSize, meta.total);
-      nav.innerHTML = '<button type="button" data-page="previous">Anterior</button><span aria-live="polite">' + from + '–' + to + ' de ' + meta.total + ' · Página ' + meta.page + '</span><button type="button" data-page="next">Siguiente</button>';
-      nav.querySelector('[data-page="previous"]').disabled = meta.page <= 1;
-      nav.querySelector('[data-page="next"]').disabled = !meta.hasMore;
-      nav.querySelector('[data-page="previous"]').addEventListener('click', () => loadAdminPayments({ [key]: meta.page - 1 }));
-      nav.querySelector('[data-page="next"]').addEventListener('click', () => loadAdminPayments({ [key]: meta.page + 1 }));
-    }
+    ${renderPaymentPaginationScript()}
     function renderAdminPaymentTransactions() {
       const tbody = document.getElementById('payments-table-body');
       if (!tbody) return;
