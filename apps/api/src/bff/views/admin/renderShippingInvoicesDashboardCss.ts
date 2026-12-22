@@ -57,11 +57,12 @@ export function renderShippingInvoicesDashboardCss(): string {
     .admin-legacy-pane.invoices-mode .invoice-search-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
     .admin-legacy-pane.invoices-mode .invoice-search-help,.admin-legacy-pane.invoices-mode .invoice-search-status { flex:1 1 100%; }
     .admin-legacy-pane.invoices-mode .orders-search { flex:1 1 300px; }
+    .admin-legacy-pane.invoices-mode .invoice-actions > .invoice-electronic-status { grid-column:1/-1; }
     .admin-legacy-pane.invoices-mode .invoice-actions .orders-button { box-sizing:border-box; width:100%; min-width:0; min-height:34px; padding:0 8px; font-size:11px; white-space:nowrap; }
     .admin-legacy-pane.invoices-mode .invoice-modal-dialog { border-color:var(--vs-admin-border); border-radius:12px; }
     .admin-legacy-pane.invoices-mode .invoice-modal-field input,.admin-legacy-pane.invoices-mode .invoice-modal-field select { box-sizing:border-box; width:100%; min-height:40px; border:1px solid var(--vs-admin-border-strong); border-radius:6px; background:var(--vs-admin-surface); color:var(--vs-admin-ink); font:inherit; font-size:12px; }
     .admin-legacy-pane.invoices-mode .invoice-modal-field :focus-visible { outline:3px solid var(--vs-admin-focus); outline-offset:2px; }
-    .admin-legacy-pane.invoices-mode .invoice-modal-close { width:40px; min-width:40px; padding:0; }
+    .admin-legacy-pane.invoices-mode .invoice-modal-close { width:40px; min-width:40px; min-height:40px; padding:0; }
     .admin-legacy-pane.invoices-mode .invoice-modal-close svg { width:18px; height:18px; }
     .admin-legacy-pane.invoices-mode .orders-empty--error { color:var(--vs-admin-danger); }
     @media(max-width:760px) {
