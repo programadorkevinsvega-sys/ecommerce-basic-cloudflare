@@ -1,4 +1,4 @@
-import { AlertCircle, Inbox, Plus, X } from 'lucide-static';
+import { AlertCircle, Inbox, Plus, Search, X } from 'lucide-static';
 import { renderAdminIcon } from './renderAdminIcon.js';
 export function renderPaymentsManagementSection(): string {
   return `
@@ -87,15 +87,53 @@ export function renderPaymentsManagementSection(): string {
         </div>
       </section>
       <section class="payments-page-panel" data-payment-panel="transactions" aria-labelledby="payments-page-transactions" hidden>
-        <div class="card payments-page-card">
-          <h2 id="payments-page-transactions">Transacciones recientes</h2>
-          <p>Movimientos de Wompi y pagos contra entrega.</p>
-          <label class="payments-search-label" for="payments-search">Buscar por referencia, pedido o estado</label><input id="payments-search" class="payments-search-input" type="search" placeholder="Referencia Wompi o número de pedido" />
-          <div class="payments-table-scroll"><table class="payments-table payments-transactions-table"><thead><tr><th>Referencia transacción</th><th>Factura</th><th>ID pedido</th><th>Cliente</th><th>Método</th><th>Monto</th><th>Estado</th><th>Fecha</th></tr></thead>
-            <tbody id="payments-table-body"><tr><td colspan="8">Cargando transacciones…</td></tr></tbody></table></div><nav id="payments-pagination-transactions" class="admin-pagination" aria-label="Paginación de transacciones"></nav>
+        <div id="payment-transactions-section" class="orders-card">
+          <header class="orders-card-heading">
+            <div>
+              <p class="orders-section-kicker">MOVIMIENTOS DE PAGO</p>
+              <h2 id="payments-page-transactions">Transacciones recientes</h2>
+              <p>Consulta los movimientos de Wompi y los pagos contra entrega.</p>
+            </div>
+            <div class="orders-heading-actions">
+              <span id="payments-transactions-result-count" class="orders-result-count" aria-live="polite">Cargando transacciones…</span>
+            </div>
+          </header>
+          <div class="orders-filters" aria-label="Filtros de transacciones">
+            <label class="orders-search" for="payments-search">
+              <span class="sr-only">Buscar por referencia, pedido o estado</span>
+              ${renderAdminIcon(Search)}
+              <input id="payments-search" type="search" placeholder="Referencia Wompi o número de pedido" autocomplete="off" />
+            </label>
+          </div>
+          <div id="payments-transactions-empty" class="orders-empty" role="status" aria-live="polite" hidden>
+            <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(Inbox)}</span>
+            <h3>No encontramos transacciones</h3>
+            <p>No hay movimientos que coincidan con la búsqueda. Ajusta el criterio e inténtalo de nuevo.</p>
+          </div>
+          <div id="payments-transactions-error" class="orders-empty" role="alert" aria-live="assertive" hidden>
+            <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(AlertCircle)}</span>
+            <h3>No se pudieron cargar las transacciones</h3>
+            <p>Verifica la conexión e inténtalo de nuevo.</p>
+          </div>
+          <div id="payments-transactions-table-region" class="orders-table-region" role="region" aria-label="Transacciones recientes" tabindex="0">
+            <table class="orders-table">
+              <thead><tr>
+                <th scope="col">Referencia de transacción</th>
+                <th scope="col">Factura</th>
+                <th scope="col">Pedido</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Método</th>
+                <th scope="col" class="orders-align-right">Monto</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha</th>
+              </tr></thead>
+              <tbody id="payments-table-body"><tr><td colspan="8" class="orders-loading">Cargando transacciones…</td></tr></tbody>
+            </table>
+          </div>
+          <nav id="payments-pagination-transactions" class="admin-pagination" aria-label="Paginación de transacciones"></nav>
         </div>
       </section>
-      <div id="cod-collection-modal" class="payments-modal" hidden>
+            <div id="cod-collection-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-cod" aria-label="Cerrar formulario de recaudo"></button>
         <section class="payments-modal-dialog cod-collection-dialog" role="dialog" aria-modal="true" aria-labelledby="cod-modal-title" tabindex="-1">
           <header><div><h2 id="cod-modal-title">Crear nuevo recaudo</h2><p>Elige un pedido local marcado como entregado y registra el efectivo recibido.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-cod" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
