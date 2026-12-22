@@ -43,8 +43,17 @@ export function renderInvoicingAdminScript(): string {
       const electronic = view === 'electronic';
       const status = electronic ? document.getElementById('invoices-electronic-status')?.value || '' : '';
       const nav = document.getElementById('invoices-pagination');
-      tbody.innerHTML = '<tr><td colspan="7" class="invoices-empty">Cargando facturas…</td></tr>';
-      if (nav) nav.innerHTML = '';
+      const loading = document.getElementById('invoices-loading');
+      const region = document.getElementById('invoices-table-region');
+      const empty = document.getElementById('invoices-empty');
+      const errorState = document.getElementById('invoices-error');
+      const errorMessage = document.getElementById('invoices-error-message');
+      const count = document.getElementById('invoices-result-count');
+      if (loading) loading.hidden = false;
+      if (region) region.hidden = true;
+      if (empty) empty.hidden = true;
+      if (errorState) errorState.hidden = true;
+      if (nav) { nav.innerHTML = ''; nav.hidden = true; }
       setInvoiceSearchStatus('Buscando facturas…');
       try {
         const params = new URLSearchParams({ page: String(page), pageSize: '25' });
@@ -59,17 +68,29 @@ export function renderInvoicingAdminScript(): string {
         _adminInvoices = data.invoices;
         _invoicePage = data.page;
         _invoiceMeta = data;
-        const emptyMessage = electronic
-          ? 'No hay facturas para transmisión electrónica que coincidan con la búsqueda y el estado seleccionado.'
-          : 'No hay facturas comerciales que coincidan con la búsqueda.';
-        tbody.innerHTML = _adminInvoices.map(renderInvoiceRow).join('') || '<tr><td colspan="7" class="invoices-empty">' + emptyMessage + '</td></tr>';
+        const hasRows = _adminInvoices.length > 0;
+        tbody.innerHTML = _adminInvoices.map(renderInvoiceRow).join('');
+        if (loading) loading.hidden = true;
+        if (region) region.hidden = !hasRows;
+        if (empty) {
+          empty.hidden = hasRows;
+          empty.innerHTML = hasRows ? '' : '<h3>No hay facturas coincidentes</h3><p>' + (electronic
+            ? 'No hay facturas para transmisión electrónica que coincidan con la búsqueda y el estado seleccionado.'
+            : 'No hay facturas comerciales que coincidan con la búsqueda.') + '</p>';
+        }
+        if (errorState) errorState.hidden = true;
+        if (count) count.textContent = Number(_invoiceMeta.total || 0).toLocaleString('es-CO') + (Number(_invoiceMeta.total || 0) === 1 ? ' factura' : ' facturas');
         setInvoiceSearchStatus(_invoiceMeta.total
           ? 'Se encontraron ' + _invoiceMeta.total + ' facturas. Mostrando la página ' + _invoicePage + '.'
           : 'No se encontraron facturas con esos criterios.');
         renderInvoicesPagination();
       } catch (error) {
         if (requestId !== _invoiceRequestId) return;
-        tbody.innerHTML = '<tr><td colspan="7" class="invoices-empty error">' + escapeHtml(error.message || 'Error al cargar facturas.') + '</td></tr>';
+        if (loading) loading.hidden = true;
+        if (region) region.hidden = true;
+        if (empty) empty.hidden = true;
+        if (errorState) errorState.hidden = false;
+        if (errorMessage) errorMessage.textContent = error.message || 'Error al cargar facturas.';
         setInvoiceSearchStatus('No se pudo completar la consulta.');
       }
     }
@@ -97,7 +118,8 @@ export function renderInvoicingAdminScript(): string {
       const total = Number(_invoiceMeta.total || 0);
       const start = total ? (_invoicePage - 1) * pageSize + 1 : 0;
       const end = Math.min(_invoicePage * pageSize, total);
-      nav.innerHTML = '<button type="button" data-invoice-page="previous">Anterior</button><span aria-live="polite">' + start + '–' + end + ' de ' + total + ' · Página ' + _invoicePage + '</span><button type="button" data-invoice-page="next">Siguiente</button>';
+      nav.hidden = !(total > pageSize || _invoicePage > 1);
+      nav.innerHTML = '<button type="button" class="orders-page-button" data-invoice-page="previous">Anterior</button><span aria-live="polite">' + start + '–' + end + ' de ' + total + ' · Página ' + _invoicePage + '</span><button type="button" class="orders-page-button" data-invoice-page="next">Siguiente</button>';
       nav.querySelector('[data-invoice-page="previous"]').disabled = _invoicePage <= 1;
       nav.querySelector('[data-invoice-page="next"]').disabled = !_invoiceMeta.hasMore;
       nav.querySelector('[data-invoice-page="previous"]').addEventListener('click', () => loadAdminInvoices(_invoicePage - 1));
@@ -107,31 +129,38 @@ export function renderInvoicingAdminScript(): string {
     function renderInvoiceRow(invoice) {
       const electronicAccepted = invoice.status === 'issued' && invoice.electronicStatus === 'accepted' && invoice.electronicNumber;
       const emailDispatch = invoice.electronicErrors?.emailDispatch;
+      const secondaryAction = 'invoice-action orders-button orders-button--secondary orders-button--compact';
+      const primaryAction = 'invoice-action orders-button orders-button--primary orders-button--compact';
+      const dangerAction = 'invoice-action orders-button orders-button--danger orders-button--compact';
       const actions = _invoiceView === 'electronic'
         ? (electronicAccepted
-          ? '<a class="invoice-action primary" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document?view=1" target="_blank" rel="noopener noreferrer">Ver PDF electrónico de Factus</a>' +
-            '<a class="invoice-action" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document">Descargar PDF electrónico de Factus</a>' +
+          ? '<a class="' + primaryAction + '" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document?view=1" target="_blank" rel="noopener noreferrer">Ver PDF</a>' +
+            '<a class="' + secondaryAction + '" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document">Descargar PDF</a>' +
             (invoice.electronicEmailSent
               ? '<small class="invoice-electronic-status">Envío solicitado a Factus</small>'
               : emailDispatch === 'sending'
                 ? '<small class="invoice-electronic-status">Envío de correo en curso.</small>'
-                : '<button class="invoice-action" data-invoice-action="send-electronic-email" data-invoice-id="' + escapeHtml(String(invoice.id)) + '">Enviar factura por correo</button>') +
-            '<button class="invoice-action danger" data-invoice-action="credit-note" data-invoice-id="' + escapeHtml(String(invoice.id)) + '" data-invoice-number="' + escapeHtml(String(invoice.invoiceNumber)) + '" data-total-cents="' + Number(invoice.totalCents) + '">Nota crédito</button>'
+                : '<button class="' + secondaryAction + '" data-invoice-action="send-electronic-email" data-invoice-id="' + escapeHtml(String(invoice.id)) + '">Enviar por correo</button>') +
+            '<button class="' + dangerAction + '" data-invoice-action="credit-note" data-invoice-id="' + escapeHtml(String(invoice.id)) + '" data-invoice-number="' + escapeHtml(String(invoice.invoiceNumber)) + '" data-total-cents="' + Number(invoice.totalCents) + '">Nota crédito</button>'
           : '<span class="invoice-electronic-status">El PDF electrónico de Factus estará disponible cuando la factura sea aceptada.</span>')
-        : '<a class="invoice-action primary" href="/api/v1/invoices/' + encodeURIComponent(invoice.id) + '/document?view=1" target="_blank" rel="noopener noreferrer">Ver PDF comercial</a>' +
-          '<a class="invoice-action" href="/api/v1/invoices/' + encodeURIComponent(invoice.id) + '/document">Descargar PDF comercial</a>';
-      const status = _invoiceView === 'electronic'
-        ? '<span class="invoice-status ' + (invoice.electronicStatus === 'accepted' ? 'issued' : 'other') + '">' + escapeHtml(electronicStatusLabel(invoice.electronicStatus)) + '</span>' +
-          (invoice.electronicNumber ? '<small class="invoice-electronic-status">' + escapeHtml(invoice.electronicNumber) + '</small>' : '') +
-          (invoice.cufe ? '<small class="invoice-electronic-status">CUFE: ' + escapeHtml(invoice.cufe) + '</small>' : '') +
-          (invoice.electronicErrors ? '<small class="invoice-electronic-status invoice-electronic-error">' + escapeHtml(electronicErrorSummary(invoice.electronicErrors)) + '</small>' : '')
-        : '<span class="invoice-status ' + (invoice.status === 'issued' ? 'issued' : 'other') + '">' + escapeHtml(invoice.status) + '</span>';
-      return '<tr><td><strong class="invoice-number">' + escapeHtml(invoice.invoiceNumber) + '</strong></td>' +
-        '<td><code>#' + escapeHtml(invoice.orderId.replace('ord-', '')) + '</code></td>' +
-        '<td><div class="invoice-client"><strong>' + escapeHtml(invoice.customerName) + '</strong><small>' + escapeHtml(invoice.customerEmail) + '</small></div></td>' +
-        '<td><strong class="invoice-total">$' + Math.round(Number(invoice.totalCents) / 100).toLocaleString('es-CO') + '</strong></td>' +
-        '<td>' + status + '</td>' +
-        '<td>' + escapeHtml(new Date(invoice.createdAt).toLocaleString('es-CO')) + '</td><td><div class="invoice-actions">' + actions + '</div></td></tr>';
+        : '<a class="' + primaryAction + '" href="/api/v1/invoices/' + encodeURIComponent(invoice.id) + '/document?view=1" target="_blank" rel="noopener noreferrer">Ver PDF</a>' +
+          '<a class="' + secondaryAction + '" href="/api/v1/invoices/' + encodeURIComponent(invoice.id) + '/document">Descargar PDF</a>';
+      const badgeClass = _invoiceView === 'electronic'
+        ? (invoice.electronicStatus === 'accepted' ? 'success' : invoice.electronicStatus === 'rejected' ? 'danger' : invoice.electronicStatus === 'pending' ? 'warning' : 'neutral')
+        : (invoice.status === 'issued' ? 'success' : 'neutral');
+      const statusLabel = _invoiceView === 'electronic' ? electronicStatusLabel(invoice.electronicStatus) : invoice.status;
+      const status = '<span class="orders-badge orders-badge--' + badgeClass + '">' + escapeHtml(statusLabel) + '</span>' +
+        (_invoiceView === 'electronic' && invoice.electronicNumber ? '<small class="invoice-electronic-status">' + escapeHtml(invoice.electronicNumber) + '</small>' : '') +
+        (_invoiceView === 'electronic' && invoice.cufe ? '<small class="invoice-electronic-status">CUFE: ' + escapeHtml(invoice.cufe) + '</small>' : '') +
+        (_invoiceView === 'electronic' && invoice.electronicErrors ? '<small class="invoice-electronic-status invoice-electronic-error">' + escapeHtml(electronicErrorSummary(invoice.electronicErrors)) + '</small>' : '');
+      const statusLabelCell = _invoiceView === 'electronic' ? 'Estado ante DIAN' : 'Estado de factura';
+      return '<tr><td data-label="Factura"><strong class="invoice-number">' + escapeHtml(invoice.invoiceNumber) + '</strong></td>' +
+        '<td data-label="Pedido"><span class="orders-id-cell"><code>#' + escapeHtml(invoice.orderId.replace('ord-', '')) + '</code></span></td>' +
+        '<td data-label="Cliente"><div class="invoice-client"><strong>' + escapeHtml(invoice.customerName) + '</strong><small>' + escapeHtml(invoice.customerEmail) + '</small></div></td>' +
+        '<td data-label="Total"><strong class="orders-money">$' + Math.round(Number(invoice.totalCents) / 100).toLocaleString('es-CO') + '</strong></td>' +
+        '<td data-label="' + statusLabelCell + '">' + status + '</td>' +
+        '<td data-label="Fecha">' + escapeHtml(new Date(invoice.createdAt).toLocaleString('es-CO')) + '</td>' +
+        '<td data-label="Acciones"><div class="invoice-actions">' + actions + '</div></td></tr>';
     }
 
     function electronicStatusLabel(status) {
