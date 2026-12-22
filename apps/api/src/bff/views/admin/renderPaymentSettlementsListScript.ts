@@ -24,6 +24,11 @@ export function renderPaymentSettlementsListScript(): string {
       const settlementsEmpty = document.getElementById('settlement-empty');
       const settlementsError = document.getElementById('settlement-error');
       const settlementsCount = document.getElementById('settlement-result-count');
+      const transactionsRegion = document.getElementById('payments-transactions-table-region');
+      const transactionsEmpty = document.getElementById('payments-transactions-empty');
+      const transactionsError = document.getElementById('payments-transactions-error');
+      const transactionsCount = document.getElementById('payments-transactions-result-count');
+      const transactionsPagination = document.getElementById('payments-pagination-transactions');
       if (collectionsRegion) collectionsRegion.hidden = true;
       if (collectionsEmpty) collectionsEmpty.hidden = true;
       if (collectionsError) collectionsError.hidden = false;
@@ -32,6 +37,11 @@ export function renderPaymentSettlementsListScript(): string {
       if (settlementsEmpty) settlementsEmpty.hidden = true;
       if (settlementsError) settlementsError.hidden = false;
       if (settlementsCount) settlementsCount.textContent = 'No disponible';
+      if (transactionsRegion) transactionsRegion.hidden = true;
+      if (transactionsEmpty) transactionsEmpty.hidden = true;
+      if (transactionsError) transactionsError.hidden = false;
+      if (transactionsCount) transactionsCount.textContent = 'No disponible';
+      if (transactionsPagination) transactionsPagination.innerHTML = '';
       if (transactionsBody) transactionsBody.innerHTML = '<tr><td colspan="8" class="orders-loading">No se pudieron cargar los pagos.</td></tr>';
     }
   `;
