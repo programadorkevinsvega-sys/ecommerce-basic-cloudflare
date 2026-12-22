@@ -7,7 +7,7 @@ describe('admin invoice views', () => {
     const section = renderInvoicesManagementSection();
     expect(section).toContain('id="invoices-electronic-filter" class="orders-filters" hidden');
     expect(section).toContain('class="orders-screen invoices-screen"');
-    expect(section).toContain('class="orders-card invoices-list-card"');
+    expect(section).toContain('class="orders-card"');
     expect(section).toContain('class="orders-table"');
     expect(section).toContain('scope="col"');
     expect(section).toContain('class="orders-button orders-button--primary"');
