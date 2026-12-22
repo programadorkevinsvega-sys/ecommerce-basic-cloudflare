@@ -6,7 +6,7 @@ export function renderPaymentSettlementsListScript(): string {
       const empty = document.getElementById('settlement-empty');
       const error = document.getElementById('settlement-error');
       const count = document.getElementById('settlement-result-count');
-      const hasRows = _adminPaymentSettlements.length > 0;
+      const hasRows = Number(meta.total || 0) > 0;
       if (body) body.innerHTML = _adminPaymentSettlements.map(row => \`<tr><td data-label='Pedido'><span class='orders-id-cell'><code>\${escapeHtml(row.orderId)}</code>\${row.corrected ? '<span class="orders-badge orders-badge--info">Corregida</span>' : ''}</span></td><td data-label='Estimación'><span class='orders-money'>$\${(Number(row.estimatedFeeCents)/100).toLocaleString('es-CO')}</span></td><td data-label='Liquidación real'><span class='orders-money'>$\${(Number(row.actualFeeCents)/100).toLocaleString('es-CO')}</span></td><td data-label='Diferencia'><span class='orders-money'>$\${(Number(row.varianceCents)/100).toLocaleString('es-CO')}</span></td><td data-label='Reporte'>\${escapeHtml(row.reportReference || '—')}</td><td data-label='Acciones'><div class='settlements-row-actions'><button class='orders-button orders-button--secondary orders-button--compact' type='button' data-payment-action='view-settlement' data-settlement-order='\${escapeHtml(row.orderId)}'>Ver detalle</button><button class='orders-button orders-button--secondary orders-button--compact' type='button' data-payment-action='correct-settlement' data-settlement-order='\${escapeHtml(row.orderId)}'>Corregir</button></div></td></tr>\`).join('');
       if (count) count.textContent = Number(meta.total || 0).toLocaleString('es-CO') + ' conciliaciones';
       if (region) region.hidden = !hasRows;
