@@ -5,7 +5,12 @@ import { renderInvoicingAdminScript } from '../src/bff/views/admin/renderInvoici
 describe('admin invoice views', () => {
   it('distinguishes commercial invoices from electronic invoices and their filters', async () => {
     const section = renderInvoicesManagementSection();
-    expect(section).toContain('id="invoices-electronic-filter" hidden');
+    expect(section).toContain('id="invoices-electronic-filter" class="orders-filters" hidden');
+    expect(section).toContain('class="orders-screen invoices-screen"');
+    expect(section).toContain('class="orders-card invoices-list-card"');
+    expect(section).toContain('class="orders-table"');
+    expect(section).toContain('scope="col"');
+    expect(section).toContain('class="orders-button orders-button--primary"');
     expect(section).toContain('id="invoices-search-submit" type="submit"');
     expect(section).toContain('id="invoices-search-status" class="invoice-search-status" aria-live="polite"');
     expect(section).toContain('La consulta se actualiza al escribir.');
@@ -56,7 +61,8 @@ describe('admin invoice views', () => {
     await window.loadAdminInvoices(1);
     expect(requests[0]?.searchParams.get('electronicOnly')).toBe('1');
     expect(requests[0]?.searchParams.get('electronicStatus')).toBe('accepted');
-    expect(element('invoices-table-body').innerHTML).toContain('No hay facturas para transmisión electrónica');
+    expect(element('invoices-empty').hidden).toBe(false);
+    expect(element('invoices-empty').innerHTML).toContain('No hay facturas para transmisión electrónica');
 
     window.showAdminInvoicePage('all');
     expect(element('invoices-list-title').textContent).toBe('Facturas comerciales emitidas');
@@ -66,7 +72,8 @@ describe('admin invoice views', () => {
     await window.loadAdminInvoices(1);
     expect(requests[1]?.searchParams.has('electronicOnly')).toBe(false);
     expect(requests[1]?.searchParams.has('electronicStatus')).toBe(false);
-    expect(element('invoices-table-body').innerHTML).toContain('No hay facturas comerciales');
+    expect(element('invoices-empty').hidden).toBe(false);
+    expect(element('invoices-empty').innerHTML).toContain('No hay facturas comerciales');
   });
 
   it('ignores stale results after switching views and only offers credit notes for accepted electronic invoices', async () => {
@@ -125,7 +132,10 @@ describe('admin invoice views', () => {
     await oldRequest;
     expect(element('invoices-table-body').innerHTML).toContain('FAC-ELECTRONIC');
     expect(element('invoices-table-body').innerHTML).not.toContain('FAC-STALE');
+    expect(element('invoices-table-body').innerHTML).toContain('data-label="Factura"');
+    expect(element('invoices-table-body').innerHTML).toContain('orders-badge orders-badge--success');
     expect(element('invoices-table-body').innerHTML).toContain('Nota crédito');
+    expect(element('invoices-table-region').hidden).toBe(false);
 
     window.showAdminInvoicePage('all');
     const commercialRequest = window.loadAdminInvoices(1);
