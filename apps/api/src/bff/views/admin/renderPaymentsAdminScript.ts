@@ -50,6 +50,7 @@ export function renderPaymentsAdminScript(): string {
         renderPaymentSettlementsList(data.settlementCosts);
       } catch (e) {
         showAdminPaymentsLoadError(tbody);
+      }
     }
     ${renderPaymentPaginationScript()}
     ${renderPaymentSettlementsListScript()}
