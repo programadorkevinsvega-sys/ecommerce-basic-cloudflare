@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 2.9 · **Estado:** cascada transversal corregida para preservar los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 3.0 · **Estado:** cascada transversal corregida para preservar los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -394,6 +394,16 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 - **Iconografía:** usar únicamente Lucide Static 1.93.0 mediante renderAdminIcon(); normalizar el icono de acción a 16 px y el de cierre a 18 px. Sin emojis, SVG artesanales ni iconos generados.
 - **Integridad funcional:** conservar IDs DOM, data-payment-action, data-payment-form, atributos de pedido y recaudo, permisos, paginación y contratos existentes. Se mantienen las consultas y operaciones /api/v1/admin/payments, /api/v1/admin/payments/cod/local-deliveries y /api/v1/admin/payments/cod/collect; el cambio es exclusivamente visual y de presentación.
 
+### Conciliar liquidaciones de Wompi
+
+- **Composición:** presentar Conciliar dentro de `.orders-screen` y usar `.orders-card`, `.orders-card-heading`, `.orders-section-kicker`, `.orders-result-count` y `.orders-button`. La acción “Crear conciliación” usa la variante primaria y el icono Lucide Static `Plus` mediante `renderAdminIcon()`.
+- **Tabla:** usar `.orders-table` con `scope="col"`, `data-label` en todas las celdas y `.orders-money` para comisiones y diferencias. Las correcciones existentes se identifican con `.orders-badge--info`; no colorear filas completas ni inferir nuevos estados.
+- **Acciones:** “Ver detalle” y “Corregir” se presentan en dos columnas de igual ancho y 34 px de alto, alineadas en la misma fila siempre que el ancho lo permita. No usar `.payments-row-action` ni `.btn-primary`.
+- **Estados y paginación:** usar `.orders-loading`, `.orders-empty`, un estado de error independiente, el total informado por el servidor y `.orders-page-button`. Nunca confundir una consulta fallida con una conciliación vacía.
+- **Formularios:** crear y corregir usan controles compartidos de 40 px, foco visible, tokens `--vs-admin-*` y botones secundarios/primarios con la misma altura. Cancelar y guardar permanecen en una fila cuando quepan.
+- **Iconografía:** solo Lucide Static 1.93.0 a través de `renderAdminIcon()`; cierre a 18 px y acciones a 16 px. Sin SVG artesanales, emojis ni iconos generados.
+- **Integridad financiera:** conservar rutas `/api/v1/admin/payments/{orderId}/settlement` y `/api/v1/admin/payments/{orderId}/settlement/corrections`, permisos, campos `actualFeeCents`, `reportReference` y `reason`, y la naturaleza append-only de las correcciones. No recalcular importes ni cambiar la lógica de conciliación.
+
 ## Registro de cambios
 
 | Versión | Cambio |
@@ -418,3 +428,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 2.7 | Migra Seguimiento de pedidos al sistema visual compartido de Pedidos: tabla adaptable, estados semánticos, vacíos y controles de diálogo unificados |
 | 2.8 | Migra Imprimir guías al sistema visual de Pedidos: dos listas independientes con tablas adaptables, estados y paginación compartidos, botones de impresión alineados |
 | 2.9 | Migra Recaudos contra entrega al sistema visual de Pedidos: tabla adaptable, estados de carga/vacío/error, paginación, botones y formulario con tokens compartidos |
+| 3.0 | Migra Conciliar liquidaciones de Wompi al sistema visual de Pedidos: tabla adaptable, diferencias, correcciones, estados y formularios compartidos |
