@@ -3,7 +3,7 @@ import { renderAdminIcon } from './renderAdminIcon.js';
 export function renderInvoicesManagementSection(): string {
   return `<section class="orders-screen invoices-screen" aria-labelledby="invoices-title">
     <header class="orders-heading"><div class="orders-heading-copy"><span class="orders-eyebrow">DOCUMENTOS DE VENTA</span><h1 id="invoices-title">Facturación</h1><p id="invoices-description">Consulta los comprobantes comerciales internos emitidos para tus ventas.</p></div></header>
-    <section class="orders-card invoices-list-card" aria-labelledby="invoices-list-title">
+    <section class="orders-card" aria-labelledby="invoices-list-title">
       <div class="orders-card-heading"><div><span class="orders-section-kicker">REGISTRO DE DOCUMENTOS</span><h2 id="invoices-list-title">Facturas comerciales emitidas</h2><p id="invoices-list-description">Comprobantes internos de ventas; esta lista no equivale por sí sola a facturación electrónica DIAN.</p></div><span id="invoices-result-count" class="orders-result-count">0 facturas</span></div>
       <form id="invoices-search-form" class="orders-filters invoice-search-form" role="search">
         <div class="invoice-search-field"><label id="invoices-search-label" class="invoice-search-label" for="invoices-search">Consultar por ID, número de factura, pedido, cliente o total</label>
