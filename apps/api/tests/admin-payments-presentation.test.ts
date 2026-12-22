@@ -81,9 +81,9 @@ describe('admin COD collections presentation', () => {
     const script = renderPaymentsAdminScript();
     expect(() => new Function(script)).not.toThrow();
     expect(script).toContain('function renderPaymentSettlementsList(meta)');
-    expect(script).toContain('data-label=\\'Pedido\\'');
-    expect(script).toContain('data-payment-action=\\'view-settlement\\'');
-    expect(script).toContain('data-payment-action=\\'correct-settlement\\'');
+    expect(script).toContain("data-label='Pedido'");
+    expect(script).toContain("data-payment-action='view-settlement'");
+    expect(script).toContain("data-payment-action='correct-settlement'");
     expect(script).toContain('/settlement');
     expect(script).toContain('/settlement/corrections');
     expect(script).toContain('settlementsRegion.hidden = true');
