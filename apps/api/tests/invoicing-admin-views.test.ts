@@ -194,4 +194,47 @@ describe('admin invoice views', () => {
     expect(requests[1]?.searchParams.get('q')).toBe('FAC-000005');
     expect(element('invoices-search-status').textContent).toBe('No se encontraron facturas con esos criterios.');
   });
+
+  it('shows request failures separately from an empty invoice result', async () => {
+    const elements = new Map<string, {
+      textContent: string;
+      innerHTML: string;
+      hidden: boolean;
+      value: string;
+      attributes: Record<string, string>;
+      addEventListener: () => void;
+      setAttribute: (name: string, value: string) => void;
+      querySelector: () => { disabled: boolean; addEventListener: () => void };
+    }>();
+    const element = (id: string) => {
+      if (!elements.has(id)) elements.set(id, {
+        textContent: '', innerHTML: '', hidden: false, value: '', attributes: {},
+        addEventListener: () => undefined,
+        setAttribute(name, value) { this.attributes[name] = value; },
+        querySelector: () => ({ disabled: false, addEventListener: () => undefined }),
+      });
+      return elements.get(id)!;
+    };
+    const document = { getElementById: element, addEventListener: () => undefined };
+    const window = {
+      showAdminInvoicePage: (_view?: string) => undefined,
+      loadAdminInvoices: async (_page?: number) => undefined,
+    };
+    const fetch = vi.fn(async (_input: string) => ({
+      ok: false,
+      json: async () => ({ success: false, error: 'Servicio de facturación no disponible' }),
+    }));
+
+    new Function('document', 'window', 'fetch', 'adminHeaders', 'escapeHtml', renderInvoicingAdminScript())(
+      document, window, fetch, () => ({}), (value: unknown) => String(value),
+    );
+    await window.loadAdminInvoices(1);
+
+    expect(element('invoices-loading').hidden).toBe(true);
+    expect(element('invoices-table-region').hidden).toBe(true);
+    expect(element('invoices-empty').hidden).toBe(true);
+    expect(element('invoices-error').hidden).toBe(false);
+    expect(element('invoices-error-message').textContent).toBe('Servicio de facturación no disponible');
+  });
+
 });
