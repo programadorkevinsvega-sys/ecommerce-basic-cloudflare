@@ -33,6 +33,8 @@ describe('Factus invoice PDF download', () => {
     renderer.setView('electronic');
     const electronicRow = renderer.renderInvoiceRow(invoice);
     expect(electronicRow).toContain('/api/v1/admin/invoices/invoice-1/electronic-document?view=1');
+    expect(electronicRow).toContain('aria-label="Ver PDF electrónico de Factus"');
+    expect(electronicRow).toContain('aria-label="Descargar PDF electrónico de Factus"');
     expect(electronicRow).toContain('data-invoice-action="send-electronic-email"');
     expect(electronicRow).not.toContain('/api/v1/invoices/invoice-1/document');
 
