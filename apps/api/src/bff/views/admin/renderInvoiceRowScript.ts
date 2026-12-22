@@ -8,8 +8,8 @@ export function renderInvoiceRowScript(): string {
       const dangerAction = 'invoice-action orders-button orders-button--danger orders-button--compact';
       const actions = _invoiceView === 'electronic'
         ? (electronicAccepted
-          ? '<a class="' + primaryAction + '" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document?view=1" target="_blank" rel="noopener noreferrer">Ver PDF</a>' +
-            '<a class="' + secondaryAction + '" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document">Descargar PDF</a>' +
+          ? '<a class="' + primaryAction + '" aria-label="Ver PDF electrónico de Factus" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document?view=1" target="_blank" rel="noopener noreferrer">Ver PDF</a>' +
+            '<a class="' + secondaryAction + '" aria-label="Descargar PDF electrónico de Factus" href="/api/v1/admin/invoices/' + encodeURIComponent(invoice.id) + '/electronic-document">Descargar PDF</a>' +
             (invoice.electronicEmailSent
               ? '<small class="invoice-electronic-status">Envío solicitado a Factus</small>'
               : emailDispatch === 'sending'
