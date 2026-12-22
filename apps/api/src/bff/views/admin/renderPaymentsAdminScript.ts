@@ -1,6 +1,6 @@
 import { renderPaymentRecordDetailsScript } from './renderPaymentRecordDetailsScript.js';
 import { renderCodCollectionAdminScript } from './renderCodCollectionAdminScript.js';
-import { renderPaymentPaginationScript } from './renderPaymentPaginationScript.js';
+import { renderPaymentPaginationScript } from './renderPaymentsPaginationScript.js';
 
 export function renderPaymentsAdminScript(): string {
   return `
