@@ -49,9 +49,41 @@ export function renderPaymentsManagementSection(): string {
         </div>
       </section>
       <section class="payments-page-panel" data-payment-panel="conciliation" aria-labelledby="payments-page-conciliation" hidden>
-        <div class="card payments-page-card">
-          <header class="payments-card-heading"><div><h2 id="payments-page-conciliation">Conciliaciones de Wompi</h2><p>Consulta las liquidaciones registradas y compara la comisión real con la estimada.</p></div><button type="button" class="btn-primary" data-payment-action="open-settlement">Crear conciliación</button></header>
-          <div class="payments-table-scroll"><table class="payments-table"><thead><tr><th>Pedido</th><th>Estimación</th><th>Liquidación real</th><th>Diferencia</th><th>Reporte</th><th>Acciones</th></tr></thead><tbody id="settlement-table-body"><tr><td colspan="6">Cargando conciliaciones…</td></tr></tbody></table></div><nav id="payments-pagination-settlements" class="admin-pagination" aria-label="Paginación de conciliaciones"></nav>
+        <div id="settlement-section" class="orders-card">
+          <header class="orders-card-heading">
+            <div>
+              <p class="orders-section-kicker">CONCILIACIÓN DE LIQUIDACIONES</p>
+              <h2 id="payments-page-conciliation">Conciliaciones de Wompi</h2>
+            </div>
+            <div class="orders-heading-actions">
+              <span id="settlement-result-count" class="orders-result-count" aria-live="polite">Cargando conciliaciones…</span>
+              <button type="button" class="orders-button orders-button--primary" data-payment-action="open-settlement">${renderAdminIcon(Plus)}<span>Crear conciliación</span></button>
+            </div>
+          </header>
+          <div id="settlement-empty" class="orders-empty" role="status" aria-live="polite" hidden>
+            <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(Inbox)}</span>
+            <h3>No hay conciliaciones registradas</h3>
+            <p>Las liquidaciones de Wompi que registres aparecerán aquí para comparar la comisión estimada con la real.</p>
+          </div>
+          <div id="settlement-error" class="orders-empty" role="alert" aria-live="assertive" hidden>
+            <span class="orders-empty-icon" aria-hidden="true">${renderAdminIcon(AlertCircle)}</span>
+            <h3>No se pudieron cargar las conciliaciones</h3>
+            <p>Verifica la conexión e inténtalo de nuevo.</p>
+          </div>
+          <div id="settlement-table-region" class="orders-table-region" role="region" aria-label="Conciliaciones registradas" tabindex="0">
+            <table class="orders-table">
+              <thead><tr>
+                <th scope="col">Pedido</th>
+                <th scope="col" class="orders-align-right">Estimación</th>
+                <th scope="col" class="orders-align-right">Liquidación real</th>
+                <th scope="col" class="orders-align-right">Diferencia</th>
+                <th scope="col">Reporte</th>
+                <th scope="col">Acciones</th>
+              </tr></thead>
+              <tbody id="settlement-table-body"><tr><td colspan="6" class="orders-loading">Cargando conciliaciones…</td></tr></tbody>
+            </table>
+          </div>
+          <nav id="payments-pagination-settlements" class="admin-pagination" aria-label="Paginación de conciliaciones"></nav>
         </div>
       </section>
       <section class="payments-page-panel" data-payment-panel="transactions" aria-labelledby="payments-page-transactions" hidden>
@@ -77,26 +109,26 @@ export function renderPaymentsManagementSection(): string {
       </div>
       <div id="settlement-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-settlement" aria-label="Cerrar formulario de conciliación"></button>
-        <section class="payments-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settlement-modal-title" tabindex="-1">
+        <section class="payments-modal-dialog settlement-dialog" role="dialog" aria-modal="true" aria-labelledby="settlement-modal-title" tabindex="-1">
           <header><div><h2 id="settlement-modal-title">Crear conciliación</h2><p>Usa los datos reales del reporte de liquidación de Wompi.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-settlement" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
           <form class="payments-modal-form" data-payment-form="settlement">
             <div class="payments-modal-field"><label for="settlement-order-id">Pedido Wompi aprobado *</label><input id="settlement-order-id" required /></div>
             <div class="payments-modal-field"><label for="settlement-fee">Comisión real (COP) *</label><input id="settlement-fee" data-cop-input type="text" inputmode="numeric" autocomplete="off" placeholder="1.450" required /></div>
             <div class="payments-modal-field"><label for="settlement-report-ref">Referencia del reporte *</label><input id="settlement-report-ref" maxlength="120" required /></div>
-            <footer><button type="button" class="payments-secondary-button" data-payment-action="close-settlement">Cancelar</button><button type="submit" class="btn-primary">Guardar conciliación</button></footer>
+            <footer><button type="button" class="orders-button orders-button--secondary" data-payment-action="close-settlement">Cancelar</button><button type="submit" class="orders-button orders-button--primary">Guardar conciliación</button></footer>
           </form>
         </section>
       </div>
       <div id="settlement-correction-modal" class="payments-modal" hidden>
         <button class="payments-modal-backdrop" type="button" data-payment-action="close-correction" aria-label="Cerrar corrección"></button>
-        <section class="payments-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settlement-correction-title" tabindex="-1">
+        <section class="payments-modal-dialog settlement-correction-dialog" role="dialog" aria-modal="true" aria-labelledby="settlement-correction-title" tabindex="-1">
           <header><div><h2 id="settlement-correction-title">Corregir conciliación</h2><p>Se conservará el registro anterior y esta corrección quedará en la auditoría.</p></div><button class="payments-modal-close" type="button" data-payment-action="close-correction" aria-label="Cerrar">${renderAdminIcon(X)}</button></header>
           <form class="payments-modal-form" data-payment-form="correction">
             <input id="settlement-correction-order" type="hidden" />
             <div class="payments-modal-field"><label for="settlement-correction-fee">Comisión real corregida (COP) *</label><input id="settlement-correction-fee" data-cop-input type="text" inputmode="numeric" autocomplete="off" required /></div>
             <div class="payments-modal-field"><label for="settlement-correction-reference">Referencia del reporte *</label><input id="settlement-correction-reference" maxlength="120" required /></div>
             <div class="payments-modal-field"><label for="settlement-correction-reason">Motivo de la corrección *</label><textarea id="settlement-correction-reason" minlength="5" maxlength="500" rows="3" required></textarea></div>
-            <footer><button type="button" class="payments-secondary-button" data-payment-action="close-correction">Cancelar</button><button type="submit" class="btn-primary">Guardar corrección</button></footer>
+            <footer><button type="button" class="orders-button orders-button--secondary" data-payment-action="close-correction">Cancelar</button><button type="submit" class="orders-button orders-button--primary">Guardar corrección</button></footer>
           </form>
         </section>
       </div>
