@@ -31,5 +31,49 @@ export function renderPaymentsDashboardCss(): string {
       #admin-legacy-tabs .payments-screen.orders-screen #cod-collection-modal .payments-modal-form footer .orders-button { flex:1 1 0; min-width:0; }
     }
 
+    /* Conciliar: tabla, acciones y formularios alineados con el sistema de Pedidos. */
+    #admin-legacy-tabs .payments-screen.orders-screen .settlements-row-actions { display:grid; width:100%; min-width:190px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:7px; }
+    #admin-legacy-tabs .payments-screen.orders-screen .settlements-row-actions .orders-button { box-sizing:border-box; width:100%; min-width:0; min-height:34px; padding:0 8px; font-size:10px; white-space:nowrap; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .settlement-dialog,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .settlement-correction-dialog { max-width:540px; border:1px solid var(--vs-admin-border); border-radius:10px; background:var(--vs-admin-surface); color:var(--vs-admin-ink); box-shadow:0 24px 64px var(--vs-admin-modal-shadow); }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-dialog>header,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-dialog>header { align-items:center; border-color:var(--vs-admin-border); padding:20px 22px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-dialog h2,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-dialog h2 { color:var(--vs-admin-ink); font-size:18px; letter-spacing:-.02em; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-dialog header p,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-dialog header p { color:var(--vs-admin-muted); line-height:1.5; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-close,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-close { display:grid; width:36px; height:36px; place-items:center; border:1px solid var(--vs-admin-border); border-radius:7px; background:var(--vs-admin-surface-soft); color:var(--vs-admin-muted); }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-close svg,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-close svg { width:18px; height:18px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-form,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-form { gap:16px; padding:20px 22px 22px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-field label,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-field label { color:var(--vs-admin-ink); font-size:12px; font-weight:650; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-field input,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-field input,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-field textarea { box-sizing:border-box; width:100%; min-height:40px; border:1px solid var(--vs-admin-border-strong); border-radius:6px; padding:8px 11px; background:var(--vs-admin-surface); color:var(--vs-admin-ink); font:inherit; font-size:12px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-field textarea { min-height:90px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-field input:focus-visible,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-field input:focus-visible,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-field textarea:focus-visible { border-color:var(--vs-admin-primary); outline:3px solid var(--vs-admin-focus); outline-offset:1px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-form footer,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-form footer { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:9px; margin-top:4px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-form footer .orders-button,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-form footer .orders-button { width:auto; min-height:40px; padding:0 14px; }
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-backdrop,
+    #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-backdrop { background:rgba(27,41,33,.56); }
+    @media(max-width:760px) {
+      #admin-legacy-tabs .payments-screen.orders-screen .settlements-row-actions { min-width:0; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:560px) {
+      #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-dialog>header,
+      #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-form,
+      #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-dialog>header,
+      #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-form { padding:17px; }
+      #admin-legacy-tabs .payments-screen.orders-screen #settlement-modal .payments-modal-form footer .orders-button,
+      #admin-legacy-tabs .payments-screen.orders-screen #settlement-correction-modal .payments-modal-form footer .orders-button { flex:1 1 0; min-width:0; }
+    }
+
   `;
 }

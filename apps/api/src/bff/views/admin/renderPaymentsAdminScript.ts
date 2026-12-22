@@ -1,6 +1,7 @@
 import { renderPaymentRecordDetailsScript } from './renderPaymentRecordDetailsScript.js';
 import { renderCodCollectionAdminScript } from './renderCodCollectionAdminScript.js';
 import { renderPaymentPaginationScript } from './renderPaymentsPaginationScript.js';
+import { renderPaymentSettlementsListScript } from './renderPaymentSettlementsListScript.js';
 
 export function renderPaymentsAdminScript(): string {
   return `
@@ -46,22 +47,13 @@ export function renderPaymentsAdminScript(): string {
         if (collectionsEmpty) collectionsEmpty.hidden = hasCollections;
         if (collectionsError) collectionsError.hidden = true;
         renderPaymentPagination('collections', data.collections);
-        const settlementBody = document.getElementById('settlement-table-body');
-        if (settlementBody) settlementBody.innerHTML = _adminPaymentSettlements.map(row => \`<tr><td><code>\${escapeHtml(row.orderId)}</code>\${row.corrected ? '<small class="payments-corrected-label">Corregida</small>' : ''}</td><td>$\${(Number(row.estimatedFeeCents)/100).toLocaleString('es-CO')}</td><td>$\${(Number(row.actualFeeCents)/100).toLocaleString('es-CO')}</td><td>$\${(Number(row.varianceCents)/100).toLocaleString('es-CO')}</td><td>\${escapeHtml(row.reportReference || '—')}</td><td><div class="payments-row-actions"><button class="payments-row-action" type="button" data-payment-action="view-settlement" data-settlement-order="\${escapeHtml(row.orderId)}">Ver</button><button class="payments-row-action" type="button" data-payment-action="correct-settlement" data-settlement-order="\${escapeHtml(row.orderId)}">Corregir</button></div></td></tr>\`).join('') || '<tr><td colspan="6">Aún no hay conciliaciones registradas.</td></tr>';
-        renderPaymentPagination('settlements', data.settlementCosts);
+        renderPaymentSettlementsList(data.settlementCosts);
       } catch (e) {
-        const collectionsRegion = document.getElementById('cod-collections-table-region');
-        const collectionsEmpty = document.getElementById('cod-collections-empty');
-        const collectionsError = document.getElementById('cod-collections-error');
-        const collectionsCount = document.getElementById('cod-collections-result-count');
-        if (collectionsRegion) collectionsRegion.hidden = true;
-        if (collectionsEmpty) collectionsEmpty.hidden = true;
-        if (collectionsError) collectionsError.hidden = false;
-        if (collectionsCount) collectionsCount.textContent = 'No disponible';
-        tbody.innerHTML = '<tr><td colspan="8" class="orders-loading">No se pudieron cargar los pagos.</td></tr>';
+        showAdminPaymentsLoadError(tbody);
       }
     }
     ${renderPaymentPaginationScript()}
+    ${renderPaymentSettlementsListScript()}
     function renderAdminPaymentTransactions() {
       const tbody = document.getElementById('payments-table-body');
       if (!tbody) return;
