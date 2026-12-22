@@ -1,6 +1,6 @@
 # Sistema de diseño del administrador — Vega Store
 
-**Versión:** 3.1 · **Estado:** Pagos y facturas alineado con los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
+**Versión:** 3.2 · **Estado:** Facturación alineada con los componentes compartidos de Pedidos · **Ámbito:** panel administrativo interno  
 **Objetivo:** establecer una interfaz de operaciones retail profesional, consistente, rápida de leer y segura para el trabajo diario.
 
 ---
@@ -414,6 +414,17 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 - **Iconografía:** exclusivamente Lucide Static 1.93.0 mediante `renderAdminIcon()`; icono de búsqueda de 16 px según el sistema compartido. Sin SVG artesanales, emojis ni iconos generados.
 - **Integridad funcional:** conservar `payments-search`, `payments-table-body`, `payments-pagination-transactions`, la consulta `/api/v1/admin/payments`, el parámetro `q`, la paginación, los datos de transacción, pedido y factura, y la traducción de estados. El cambio es de presentación; no modifica endpoints, filtros, permisos, contratos ni datos financieros.
 
+### Facturación comercial y electrónica
+
+- **Composición:** usar `.orders-screen`, `.orders-heading`, `.orders-card`, `.orders-card-heading` y `.orders-section-kicker`. El encabezado debe identificar Facturación sin repetir el nombre de la tienda ni “Panel de administración”.
+- **Búsqueda:** reutilizar `.orders-filters` y `.orders-search`, con el icono Lucide Static `Search` de 16 px mediante `renderAdminIcon()`. Conservar IDs, debounce, criterios de búsqueda y parámetros existentes.
+- **Tabla:** usar `.orders-table`, encabezados `scope="col"` y `data-label` en cada celda. En móvil las filas se transforman en tarjetas con sus etiquetas accesibles.
+- **Estados:** separar carga, vacío y error con `.orders-loading`, `.orders-empty` y una región de error independiente. El contador y la paginación usan los metadatos del servidor.
+- **Acciones:** ver/descargar documentos, envío de correo y nota crédito usan variantes compartidas de `.orders-button`; acciones de fila de igual altura en dos columnas cuando el ancho lo permita.
+- **Iconografía:** exclusivamente Lucide Static 1.93.0 mediante `renderAdminIcon()`; sin SVG artesanales, emojis ni iconos generados. El cierre del diálogo usa 18 px.
+- **Integridad:** mantener separadas las facturas comerciales internas y los documentos electrónicos DIAN. No alterar emisión Factus, CUFE, notas crédito, rutas, permisos, confirmaciones, importes COP ni estados de validación.
+
+
 ## Registro de cambios
 
 | Versión | Cambio |
@@ -440,3 +451,4 @@ Las siguientes mejoras deben ser refinamientos funcionales o de composición de 
 | 2.9 | Migra Recaudos contra entrega al sistema visual de Pedidos: tabla adaptable, estados de carga/vacío/error, paginación, botones y formulario con tokens compartidos |
 | 3.0 | Migra Conciliar liquidaciones de Wompi al sistema visual de Pedidos: tabla adaptable, diferencias, correcciones, estados y formularios compartidos |
 | 3.1 | Migra Transacciones recientes al sistema visual de Pedidos: búsqueda, tabla móvil, badges semánticos, estados y paginación compartidos |
+| 3.2 | Migra Facturación comercial y electrónica al sistema visual de Pedidos: búsqueda, tabla móvil, acciones, badges y estados independientes |

@@ -5,7 +5,12 @@ import { renderInvoicingAdminScript } from '../src/bff/views/admin/renderInvoici
 describe('admin invoice views', () => {
   it('distinguishes commercial invoices from electronic invoices and their filters', async () => {
     const section = renderInvoicesManagementSection();
-    expect(section).toContain('id="invoices-electronic-filter" hidden');
+    expect(section).toContain('id="invoices-electronic-filter" class="orders-filters" hidden');
+    expect(section).toContain('class="orders-screen invoices-screen"');
+    expect(section).toContain('class="orders-card"');
+    expect(section).toContain('class="orders-table"');
+    expect(section).toContain('scope="col"');
+    expect(section).toContain('class="orders-button orders-button--primary"');
     expect(section).toContain('id="invoices-search-submit" type="submit"');
     expect(section).toContain('id="invoices-search-status" class="invoice-search-status" aria-live="polite"');
     expect(section).toContain('La consulta se actualiza al escribir.');
@@ -56,7 +61,8 @@ describe('admin invoice views', () => {
     await window.loadAdminInvoices(1);
     expect(requests[0]?.searchParams.get('electronicOnly')).toBe('1');
     expect(requests[0]?.searchParams.get('electronicStatus')).toBe('accepted');
-    expect(element('invoices-table-body').innerHTML).toContain('No hay facturas para transmisión electrónica');
+    expect(element('invoices-empty').hidden).toBe(false);
+    expect(element('invoices-empty').innerHTML).toContain('No hay facturas para transmisión electrónica');
 
     window.showAdminInvoicePage('all');
     expect(element('invoices-list-title').textContent).toBe('Facturas comerciales emitidas');
@@ -66,7 +72,8 @@ describe('admin invoice views', () => {
     await window.loadAdminInvoices(1);
     expect(requests[1]?.searchParams.has('electronicOnly')).toBe(false);
     expect(requests[1]?.searchParams.has('electronicStatus')).toBe(false);
-    expect(element('invoices-table-body').innerHTML).toContain('No hay facturas comerciales');
+    expect(element('invoices-empty').hidden).toBe(false);
+    expect(element('invoices-empty').innerHTML).toContain('No hay facturas comerciales');
   });
 
   it('ignores stale results after switching views and only offers credit notes for accepted electronic invoices', async () => {
@@ -125,7 +132,10 @@ describe('admin invoice views', () => {
     await oldRequest;
     expect(element('invoices-table-body').innerHTML).toContain('FAC-ELECTRONIC');
     expect(element('invoices-table-body').innerHTML).not.toContain('FAC-STALE');
+    expect(element('invoices-table-body').innerHTML).toContain('data-label="Factura"');
+    expect(element('invoices-table-body').innerHTML).toContain('orders-badge orders-badge--success');
     expect(element('invoices-table-body').innerHTML).toContain('Nota crédito');
+    expect(element('invoices-table-region').hidden).toBe(false);
 
     window.showAdminInvoicePage('all');
     const commercialRequest = window.loadAdminInvoices(1);
@@ -184,4 +194,47 @@ describe('admin invoice views', () => {
     expect(requests[1]?.searchParams.get('q')).toBe('FAC-000005');
     expect(element('invoices-search-status').textContent).toBe('No se encontraron facturas con esos criterios.');
   });
+
+  it('shows request failures separately from an empty invoice result', async () => {
+    const elements = new Map<string, {
+      textContent: string;
+      innerHTML: string;
+      hidden: boolean;
+      value: string;
+      attributes: Record<string, string>;
+      addEventListener: () => void;
+      setAttribute: (name: string, value: string) => void;
+      querySelector: () => { disabled: boolean; addEventListener: () => void };
+    }>();
+    const element = (id: string) => {
+      if (!elements.has(id)) elements.set(id, {
+        textContent: '', innerHTML: '', hidden: false, value: '', attributes: {},
+        addEventListener: () => undefined,
+        setAttribute(name, value) { this.attributes[name] = value; },
+        querySelector: () => ({ disabled: false, addEventListener: () => undefined }),
+      });
+      return elements.get(id)!;
+    };
+    const document = { getElementById: element, addEventListener: () => undefined };
+    const window = {
+      showAdminInvoicePage: (_view?: string) => undefined,
+      loadAdminInvoices: async (_page?: number) => undefined,
+    };
+    const fetch = vi.fn(async (_input: string) => ({
+      ok: false,
+      json: async () => ({ success: false, error: 'Servicio de facturación no disponible' }),
+    }));
+
+    new Function('document', 'window', 'fetch', 'adminHeaders', 'escapeHtml', renderInvoicingAdminScript())(
+      document, window, fetch, () => ({}), (value: unknown) => String(value),
+    );
+    await window.loadAdminInvoices(1);
+
+    expect(element('invoices-loading').hidden).toBe(true);
+    expect(element('invoices-table-region').hidden).toBe(true);
+    expect(element('invoices-empty').hidden).toBe(true);
+    expect(element('invoices-error').hidden).toBe(false);
+    expect(element('invoices-error-message').textContent).toBe('Servicio de facturación no disponible');
+  });
+
 });
