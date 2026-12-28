@@ -22,21 +22,21 @@
     "lint": "node scripts/check-architecture.js"
   },
   "dependencies": {
-    "@hono/zod-openapi": "^1.6.4",
-    "@sentry/cloudflare": "^11.28.0",
-    "hono": "^4.13.27",
+    "@hono/zod-openapi": "^1.7.0",
+    "@sentry/cloudflare": "^11.29.0",
+    "hono": "^4.13.28",
     "pdf-lib": "^1.17.1",
     "qrcode-svg": "^1.1.0",
     "xss": "^1.0.17",
     "zod": "^4.6.7",
-    "lucide-static": "1.94.0"
+    "lucide-static": "1.96.0"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.13.0",
-    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@types/qrcode-svg": "^1.1.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   }
 }
